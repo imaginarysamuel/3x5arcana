@@ -1354,6 +1354,50 @@ p.header-area {
   text-transform: uppercase;
 }
 
+/* ── Cluster stat line: the dungeon's six scores, one per room ── */
+.cluster-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 6px;
+  font-family: 'National Park', sans-serif;
+}
+
+.cluster-stat {
+  font-family: inherit;
+  font-size: 0.75em;
+  color: var(--blue-dark);
+  background: rgba(63,181,204,0.12);
+  border: 0.5px solid var(--blue-light);
+  border-radius: 3px;
+  padding: 2px 6px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.cluster-stat b {
+  color: var(--grey-darkest);
+}
+
+.cluster-seed {
+  margin-left: auto;
+  font-size: 0.75em;
+  color: var(--grey-dark);
+  white-space: nowrap;
+}
+
+.cluster-seed button {
+  font-family: inherit;
+  font-size: 1em;
+  background: none;
+  border: 0.5px solid var(--blue-light);
+  border-radius: 3px;
+  padding: 1px 6px;
+  cursor: pointer;
+  color: var(--grey-darkest);
+}
+
 /* ── Card meta and prompts ── */
 .card-meta {
   font-size: 0.75em;
