@@ -29,6 +29,10 @@
       <label>Name:</label>
       <input type="text" id="clusterName" placeholder="e.g. …">
     </div>
+    <div class="cluster-name-row">
+      <label>Seed:</label>
+      <input type="text" id="seedInput" placeholder="random" autocomplete="off" spellcheck="false">
+    </div>
     <!-- Environment select kept but commented out (prototype lines 241–244) -->
     <!--
     <div class="cluster-name-row">
@@ -174,13 +178,20 @@
     <div class="map-fullscreen-body" id="map-fullscreen-body"></div>
   </div>
 
-  <!-- Scripts — load order matters; dungeon_script.js depends on list_script.js and card_print.js -->
+  <!-- Scripts — load order matters: the dungeon scripts depend on card_print.js and
+       list_script.js, and on each other in the order listed (app.js last). -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="/scripts/card_print.js"></script>
   <script src="/scripts/list_script.js"></script>
   <script src="/scripts/script.js"></script>
   <script src="/scripts/burgermenu_script.js"></script>
-  <script src="/scripts/dungeon_script.js"></script>
+  <script src="/scripts/dungeon/tables.js"></script>
+  <script src="/scripts/dungeon/rng.js"></script>
+  <script src="/scripts/dungeon/generator.js"></script>
+  <script src="/scripts/dungeon/cards.js"></script>
+  <script src="/scripts/dungeon/map.js"></script>
+  <script src="/scripts/dungeon/storage.js"></script>
+  <script src="/scripts/dungeon/app.js"></script>
 
 </body>
 </html>
