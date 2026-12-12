@@ -3,7 +3,54 @@
    ========================================================== */
 
 .blog-page {
-  max-width: 880px;
+  max-width: 900px;
+}
+
+/* A post: the whole post on one wide, always-open index card. */
+.blog-post .blog-page {
+  padding-top: 48px;
+}
+
+.post-sheet {
+  margin: 0 0 40px !important;
+}
+
+.post-sheet > .card-header {
+  justify-content: space-between;
+}
+
+.post-card-jump {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--blue-ink);
+  text-decoration: none;
+}
+
+.post-sheet > .card-body {
+  padding: 18px 16px 8px;
+}
+
+.post-more {
+  margin-top: 40px;
+}
+
+/* Breadcrumbs on a post: where you are on the left, older/newer on the right. */
+.post-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 20px;
+  max-width: 900px;
+}
+
+.post-crumbs a {
+  color: inherit;
+}
+
+.crumb-steps a {
+  white-space: nowrap;
 }
 
 .blog-page .h2.small {
@@ -146,6 +193,7 @@
 .post-card {
   max-width: 5.5in !important;
   margin: 0 auto !important;
+  scroll-margin-top: 24px;
 }
 
 .post-card img {
