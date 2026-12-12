@@ -43,25 +43,32 @@ function blogEscape(text) {
 // ===============================
 
 function getCardInnerHTML(item, cardId) {
+  const id = blogEscape(cardId);
   const face = item.Image
     ? `<img class="blog-face" src="${blogEscape(item.Image)}" alt="${blogEscape(item.Name)}, a 3x5 index card" loading="lazy">`
     : "";
+
+  // In "Your stack" a card is just its picture, with the dot to take it out again.
+  if (cardId.endsWith("-fav")) {
+    return item.Image
+      ? `<div class="card-header stack-face">${face}<div class="favorite-icon" id="${id}-favorite-icon">●</div></div>`
+      : `<div class="card-header"><div class="card-favorite-title"><div class="favorite-icon" id="${id}-favorite-icon">●</div><div class="card-title">${blogEscape(item.Post)}</div></div></div>`;
+  }
+
   const canPrint = item.Pdf || (item.Image && typeof jspdf !== "undefined");
   return `
     <div class="card-header">
       <div class="card-favorite-title">
-        <div class="favorite-icon" id="${blogEscape(cardId)}-favorite-icon">●</div>
+        <div class="favorite-icon" id="${id}-favorite-icon">●</div>
         <div class="card-title">${blogEscape(item.Post)}</div>
       </div>
     </div>
-    <div class="card-body" id="${blogEscape(cardId)}-body">
+    <div class="card-body" id="${id}-body">
       ${face}
+      ${canPrint ? `<div class="row blog-print-row"><button type="button" class="btn2 sm blog-print">Download / print</button></div>` : ""}
       <div class="kick">${blogEscape(item.Date)}${item.Name !== item.Post ? " &middot; card: " + blogEscape(item.Name) : ""}</div>
       <p class="txt">${blogEscape(item.Teaser)}</p>
-      <div class="row">
-        <a class="btn" href="${blogEscape(item.Url)}">Read more</a>
-        ${canPrint ? `<button type="button" class="btn2 blog-print">Download / print</button>` : ""}
-      </div>
+      <div class="row"><a class="btn" href="${blogEscape(item.Url)}">Read more</a></div>
     </div>`;
 }
 

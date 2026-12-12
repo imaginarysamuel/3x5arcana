@@ -207,10 +207,54 @@
 
 .blog-index .card-body img.blog-face {
   display: block;
-  width: 100%;
+  width: calc(100% - 24px);
   max-width: none;
-  margin: -12px 0 14px;
-  border-bottom: 1px solid var(--blue-light);
+  margin: 0 12px 12px;
+  border: 1px solid var(--blue-light);
+  border-radius: 3px;
+}
+
+.blog-index .blog-print-row {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+/* "Your stack": each starred card is just its picture. */
+.blog-index #favorites-list > .card {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: default;
+}
+
+.blog-index #favorites-list > .card + .card {
+  margin-top: 10px;
+}
+
+.blog-index .card-header.stack-face {
+  position: relative;
+  display: block;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+.blog-index .stack-face .blog-face {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--blue-light);
+  border-radius: 3px;
+  box-shadow: var(--card-shadow);
+}
+
+.blog-index .stack-face .favorite-icon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  margin: 0;
+  background: rgba(255, 254, 253, 0.92);
+  box-shadow: 0 0 0 1px var(--blue-light);
 }
 
 .blog-index .card-body .txt {
