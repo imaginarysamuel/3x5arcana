@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMKRV8VBN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PFMKRV8VBN');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="/styles.css">
+  
+  <!-- 🔔 ══════════════════════════════ Update! ══════════════════════════════ -->
+  <title>Keep on the Borderlands (OSE) - 3x5 Arcana</title>
+</head>
+
+<body>
+
+  <!-- HEADER: the nav loads into #menu-container from /main-menu.html -->
+  <header class="header">
+    <div id="menu-container"></div>
+    <div class="page-head">
+    <div class="crumbs"><a href="/#look">Indexes</a> / <a href="/stacks.html">Adventure Stat Cards</a></div>
+    <!-- 🔔 ══════════════════════════════ Update! ══════════════════════════════ -->
+    <h1 class="main-title">Keep on the Borderlands (OSE)</h1>
+    <p class="header-area">Every creature in the classic module B2, by Gary Gygax, as written in the Old-School Essentials SRD. The module's own changes and its named NPCs aren't included.</p>
+    <p class="creator-link"><a class="btn dark" href="https://necroticgnome.com/" target="_blank" rel="noopener">Necrotic Gnome &#8599;</a></p>
+    </div>
+  </header>
+
+  <!-- CONTENT: the card list, with starred cards in "Your stack" -->
+  <main class="index-layout">
+    <aside class="your-stack is-empty" id="your-stack">
+      <div class="tabrow"><h2 class="h2 small">Your stack</h2></div>
+      <div class="panel">
+        <p class="lede" id="stack-count">Click the dot on a card to add it here.</p>
+        <div id="favorites-list"></div>
+        <div id="stack-actions" class="row"></div>
+      </div>
+    </aside>
+    <div class="index-list">
+      <div id="cards-list"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER: about, credits and licenses load from /license_card.html -->
+  <div id="license-container"></div>
+
+  <!-- Where this page's cards come from: OSE SRD monsters (from /OSE_monsters.json),
+       picked for B2's creature list. Built by hand; see the PR that added it. -->
+  <script>
+    const STACK_DATA_URL = "/stacks/stacks_json/b2-keep-on-the-borderlands.json";
+  </script>
+
+  <!-- SCRIPTS -->
+    <!-- 🔔 ══════════════════════════════ Update! ══════════════════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="/scripts/card_print.js"></script>
+  <script src="/scripts/burgermenu_script.js"></script>
+  <script src="/scripts/list_script.js"></script>
+  <script src="/scripts/script.js"></script>
+  <script src="/scripts/monsters_rendering.js"></script>
+  <script src="/scripts/stacks.js"></script>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+       🔔 TO ADD A NEW ADVENTURE STACK:
+       ═══════════════════════════════════════════════════════════════════════════
+       1. Copy this HTML file
+       2. Update as directed above
+       4. That's it! stacks.js handles the rest automatically.
+       -> you can use multiple sheets. just format them like this: 
+          const STACK_DATA_URL = [
+            "https://opensheet.elk.sh/YOUR_ID/Monsters",
+            "https://opensheet.elk.sh/YOUR_ID/Spells",
+            "https://opensheet.elk.sh/YOUR_ID/Items",
+            "https://opensheet.elk.sh/YOUR_ID/Rules"
+          ];
+       ═══════════════════════════════════════════════════════════════════════════ -->
+
+</body>
+</html>
+
+
+
