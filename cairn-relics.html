@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cairn Relics - 3x5 Arcana</title>
+  <meta name="description" content="All 46 relics in the Cairn 2e Reliquary. Searchable and printable on 3x5 index cards.">
+  <link rel="stylesheet" href="styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMKRV8VBN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PFMKRV8VBN');
+  </script>
+</head>
+<body>
+
+  <!-- HEADER: the nav loads into #menu-container from /main-menu.html -->
+  <header class="header">
+    <div id="menu-container"></div>
+    <div class="page-head">
+    <div class="crumbs"><a href="/#look">Indexes</a> / Cairn</div>
+    <h1 class="main-title">Cairn Relics</h1>
+    <p class="header-area">All 46 relics in the Cairn 2e Reliquary. From <a href="https://cairnrpg.com">Cairn</a> 2e, by Yochai Gal. CC BY-SA 4.0.</p>
+    <div class="controls">
+      <label class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+        <span class="visually-hidden">Search relics</span>
+        <input type="search" id="search-bar" placeholder="Search relics…" autocomplete="off">
+      </label>
+    </div>
+    </div>
+  </header>
+
+  <!-- CONTENT: the card list, with starred cards in "Your stack" -->
+  <main class="index-layout">
+    <aside class="your-stack is-empty" id="your-stack">
+      <div class="tabrow"><h2 class="h2 small">Your stack</h2></div>
+      <div class="panel">
+        <p class="lede" id="stack-count">Click the dot on a card to add it here.</p>
+        <div id="favorites-list"></div>
+        <div id="stack-actions" class="row"></div>
+      </div>
+    </aside>
+    <div class="index-list">
+      <div id="cards-list"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER: about, credits and licenses load from /license_card.html -->
+  <div id="license-container"></div>
+
+  <!-- Where this page's cards come from: static JSON built from Cairn's
+       Markdown (github.com/yochaigal/cairn) by tools/cairn_to_json.py.
+       See data/cairn/LICENSE.md. -->
+  <script>
+    const CAIRN_DATA_URL = "/data/cairn/cairn_relics.json";
+    const CAIRN_KIND = "relic";
+    window.sortMode = "alpha";
+  </script>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="/scripts/card_print.js"></script>
+  <script src="/scripts/burgermenu_script.js"></script>
+  <script src="/scripts/list_script.js"></script>
+  <script src="/scripts/script.js"></script>
+  <script src="/scripts/cairn_script.js"></script>
+
+</body>
+</html>
