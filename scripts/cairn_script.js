@@ -3,6 +3,9 @@
 // The page sets CAIRN_DATA_URL (a JSON file in /data/cairn/) and CAIRN_KIND
 // ("monster", "spellbook" or "relic") before this script loads.
 // The JSON is built from Cairn's own Markdown by tools/cairn_to_json.py.
+// CAIRN_KIND "stack" is an adventure's stat cards (stacks/stacks_json/cas-*.json,
+// from tools/cairn_adventures_to_json.py): a mix of monsters and relics, kept
+// in the file's order, with "★ ..." rows as bookmarks.
 
 let data = [];
 
@@ -79,8 +82,8 @@ function renderCairnMonster(item, cardId) {
     ${cardHeader(item, cardId, "")}
     <div class="card-body" id="${cardId}-body">
       ${item.Group ? `<div class="card-kicker">${cairnEscape(item.Group)}</div>` : ""}
-      <div class="statline">${stats}</div>
-      ${notes ? `<div class="divider"></div><div class="abilities">${notes}</div>` : ""}
+      ${stats ? `<div class="statline">${stats}</div>` : ""}
+      ${notes ? `${stats ? '<div class="divider"></div>' : ""}<div class="abilities">${notes}</div>` : ""}
     </div>`;
 }
 
@@ -105,7 +108,22 @@ function renderCairnRelic(item, cardId) {
     </div>`;
 }
 
+function renderCairnBookmark(item) {
+  return `
+    <div class="card-header">
+      <div class="card-favorite-title">
+        <div class="card-title">${cairnEscape(item.Name.substring(1).trim())}</div>
+      </div>
+    </div>`;
+}
+
 function getCardInnerHTML(item, cardId) {
+  if (CAIRN_KIND === "stack") {
+    if (item.Name && item.Name.startsWith("★")) return renderCairnBookmark(item);
+    if (item.Stats) return renderCairnMonster(item, cardId);
+    if (item.Effect) return renderCairnSpellbook(item, cardId);
+    return renderCairnRelic(item, cardId);
+  }
   if (CAIRN_KIND === "monster") return renderCairnMonster(item, cardId);
   if (CAIRN_KIND === "spellbook") return renderCairnSpellbook(item, cardId);
   return renderCairnRelic(item, cardId);
@@ -121,6 +139,7 @@ function firstGroup(item) {
 
 function getSortedData() {
   const rows = data.slice();
+  if (CAIRN_KIND === "stack") return rows;
   if (CAIRN_KIND === "spellbook") return rows.sort((a, b) => a.Roll - b.Roll);
   if (CAIRN_KIND === "monster" && window.sortMode === "group") {
     return rows.sort((a, b) =>
