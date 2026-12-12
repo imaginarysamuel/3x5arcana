@@ -23,8 +23,10 @@ fetch('OSE_monsters.json')
         ...monsterData
       }));
 
+    loadFavorites();
     updateRangeDisplay();
     displayList();
+    displayFavorites(true);
   })
   .catch(error => console.error("Error loading OSE monster data:", error));
 
@@ -86,6 +88,7 @@ function getCardInnerHTML(monster, monsterId) {
     </div>
 
     <div class="card-body" id="${monsterId}-body">
+      <div class="card-kicker">${hdDisplay} HD${stats["Alignment"] ? " · " + stats["Alignment"] : ""}</div>
       <p class="flavor-text">${monster.description || "No description available."}</p>
 
       <div class="divider"></div>
@@ -160,4 +163,11 @@ function updateRangeDisplay() {
   const minDisplay = currentMinLevel === 0.5 ? "½" : currentMinLevel;
   const maxDisplay = currentMaxLevel === 0.5 ? "½" : currentMaxLevel;
   monsterRangeDisplay.textContent = `${minDisplay} - ${maxDisplay}`;
+}
+
+// Bookmarks that divide the list: one per Hit Die, or per letter in A–Z order.
+function getGroupLabel(monster) {
+  if (window.sortMode === 'alpha') return (monster["Name"] || "?").charAt(0).toUpperCase();
+  const hd = extractHD(monster.stats && monster.stats["Hit Dice"]);
+  return `${hd === 0.5 ? "½" : hd} HD`;
 }

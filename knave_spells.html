@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3x5 Arcana</title>
+  <title>Knave Spells - 3x5 Arcana</title>
   <link rel="stylesheet" href="styles.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMKRV8VBN"></script>
   <script>
@@ -15,21 +15,42 @@
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- HEADER: the nav loads into #menu-container from /main-menu.html -->
   <header class="header">
     <div id="menu-container"></div>
-    <h1 class="main-title">Knave Spells - 3x5 Arcana</h1>
-    <p class="header-area">100 Level-less Spells for Knave, by Ben Milton</p>
-<!-- Search bar -->
-<div class="spacer"></div>
-<input type="text" id="search-bar" placeholder="Search spells..." />
-<div class="spacer"></div>
+    <div class="page-head">
+    <div class="crumbs"><a href="/#look">Indexes</a> / Knave</div>
+    <h1 class="main-title">Knave Spells</h1>
+    <p class="header-area">100 Level-less Spells for Knave, by Ben Milton.</p>
+    <div class="controls">
+      <label class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+        <span class="visually-hidden">Search spells</span>
+        <input type="search" id="search-bar" placeholder="Search spells…" autocomplete="off">
+      </label>
+    </div>
+    </div>
+  </header>
 
-     </header>
+  <!-- CONTENT: the card list, with starred cards in "Your stack" -->
+  <main class="index-layout">
+    <aside class="your-stack is-empty" id="your-stack">
+      <div class="tabrow"><h2 class="h2 small">Your stack</h2></div>
+      <div class="panel">
+        <p class="lede" id="stack-count">Click the dot on a card to add it here.</p>
+        <div id="favorites-list"></div>
+        <div id="stack-actions" class="row"></div>
+      </div>
+    </aside>
+    <div class="index-list">
+      <div id="cards-list"></div>
+    </div>
+  </main>
 
-  <div class="spacer"></div>
+  <!-- FOOTER: about, credits and licenses load from /license_card.html -->
+  <div id="license-container"></div>
 
-  <!-- Configuration -->
+  <!-- Where this page's cards come from -->
   <script>
     // A saved snapshot of the Google Sheet, served from this site, so the page
     // doesn't wait on (or depend on) opensheet.elk.sh at load time. The sheet
@@ -38,18 +59,6 @@
     //   curl -s "https://opensheet.elk.sh/1umIkrZB7ehEbC-1lNm6XL6VlQmVAIiSDCQ5HmgqktS8/knave_spells" -o stacks/stacks_json/knave_spells.json
     const STACK_DATA_URL = "/stacks/stacks_json/knave_spells.json";
   </script>
-
-<!-- Favorites section (appears when you have favorites) -->
-<div id="favorites-list"></div>
-
-    <div class="spacer"></div>
-
-    <!-- Dynamic cards rendered here -->
-  <div id="cards-list"></div>
-
-  <!-- License Container -->
-  <div id="license-container"></div>
-  <div class="spacer"></div>
 
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>

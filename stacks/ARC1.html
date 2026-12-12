@@ -13,46 +13,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <link rel="stylesheet" href="/styles.css">
   
-      <!-- 🔔 ══════════════════════════════ Update! ══════════════════════════════ -->
+    <!-- 🔔 ══════════════════════════════ Update! ══════════════════════════════ -->
   <title>The Spear of Horrendous Iron - 3x5 Arcana</title>
 
 </head>
 
 <body>
-  <!-- HEADER -->
+
+  <!-- HEADER: the nav loads into #menu-container from /main-menu.html -->
   <header class="header">
-     <div id="menu-container"></div>
-          
+    <div id="menu-container"></div>
+    <div class="page-head">
+    <div class="crumbs"><a href="/#look">Indexes</a> / <a href="/stacks.html">Adventure Stat Cards</a></div>
     <!-- 🔔 ══════════════════════════════ Update! ══════════════════════════════ -->
     <h1 class="main-title">The Spear of Horrendous Iron</h1>
-    <p>By Samuel Taylor</p>
+    <p class="header-area">By Samuel Taylor</p>
+    </div>
   </header>
 
-  <!-- CONTENT -->
-  <div class="spacer"></div>
-  <div id="favorites-list"></div>
-  <div class="spacer"></div>
-  <div id="cards-list"></div>
-  
-  <!-- License Card -->
+  <!-- CONTENT: the card list, with starred cards in "Your stack" -->
+  <main class="index-layout">
+    <aside class="your-stack is-empty" id="your-stack">
+      <div class="tabrow"><h2 class="h2 small">Your stack</h2></div>
+      <div class="panel">
+        <p class="lede" id="stack-count">Click the dot on a card to add it here.</p>
+        <div id="favorites-list"></div>
+        <div id="stack-actions" class="row"></div>
+      </div>
+    </aside>
+    <div class="index-list">
+      <div id="cards-list"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER: about, credits and licenses load from /license_card.html -->
   <div id="license-container"></div>
 
-  <!-- FOOTER -->
-  <div class="spacer"></div>
-  <img
-    src="/designed-for-use-with_SDRPG-black-transparent.png"
-    alt="Designed for use with Shadowdark Logo"
-    class="share-icon">
-  <div class="spacer"></div>
-
-  <!-- SCRIPTS -->
-      <!-- 🔔 ══════════════════════════════ Update! ══════════════════════════════ -->
+  <!-- Where this page's cards come from -->
   <script>
     const STACK_DATA_URL = [
       "https://opensheet.elk.sh/1hyysIJol042aXXo6lSzWo0sy6lOPAeE5VyVUMEbTVj8/ARC1_Monsters",
       "https://opensheet.elk.sh/1hyysIJol042aXXo6lSzWo0sy6lOPAeE5VyVUMEbTVj8/ARC1_Items"
     ];
-  </script> 
+  </script>
+
+  <!-- SCRIPTS -->
+    <!-- 🔔 ══════════════════════════════ Update! ══════════════════════════════ -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="/scripts/card_print.js"></script>
   <script src="/scripts/burgermenu_script.js"></script>

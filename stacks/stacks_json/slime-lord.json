@@ -1,0 +1,142 @@
+[
+ {
+  "Name": "★ Monsters"
+ },
+ {
+  "Name": "JELLIED SKELETON",
+  "Source": "",
+  "Flavor Text": "",
+  "AC": "11",
+  "HP": "5",
+  "ATK": "1 acidic touch +1 (1d4) or 1 bastard sword +1 (1d10)",
+  "MV": "near",
+  "S": "+1",
+  "D": "+0",
+  "C": "+1",
+  "I": "-2",
+  "W": "+0",
+  "Ch": "-2",
+  "AL": "c",
+  "Level": "1",
+  "Ability 1": "Jellied Undead: Immune to morale checks, poison and acid."
+ },
+ {
+  "Name": "RAKA OOKU - NECROTIC CUBE",
+  "Source": "",
+  "Flavor Text": "",
+  "AC": "11",
+  "HP": "24",
+  "ATK": "1 touch +4 (1d8 + engulf)",
+  "MV": "near",
+  "S": "+3",
+  "D": "+1",
+  "C": "+2",
+  "I": "-4",
+  "W": "+1",
+  "Ch": "-4",
+  "AL": "c",
+  "Level": "5",
+  "Ability 1": "Engulf DC 12 STR or become trapped inside the cube. T ouch attack auto-hits engulfed",
+  "Ability 2": "",
+  "Ability 3": "Necrotic: A creature who dies while engulfed becomes a Jellied Skeleton.",
+  "Ability 4": "Rubbery: Half damage from stabbing weapons."
+ },
+ {
+  "Name": "SLIME EATER",
+  "Source": "",
+  "Flavor Text": "",
+  "AC": "12",
+  "HP": "14",
+  "ATK": "1 bite +2 (1d8)",
+  "MV": "near",
+  "S": "+1",
+  "D": "+2",
+  "C": "+1",
+  "I": "-3",
+  "W": "+1",
+  "Ch": "-3",
+  "AL": "n",
+  "Level": "3",
+  "Ability 1": "Ooze-proof: Immune to poison and acid."
+ },
+ {
+  "Name": "THE COLLECTOR",
+  "Source": "",
+  "Flavor Text": "",
+  "AC": "13",
+  "HP": "10",
+  "ATK": "1 dagger +3 (1d4)",
+  "MV": "near",
+  "S": "+0",
+  "D": "+3",
+  "C": "+1",
+  "I": "-1",
+  "W": "+1",
+  "Ch": "-2",
+  "AL": "c",
+  "Level": "2",
+  "Ability 1": "Stealthy: Once per day The Collector can turn invisible for 3 rounds."
+ },
+ {
+  "Name": "TRANSLUCENT OOZE",
+  "Source": "",
+  "Flavor Text": "",
+  "AC": "9",
+  "HP": "11",
+  "ATK": "1 pseudopod +1 (1d6)",
+  "MV": "near (swim)",
+  "S": "+1",
+  "D": "+0",
+  "C": "+2",
+  "I": "-4",
+  "W": "",
+  "Ch": "-4",
+  "AL": "n",
+  "Level": "2",
+  "Ability 1": "Translucent: Nearly invisible in water - attacks against it have disadvantage."
+ },
+ {
+  "Name": "VILLAGER",
+  "Source": "",
+  "Flavor Text": "",
+  "AC": "10",
+  "HP": "1",
+  "ATK": "1 feeble slap +0 (1)",
+  "MV": "near",
+  "S": "+0",
+  "D": "+0",
+  "C": "+0",
+  "I": "+0",
+  "W": "+0",
+  "Ch": "+0",
+  "AL": "n",
+  "Level": "0"
+ },
+ {
+  "Name": "★ Magic Items"
+ },
+ {
+  "Name": "Boon of the Slime Lord",
+  "Description": "",
+  "Bonus": "",
+  "Benefit": "When anyone with this boon encounters an ooze or slime-related creature, they may make a reaction roll and add 4 to the result in addition to any other bonuses. On a modified result of 12 or greater, the creature is charmed for 1d4 rounds."
+ },
+ {
+  "Name": "Marasoda, the Sludge Slayer",
+  "Description": "",
+  "Bonus": "",
+  "Benefit": "This indestructible magic warhammer has a broad head carved with intricate geometric patterns and an ironwood haft. It does triple\ndamage against oozes and slimes. It was wielded by the ooze-fighting hero Domhnall O’Dunn. He was eventually murdered by the cult, who then stole the hammer and hid it away."
+ },
+ {
+  "Name": "Slime-Proof Holy Symbol of Madeera",
+  "Description": "",
+  "Bonus": "",
+  "Benefit": "This holy symbol is made of brightly polished brass that will never tarnish. It has been specially blessed to repel oozes and slimes\nin near range. Any lawful character may make a DC 11 WIS spellcasting check to rebuke such creatures, forcing them to flee. Targets must make a CHA check opposed\nby the spellcasting check or flee from for 5 rounds. On a failed spellcasting check, the symbol cannot be used again until the next day."
+ },
+ {
+  "Name": "The Trusty Helm",
+  "Description": "",
+  "Bonus": "",
+  "Benefit": "A dented but sound steel spangenhelm with two great, black-tipped aurochs horns. Whenever anyone wearing this helmet is hit with a critical hit, the damage will never\ntake them below 1 hp."
+ }
+]

@@ -117,3 +117,11 @@ monsterRangeMax.addEventListener("input", function () {
 function updateRangeDisplay() {
   monsterRangeDisplay.textContent = `${currentMinLevel} - ${currentMaxLevel}`;
 }
+
+// Bookmarks that divide the list: one per level, or per letter in A–Z order.
+function getGroupLabel(monster) {
+  if (monster["Type"] === "custom-html") return null;
+  if (window.sortMode === 'alpha') return (monster["Name"] || "?").charAt(0).toUpperCase();
+  const level = monster["Level"];
+  return (level === undefined || level === "") ? "Level ?" : `Level ${level}`;
+}

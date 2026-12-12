@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3x5 Arcana inside page, Shadowdark monsters</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400..800&amp;family=Caprasimo&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0b6577;text-underline-offset:3px}a:hover{color:#074a57}
+/* Index card: middle ground between the live site and the mockup */
+.card{display:flex;flex-direction:column;background:#fff9f5;border:1px solid #9ecee6;border-radius:4px;padding:0 20px 20px;transition:transform .1s,box-shadow .1s,background-color .1s}
+/* cards that don't open already look open: white, shadow, no hover jump */
+.card:not(details){background:#fffefd;box-shadow:0 5px 12px rgba(0,0,0,.2)}
+details.card:hover{transform:translateY(-1px);background:#fffefd;box-shadow:0 5px 12px rgba(0,0,0,.2)}
+.ttl{display:flex;align-items:center;gap:8px;font-family:'National Park',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.25;color:#262626;margin:0 -20px 14px;padding:11px 20px 13px 12px;min-height:49px;box-sizing:border-box;background:linear-gradient(#fa8072,#fa8072) left bottom/100% 1px no-repeat,linear-gradient(#fa8072,#fa8072) left calc(100% - 4px)/100% 1px no-repeat;list-style:none;cursor:pointer}
+.ttl::-webkit-details-marker{display:none}
+.card:not(details)>.ttl{cursor:default}
+.ttl .lv{margin-left:auto;font-weight:700}
+.dot{width:7px;height:7px;border-radius:50%;background:#8a8a8a;flex:0 0 7px}
+.dot.on{background:#3399cc}
+.kick{font-family:'Roboto',sans-serif;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:#1f6f9c;margin:-6px 0 10px}
+.txt{font-family:'Roboto',sans-serif;font-size:16px;line-height:1.6;color:#3a3a3a;margin:0 0 18px}
+/* Stacks: collapsed cards overlap like the live site, open ones lift out */
+.stack{display:flex;flex-direction:column}
+.stack>.card{padding-bottom:0;margin-top:-7px}
+.stack>.card:first-child{margin-top:0}
+.stack>.card>.ttl{margin-bottom:0;background:none}
+.stack>.card[open]{background:#fffefd;transform:translate(2%,-2%);box-shadow:0 5px 12px rgba(0,0,0,.2);margin-bottom:15px;padding-bottom:20px;position:relative;z-index:1}
+.stack>.card[open]>.ttl{background:linear-gradient(#fa8072,#fa8072) left bottom/100% 1px no-repeat,linear-gradient(#fa8072,#fa8072) left calc(100% - 4px)/100% 1px no-repeat;margin-bottom:8px}
+details.card .kick{margin-top:0}
+/* open/close: animate the real height (no max-height trick). Browsers without ::details-content just snap open. */
+:root{interpolate-size:allow-keywords}
+details.card::details-content{block-size:0;overflow:hidden;transition:block-size .3s ease-out,content-visibility .3s allow-discrete}
+details.card[open]::details-content{block-size:auto}
+.stack>.card{transition:transform .1s,box-shadow .1s,background-color .1s,padding .3s ease-out,margin .3s ease-out}
+.bookmark{background:#fa8072;border:1px solid #f0a49a;border-radius:4px;margin:7px 0 4px -12px;padding:11px 20px 8px 12px;font-family:'National Park',sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.02em;color:#fffefd;position:relative;z-index:2}
+.rule{height:1px;background:#9ecee6;margin:12px 0}
+.stat{font-family:'Roboto',sans-serif;font-size:15.5px;line-height:1.55;color:#262626;margin:0}
+.stat b{font-weight:700}
+.btn.sm,.btn2.sm{padding:6px 10px;font-size:11.5px}
+
+.tabrow{display:flex;position:relative;z-index:1}
+.panel{background:#eaf5fa;border:1.5px solid #9ecee6;border-radius:0 10px 10px 10px;padding:28px 28px 32px;box-shadow:0 1px 0 #fff inset,0 10px 30px -18px rgba(30,70,100,.35)}
+.tabrow+.panel{margin-top:-1.5px}
+.h2{font-family:'Caprasimo',serif;font-weight:400;font-size:28px;line-height:1;margin:0;color:#3399cc;background:#eaf5fa;padding:12px 24px 10px;border:1.5px solid #9ecee6;border-bottom:0;border-radius:10px 10px 0 0;white-space:nowrap;flex-shrink:0}
+.lede{font-family:'Roboto',sans-serif;font-size:17px;line-height:1.55;color:#33495a;margin:0}
+.btn{display:inline-block;padding:9px 14px;border-radius:6px;background:#22729b;border:1px solid #22729b;color:#ffffff;text-decoration:none;font-family:'Roboto',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{background:#195a80;border-color:#195a80;color:#fff}
+.btn2{display:inline-block;padding:9px 14px;border-radius:6px;border:1px solid #9ecee6;background:#fff9f5;color:#262626;text-decoration:none;font-family:'Roboto',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.btn2:hover{background:#9ecee6;color:#000}
+.card>.row:last-child,.card>.btn:last-child,.card>.btn2:last-child{margin-top:auto;align-self:flex-start}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+</style>
+</helmet>
+<div style="font-family: 'Roboto', sans-serif; color: #262626; background-color: #fff9f5; background-image: linear-gradient(rgba(158,206,230,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(158,206,230,.7) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px; min-height: 100%;">
+<header style="background: #fa8072; padding: 18px 24px 36px;">
+<nav style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+<img src="/_blob/7d541c2b7c15ebfddf4ff1084a5d6eca" alt="3x5 Arcana" style="width: 170px; height: auto;">
+<div style="display: flex; flex-wrap: wrap; gap: 10px 22px; font-family: 'National Park', sans-serif; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .03em;">
+<a href="#look" style="color: #262626; text-decoration: none;">Indexes</a>
+<a href="#make" style="color: #262626; text-decoration: none;">Generators</a>
+<a href="#play" style="color: #262626; text-decoration: none;">Games</a>
+<a href="#read" style="color: #262626; text-decoration: none;">Blog</a>
+<a href="#play" style="color: #262626; text-decoration: none;">Shop</a>
+</div>
+</nav>
+<div style="max-width: 1120px; margin: 36px auto 0;">
+<div style="font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px;"><a href="#" style="color: #262626;">Indexes</a> / Shadowdark</div>
+<h1 style="font-family: 'Caprasimo', serif; font-weight: 400; font-size: 48px; line-height: 1.05; margin: 0;">Shadowdark Monsters</h1>
+<p style="font-family: 'Roboto', sans-serif; font-size: 18px; line-height: 1.55; margin: 12px 0 24px; max-width: 620px;">Every monster in the core rules. Click a card to open it. Star it to add it to your stack, then print the stack on 3x5s.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center;">
+<label style="flex: 1 1 380px; max-width: 560px; display: flex; align-items: center; gap: 10px; background: #fffefd; border: 1px solid #f0a49a; border-radius: 10px; padding: 12px 16px; font-size: 17px;">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input type="search" placeholder="Search monsters…" style="border: 0; outline: 0; flex: 1; font: inherit; background: transparent;"></label>
+<div class="row"><span class="btn sm" style="font-size: 12.5px; padding: 9px 14px;">Level</span><span class="btn2" style="font-size: 12.5px;">A–Z</span></div>
+<label style="display: flex; align-items: center; gap: 10px; font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase;">Level 0–30 <input type="range" min="0" max="30" value="30" style="accent-color: #22729b; width: 180px;"></label>
+</div>
+</div>
+</header>
+<main style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 480px)); justify-content: center; gap: 40px 56px; align-items: start;">
+<div>
+<div class="bookmark">Level 0</div>
+<div class="stack">
+<details class="card">
+<summary class="ttl"><span class="dot"></span>Jellyfish<span class="lv">0</span></summary>
+<div class="kick">Level 0 · Neutral</div>
+<p class="txt" style="font-style: italic; margin-bottom: 4px;">Hand-sized, purple sea jellies with stinging tentacles.</p>
+<div class="rule"></div>
+<p class="stat"><b>AC</b> 11, <b>HP</b> 1, <b>ATK</b> 1 sting +1 (1 + toxin), <b>MV</b> close (swim)<br><b>S</b> -4, <b>D</b> 1, <b>C</b> 0, <b>I</b> -4, <b>W</b> 1, <b>Ch</b> -4, <b>AL</b> N, <b>LV</b> 0</p>
+<div class="rule"></div>
+<p class="stat" style="margin-bottom: 6px;"><b>Toxin.</b> DC 9 CON or paralyzed 1d4 rounds.</p>
+<div class="row" style="margin-top: 14px;"><a class="btn2 sm" href="#">Copy</a><a class="btn2 sm" href="#">Print card</a></div>
+</details>
+<details class="card" open>
+<summary class="ttl"><span class="dot on"></span>Kobold<span class="lv">0</span></summary>
+<div class="kick">Level 0 · Chaotic</div>
+<p class="txt" style="font-style: italic; margin-bottom: 4px;">Puny, scaled coyote-lizards that dwell underground.</p>
+<div class="rule"></div>
+<p class="stat"><b>AC</b> 13, <b>HP</b> 1, <b>ATK</b> 1 spear (close/near) +0 (1d6), <b>MV</b> near<br><b>S</b> -2, <b>D</b> 2, <b>C</b> 0, <b>I</b> -1, <b>W</b> 0, <b>Ch</b> -1, <b>AL</b> C, <b>LV</b> 0</p>
+<div class="rule"></div>
+<p class="stat" style="margin-bottom: 6px;"><b>Dodge.</b> 1/day, an attack that would hit misses instead.</p>
+<div class="row" style="margin-top: 14px;"><a class="btn2 sm" href="#">Copy</a><a class="btn2 sm" href="#">Print card</a></div>
+</details>
+<details class="card">
+<summary class="ttl"><span class="dot"></span>Rat<span class="lv">0</span></summary>
+<div class="kick">Level 0 · Neutral</div>
+<p class="txt" style="font-style: italic; margin-bottom: 4px;">Rangy, plague-carrying rodents that infest underground places.</p>
+<div class="rule"></div>
+<p class="stat"><b>AC</b> 10, <b>HP</b> 1, <b>ATK</b> 1 bite +0 (1 + disease), <b>MV</b> near<br><b>S</b> -3, <b>D</b> 0, <b>C</b> 1, <b>I</b> -3, <b>W</b> 1, <b>Ch</b> -3, <b>AL</b> N, <b>LV</b> 0</p>
+<div class="rule"></div>
+<p class="stat" style="margin-bottom: 6px;"><b>Disease.</b> DC 9 CON or 1d4 CON damage (can't heal while ill). Repeat check once per day; ends on success. Die at 0 CON.</p>
+<div class="row" style="margin-top: 14px;"><a class="btn2 sm" href="#">Copy</a><a class="btn2 sm" href="#">Print card</a></div>
+</details>
+<details class="card">
+<summary class="ttl"><span class="dot"></span>Scorpion<span class="lv">0</span></summary>
+<div class="kick">Level 0 · Neutral</div>
+<p class="txt" style="font-style: italic; margin-bottom: 4px;">Desert-dwelling arachnids with pincers and curved tail stingers.</p>
+<div class="rule"></div>
+<p class="stat"><b>AC</b> 11, <b>HP</b> 1, <b>ATK</b> 1 sting +1 (1 + poison), <b>MV</b> near (climb)<br><b>S</b> -4, <b>D</b> 1, <b>C</b> 0, <b>I</b> -4, <b>W</b> 0, <b>Ch</b> -4, <b>AL</b> N, <b>LV</b> 0</p>
+<div class="rule"></div>
+<p class="stat" style="margin-bottom: 6px;"><b>Poison.</b> DC 9 CON or go to 0 HP.</p>
+<div class="row" style="margin-top: 14px;"><a class="btn2 sm" href="#">Copy</a><a class="btn2 sm" href="#">Print card</a></div>
+</details>
+<details class="card">
+<summary class="ttl"><span class="dot"></span>Spider<span class="lv">0</span></summary>
+<div class="kick">Level 0 · Neutral</div>
+<p class="txt" style="font-style: italic; margin-bottom: 4px;">Silent, web-weaving arachnids with a flesh-dissolving venom.</p>
+<div class="rule"></div>
+<p class="stat"><b>AC</b> 11, <b>HP</b> 1, <b>ATK</b> 1 bite +1 (1 + poison), <b>MV</b> near (climb)<br><b>S</b> -4, <b>D</b> 1, <b>C</b> 0, <b>I</b> -4, <b>W</b> 0, <b>Ch</b> -4, <b>AL</b> N, <b>LV</b> 0</p>
+<div class="rule"></div>
+<p class="stat" style="margin-bottom: 6px;"><b>Poison.</b> DC 9 CON or take 1d4 damage.</p>
+<div class="row" style="margin-top: 14px;"><a class="btn2 sm" href="#">Copy</a><a class="btn2 sm" href="#">Print card</a></div>
+</details>
+</div>
+<div class="bookmark" style="margin-top: 14px;">Level 1</div>
+<div class="stack">
+<details class="card">
+<summary class="ttl"><span class="dot on"></span>Acolyte<span class="lv">1</span></summary>
+<div class="kick">Level 1 · Lawful</div>
+<p class="txt" style="font-style: italic; margin-bottom: 4px;">A religious trainee who knows basic rites and rituals.</p>
+<div class="rule"></div>
+<p class="stat"><b>AC</b> 12, <b>HP</b> 4, <b>ATK</b> 1 mace +1 (1d6) or 1 spell +2, <b>MV</b> near<br><b>S</b> 1, <b>D</b> -1, <b>C</b> 0, <b>I</b> -1, <b>W</b> 2, <b>Ch</b> 0, <b>AL</b> L, <b>LV</b> 1</p>
+<div class="rule"></div>
+<p class="stat" style="margin-bottom: 6px;"><b>Healing Touch (WIS Spell).</b> DC 11. Heal one creature within close for 1d4 HP.</p>
+<div class="row" style="margin-top: 14px;"><a class="btn2 sm" href="#">Copy</a><a class="btn2 sm" href="#">Print card</a></div>
+</details>
+<details class="card">
+<summary class="ttl"><span class="dot"></span>Apprentice<span class="lv">1</span></summary>
+<div class="kick">Level 1 · Neutral</div>
+<p class="txt" style="font-style: italic; margin-bottom: 4px;">A cloaked magician with a thin, freshly bound</p>
+<div class="rule"></div>
+<p class="stat"><b>AC</b> 11, <b>HP</b> 3, <b>ATK</b> 1 dagger (close/near) +1 (1d4) or 1 spell +2, <b>MV</b> near<br><b>S</b> -1, <b>D</b> 1, <b>C</b> -1, <b>I</b> 2, <b>W</b> 0, <b>Ch</b> 0, <b>AL</b> N, <b>LV</b> 1</p>
+<div class="rule"></div>
+<p class="stat" style="margin-bottom: 6px;"><b>Beguile (INT Spell).</b> DC 11. Focus. One target in near of LV 2 or less is stupefied for the duration.</p>
+<p class="stat" style="margin-bottom: 6px;"><b>Magic Bolt (INT Spell).</b> DC 11. 1d4 damage to one target within far.</p>
+<div class="row" style="margin-top: 14px;"><a class="btn2 sm" href="#">Copy</a><a class="btn2 sm" href="#">Print card</a></div>
+</details>
+<details class="card">
+<summary class="ttl"><span class="dot"></span>Badger<span class="lv">1</span></summary>
+<div class="kick">Level 1 · Neutral</div>
+<p class="txt" style="font-style: italic; margin-bottom: 4px;">Fierce, clawed burrowers with black-and-white face stripes</p>
+<div class="rule"></div>
+<p class="stat"><b>AC</b> 11, <b>HP</b> 5, <b>ATK</b> 2 claw +2 (1d4), <b>MV</b> near (burrow)<br><b>S</b> 2, <b>D</b> 0, <b>C</b> 1, <b>I</b> -3, <b>W</b> 1, <b>Ch</b> -2, <b>AL</b> N, <b>LV</b> 1</p>
+<div class="rule"></div>
+<p class="stat" style="margin-bottom: 6px;"><b>Rage.</b> 1/day, immune to morale checks, +1d4 damage (3 rounds).</p>
+<div class="row" style="margin-top: 14px;"><a class="btn2 sm" href="#">Copy</a><a class="btn2 sm" href="#">Print card</a></div>
+</details>
+<details class="card">
+<summary class="ttl"><span class="dot"></span>Bandit<span class="lv">1</span></summary>
+<div class="kick">Level 1 · Chaotic</div>
+<p class="txt" style="font-style: italic; margin-bottom: 4px;">Hard-bitten rogue in tattered leathers and a hooded cloak.</p>
+<div class="rule"></div>
+<p class="stat"><b>AC</b> 13, <b>HP</b> 4, <b>ATK</b> 1 club +1 (1d4) or 1 shortbow (far) +0 (1d4), <b>MV</b> near<br><b>S</b> 1, <b>D</b> 0, <b>C</b> 0, <b>I</b> -1, <b>W</b> 0, <b>Ch</b> -1, <b>AL</b> C, <b>LV</b> 1</p>
+<div class="rule"></div>
+<p class="stat" style="margin-bottom: 6px;"><b>Ambush.</b> Deal an extra die of damage when undetected.</p>
+<div class="row" style="margin-top: 14px;"><a class="btn2 sm" href="#">Copy</a><a class="btn2 sm" href="#">Print card</a></div>
+</details>
+<details class="card">
+<summary class="ttl"><span class="dot"></span>Beastman<span class="lv">1</span></summary>
+<div class="kick">Level 1 · Chaotic</div>
+<p class="txt" style="font-style: italic; margin-bottom: 4px;">A cave hominid with scraggly fur and a stone-tipped spear.</p>
+<div class="rule"></div>
+<p class="stat"><b>AC</b> 12 (leather), <b>HP</b> 5, <b>ATK</b> 1 spear (close/near) +2 (1d6 + 1), <b>MV</b> near<br><b>S</b> 2, <b>D</b> 1, <b>C</b> 1, <b>I</b> -2, <b>W</b> 1, <b>Ch</b> -1, <b>AL</b> C, <b>LV</b> 1</p>
+<div class="rule"></div>
+<p class="stat" style="margin-bottom: 6px;"><b>Brutal.</b> +1 damage with melee weapons (included).</p>
+<div class="row" style="margin-top: 14px;"><a class="btn2 sm" href="#">Copy</a><a class="btn2 sm" href="#">Print card</a></div>
+</details>
+<details class="card">
+<summary class="ttl"><span class="dot"></span>Centipede, Giant<span class="lv">1</span></summary>
+<div class="kick">Level 1 · Neutral</div>
+<p class="txt" style="font-style: italic; margin-bottom: 4px;">Blood-red, feathery centipedes the size of a human arm. Their bite injects a burning poison that cramps muscles.</p>
+<div class="rule"></div>
+<p class="stat"><b>AC</b> 11, <b>HP</b> 4, <b>ATK</b> 1 bite +1 (1d4 + poison), <b>MV</b> near (climb)<br><b>S</b> -3, <b>D</b> 1, <b>C</b> 0, <b>I</b> -4, <b>W</b> -3, <b>Ch</b> -4, <b>AL</b> N, <b>LV</b> 1</p>
+<div class="rule"></div>
+<p class="stat" style="margin-bottom: 6px;"><b>Poison.</b> DC 12 CON or paralyzed 1d4 rounds.</p>
+<div class="row" style="margin-top: 14px;"><a class="btn2 sm" href="#">Copy</a><a class="btn2 sm" href="#">Print card</a></div>
+</details>
+</div>
+</div>
+<aside style="position: sticky; top: 24px;">
+<div class="tabrow"><h2 class="h2" style="font-size: 22px; padding: 10px 18px 8px;">Your stack</h2></div>
+<div class="panel" style="padding: 20px;">
+<p class="lede" style="font-size: 15px; margin-bottom: 14px;">2 starred cards. They stay here between visits.</p>
+<div class="stack">
+<details class="card">
+<summary class="ttl"><span class="dot on"></span>Kobold<span class="lv">0</span></summary>
+<div class="kick">Level 0 · Chaotic</div>
+<p class="txt" style="font-style: italic; margin-bottom: 4px;">Puny, scaled coyote-lizards that dwell underground.</p>
+<div class="rule"></div>
+<p class="stat"><b>AC</b> 13, <b>HP</b> 1, <b>ATK</b> 1 spear (close/near) +0 (1d6), <b>MV</b> near<br><b>S</b> -2, <b>D</b> 2, <b>C</b> 0, <b>I</b> -1, <b>W</b> 0, <b>Ch</b> -1, <b>AL</b> C, <b>LV</b> 0</p>
+<div class="rule"></div>
+<p class="stat" style="margin-bottom: 6px;"><b>Dodge.</b> 1/day, an attack that would hit misses instead.</p>
+<div class="row" style="margin-top: 14px;"><a class="btn2 sm" href="#">Copy</a><a class="btn2 sm" href="#">Print card</a></div>
+</details>
+<details class="card">
+<summary class="ttl"><span class="dot on"></span>Acolyte<span class="lv">1</span></summary>
+<div class="kick">Level 1 · Lawful</div>
+<p class="txt" style="font-style: italic; margin-bottom: 4px;">A religious trainee who knows basic rites and rituals.</p>
+<div class="rule"></div>
+<p class="stat"><b>AC</b> 12, <b>HP</b> 4, <b>ATK</b> 1 mace +1 (1d6) or 1 spell +2, <b>MV</b> near<br><b>S</b> 1, <b>D</b> -1, <b>C</b> 0, <b>I</b> -1, <b>W</b> 2, <b>Ch</b> 0, <b>AL</b> L, <b>LV</b> 1</p>
+<div class="rule"></div>
+<p class="stat" style="margin-bottom: 6px;"><b>Healing Touch (WIS Spell).</b> DC 11. Heal one creature within close for 1d4 HP.</p>
+<div class="row" style="margin-top: 14px;"><a class="btn2 sm" href="#">Copy</a><a class="btn2 sm" href="#">Print card</a></div>
+</details>
+</div>
+<div class="row" style="margin-top: 16px;"><a class="btn" href="#">Print my stack</a></div>
+</div>
+</aside>
+</main>
+<footer style="background: #262626; color: #f7f7f7; padding: 48px 24px;">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; font-size: 15px; line-height: 1.65; font-family: 'Roboto', sans-serif;">
+<div style="flex: 1 1 360px;"><b>About.</b> The humble 3x5 card captures the soul of flexible, creative dungeon delving. Find me on the Shadowdark and NSR Discords. <i>Get ye into that darkness, ye mad fools!</i> Samuel</div>
+<div style="display: flex; flex-direction: column; gap: 4px;"><a href="#" style="color: #9ecee6;">Credits</a><a href="#" style="color: #9ecee6;">Licenses</a><a href="#" style="color: #9ecee6;">Publish for 3x5 games: Mark of the Broken Heart</a></div>
+<div style="font-size: 13px; color: #c9c9c9; max-width: 260px;">Designed for use with Shadowdark RPG and Old-School Essentials. [License logos]</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2200}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

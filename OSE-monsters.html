@@ -16,58 +16,59 @@
   
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3x5 Arcana</title>
+  <title>OSE Monsters - 3x5 Arcana</title>
   <link rel="stylesheet" href="styles.css">
   </head>
 <body>
 
-
-  <!-- HEADER -->
+  <!-- HEADER: the nav loads into #menu-container from /main-menu.html -->
   <header class="header">
     <div id="menu-container"></div>
-    <h1 class="main-title">3x5 Arcana: OSE Monsters</h1>
-
-    <!-- SEARCH BAR -->
-    <input type="text" id="search-bar" placeholder="Search Monsters...">
-
-    <!-- Radio Buttons -->
-<div id="sort-group" class="sort-group">
-  <label class="sort-option">
-    <input type="radio" name="sort-mode" value="level" checked>
-    <span class="dot"></span>
-    <span class="label-text">HD</span>
-  </label>
-
-  <label class="sort-option">
-    <input type="radio" name="sort-mode" value="alpha">
-    <span class="dot"></span>
-    <span class="label-text">A–Z</span>
-  </label>
-</div>  
-    
-    <!-- FILTER CONTAINER -->
-    <div id="monster-filter-container">
-      <div class="spell-range-container">
-        <label class="slider-label" for="range-min">HD:</label>
-        <span id="range-display">0 - 30</span>
-        <div class="slider-inputs">
-          <input type="range" id="range-min" value="0" step="1" min="0" max="30">
-          <input type="range" id="range-max" value="30" step="1" min="0" max="30">
+    <div class="page-head">
+    <div class="crumbs"><a href="/#look">Indexes</a> / Old-School Essentials</div>
+    <h1 class="main-title">OSE Monsters</h1>
+    <div class="controls">
+      <label class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+        <span class="visually-hidden">Search monsters</span>
+        <input type="search" id="search-bar" placeholder="Search monsters…" autocomplete="off">
+      </label>
+      <div id="sort-group" class="sort-group" role="radiogroup" aria-label="Sort by">
+        <label class="sort-option"><input type="radio" name="sort-mode" value="level" checked><span class="label-text">HD</span></label>
+        <label class="sort-option"><input type="radio" name="sort-mode" value="alpha"><span class="label-text">A–Z</span></label>
+      </div>
+      <div id="monster-filter-container">
+        <div class="spell-range-container">
+          <span class="slider-label">HD</span>
+          <span id="range-display">0 - 30</span>
+          <div class="slider-inputs">
+            <input type="range" id="range-min" value="0" step="1" min="0" max="30" aria-label="Lowest HD">
+            <input type="range" id="range-max" value="30" step="1" min="0" max="30" aria-label="Highest HD">
+          </div>
         </div>
       </div>
     </div>
+    </div>
   </header>
 
-  <div class="spacer"></div>
-  <div id="favorites-list"></div>
-  <div class="spacer"></div>
-  <div id="cards-list"></div>
+  <!-- CONTENT: the card list, with starred cards in "Your stack" -->
+  <main class="index-layout">
+    <aside class="your-stack is-empty" id="your-stack">
+      <div class="tabrow"><h2 class="h2 small">Your stack</h2></div>
+      <div class="panel">
+        <p class="lede" id="stack-count">Click the dot on a card to add it here.</p>
+        <div id="favorites-list"></div>
+        <div id="stack-actions" class="row"></div>
+      </div>
+    </aside>
+    <div class="index-list">
+      <div id="cards-list"></div>
+    </div>
+  </main>
 
-    <!-- License Card -->
+  <!-- FOOTER: about, credits and licenses load from /license_card.html -->
   <div id="license-container"></div>
-    <div class="spacer"></div>
-  
-  
+
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="/scripts/card_print.js"></script>

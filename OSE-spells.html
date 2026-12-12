@@ -18,68 +18,59 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- HEADER -->
+
+  <!-- HEADER: the nav loads into #menu-container from /main-menu.html -->
   <header class="header">
     <div id="menu-container"></div>
-    <h1 class="main-title">3x5 Arcana: OSE Spells</h1>
-    
-    <!-- Search Bar -->
-    <input type="text" id="search-bar" placeholder="Search Spells...">
-    
-    <!-- Radio Buttons -->
-    <div id="sort-group" class="sort-group">
-      <label class="sort-option">
-        <input type="radio" name="sort-mode" value="level" checked>
-        <span class="dot"></span>
-        <span class="label-text">Level</span>
+    <div class="page-head">
+    <div class="crumbs"><a href="/#look">Indexes</a> / Old-School Essentials</div>
+    <h1 class="main-title">OSE Spells</h1>
+    <div class="controls">
+      <label class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+        <span class="visually-hidden">Search spells</span>
+        <input type="search" id="search-bar" placeholder="Search spells…" autocomplete="off">
       </label>
-      <label class="sort-option">
-        <input type="radio" name="sort-mode" value="alpha">
-        <span class="dot"></span>
-        <span class="label-text">A–Z</span>
-      </label>
-    </div>
-    
-    <!-- Filter Container -->
-    <div id="spell-filter-container">
-      <div class="spell-range-container">
-        <label class="slider-label" for="slider-min">Level:</label>
-        <span id="spell-range-display">1 - 6</span>
-        <div class="slider-inputs">
-          <input type="range" id="slider-min" value="1" step="1" min="1" max="6">
-          <input type="range" id="slider-max" value="6" step="1" min="1" max="6">
+      <div id="sort-group" class="sort-group" role="radiogroup" aria-label="Sort by">
+        <label class="sort-option"><input type="radio" name="sort-mode" value="level" checked><span class="label-text">Level</span></label>
+        <label class="sort-option"><input type="radio" name="sort-mode" value="alpha"><span class="label-text">A–Z</span></label>
+      </div>
+      <div id="spell-filter-container">
+        <div class="spell-range-container">
+          <span class="slider-label">Level</span>
+          <span id="spell-range-display">1 - 6</span>
+          <div class="slider-inputs">
+            <input type="range" id="slider-min" value="1" step="1" min="1" max="6" aria-label="Lowest Level">
+            <input type="range" id="slider-max" value="6" step="1" min="1" max="6" aria-label="Highest Level">
+          </div>
         </div>
       </div>
+      <div class="filter-group">
+        <label><input type="checkbox" id="filter-magic-user" checked> Magic-User</label>
+        <label><input type="checkbox" id="filter-cleric" checked> Cleric</label>
+      </div>
     </div>
-    
-    <!-- Class Filters -->
-    <div class="filter-group">
-      <label><input type="checkbox" id="filter-magic-user" checked> Magic-User</label>
-      <label><input type="checkbox" id="filter-cleric" checked> Cleric</label>
     </div>
   </header>
-  
-  <!-- Spacer for Proper Header Positioning -->
-  <div class="spacer"></div>
-  
-  <!-- Favorites List -->
-  <div id="favorites-list"></div>
-  <div class="spacer"></div>
-  
-  <!-- Cards List -->
-  <div id="cards-list"></div>
- 
-  <!-- License Card -->
+
+  <!-- CONTENT: the card list, with starred cards in "Your stack" -->
+  <main class="index-layout">
+    <aside class="your-stack is-empty" id="your-stack">
+      <div class="tabrow"><h2 class="h2 small">Your stack</h2></div>
+      <div class="panel">
+        <p class="lede" id="stack-count">Click the dot on a card to add it here.</p>
+        <div id="favorites-list"></div>
+        <div id="stack-actions" class="row"></div>
+      </div>
+    </aside>
+    <div class="index-list">
+      <div id="cards-list"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER: about, credits and licenses load from /license_card.html -->
   <div id="license-container"></div>
- 
-  <div class="spacer"></div>
-  
-  <!-- Logo Image -->
-  <img src="/designed_for_use_with_OSE_white.png" 
-       alt="Old-School Essentials Logo" 
-       class="share-icon">
-  <div class="spacer"></div>
-  
+
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="/scripts/card_print.js"></script>

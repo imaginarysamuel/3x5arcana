@@ -1,0 +1,196 @@
+[
+ {
+  "Name": "★ Monsters"
+ },
+ {
+  "Name": "Giant Rat",
+  "Source": "SD",
+  "Flavor Text": "",
+  "AC": "11",
+  "HP": "5",
+  "ATK": "1 bite +1, 1d4 (1d4 + disease)",
+  "MV": "Near",
+  "S": "-2",
+  "D": "1",
+  "C": "1",
+  "I": "-2",
+  "W": "1",
+  "Ch": "-2",
+  "AL": "",
+  "Level": "1",
+  "Ability 1": "Disease.  DC 12 CON or 1d4 CON damage (can’t heal while ill).  Repeat check once per day.  Ends on success.  Die at 0 CON."
+ },
+ {
+  "Name": "Kobold",
+  "Source": "SD",
+  "Flavor Text": "",
+  "AC": "13",
+  "HP": "1",
+  "ATK": "1 spear (close/near) +0 (1d6) or 1 Shortbow (far) +1 (1d4)",
+  "MV": "Near",
+  "S": "-2",
+  "D": "2",
+  "C": "0",
+  "I": "-1",
+  "W": "0",
+  "Ch": "-1",
+  "AL": "",
+  "Level": "0",
+  "Ability 1": "Dodge.  1/day, an attack that would hit misses instead."
+ },
+ {
+  "Name": "Lizardfolk Warrior",
+  "Source": "SD",
+  "Flavor Text": "",
+  "AC": "14",
+  "HP": "11",
+  "ATK": "1 spear (close/near) +2 (1d6)",
+  "MV": "Near (Swim)",
+  "S": "1",
+  "D": "1",
+  "C": "2",
+  "I": "-1",
+  "W": "1",
+  "Ch": "-2",
+  "AL": "",
+  "Level": "2"
+ },
+ {
+  "Name": "Enchanted Ivy Roots",
+  "Source": "LK1",
+  "Flavor Text": "",
+  "AC": "8",
+  "HP": "4",
+  "ATK": "1 Squeeze +1, 1d4 (1d6 vs ‘Grabbed’ creatures)",
+  "MV": "None",
+  "S": "1",
+  "D": "0",
+  "C": "1",
+  "I": "-3",
+  "W": "-1",
+  "Ch": "-1",
+  "AL": "",
+  "Level": "1",
+  "Ability 1": "Grab.  +1 vs DEX (Opposed Check).  On success, target is ‘Grabbed’"
+ },
+ {
+  "Name": "Skeletal Squire",
+  "Source": "LK1",
+  "Flavor Text": "",
+  "AC": "12",
+  "HP": "8",
+  "ATK": "2 shortsword +1 (1d6)",
+  "MV": "Near",
+  "S": "1",
+  "D": "1",
+  "C": "2",
+  "I": "-2",
+  "W": "0",
+  "Ch": "-1",
+  "AL": "",
+  "Level": "1",
+  "Ability 1": "Undead.  Immune to morale checks."
+ },
+ {
+  "Name": "Kall'eth, Lizardfolk Shaman",
+  "Source": "LK1",
+  "Flavor Text": "",
+  "AC": "12",
+  "HP": "14",
+  "ATK": "1 Staff +2 (1d4)",
+  "MV": "Near",
+  "S": "2",
+  "D": "1",
+  "C": "2",
+  "I": "1",
+  "W": "3",
+  "Ch": "0",
+  "AL": "",
+  "Level": "2",
+  "Ability 1": "Gust.  +3, DC 11  \nDuration: Instant  |  Range:  Far\nA fierce wind pushes all creatures in a near-sized cube 10’ away.  Target creatures may make a STR check vs. Kall'eth's spellcasting roll to resist movement.  Torches in the area have a 50% chance of going out.",
+  "Ability 2": "Thunderclap.  +3, DC 11.\nDuration: Instant  |  Range:  Far\nA sonic thunder clap targets a creature Kall’eth can see for 1d4 damage."
+ },
+ {
+  "Name": "Knight of Morghast",
+  "Source": "LK1",
+  "Flavor Text": "",
+  "AC": "13",
+  "HP": "10",
+  "ATK": "1 longsword +2 (1d8)",
+  "MV": "Near",
+  "S": "2",
+  "D": "1",
+  "C": "2",
+  "I": "-2",
+  "W": "1",
+  "Ch": "-1",
+  "AL": "",
+  "Level": "2",
+  "Ability 1": "Undead.  Immune to morale checks."
+ },
+ {
+  "Source": "",
+  "Name": "★ Magic Items"
+ },
+ {
+  "Source": "",
+  "Name": "Potion of Healing (1d4)",
+  "Description": "A glass bottle with a fizzy, lemon-vanilla liquid inside.",
+  "Bonus": "",
+  "Benefit": "The imbiber of this potion regains 1d4 hit points."
+ },
+ {
+  "Source": "",
+  "Name": "Potion of Healing (1d8)",
+  "Description": "A glass bottle with a fizzy, lemon-vanilla liquid inside.",
+  "Bonus": "",
+  "Benefit": "The imbiber of this potion regains 1d8 hit points."
+ },
+ {
+  "Source": "",
+  "Name": "Leather Armor, +1",
+  "Description": "",
+  "Bonus": "+1 to AC"
+ },
+ {
+  "Source": "",
+  "Name": "Short Sword, +1",
+  "Description": "",
+  "Bonus": "+1 to Atk and Dmg Rolls"
+ },
+ {
+  "Source": "LK1",
+  "Name": "Galen's Fireblade",
+  "Description": "A golden hilted sword with a sharp, black nightsteel blade.  When the sword takes a life, it issues forth the black smoke of Morghast’s breath.\r",
+  "Bonus": "+1 to Atk and Dmg Rolls",
+  "Benefit": "Once per day, you can add 1d4 fire damage to an attack after learning if the attack was a hit.\n"
+ },
+ {
+  "Source": "SD",
+  "Name": "Scroll of Cure Wounds",
+  "Description": "Tucked inside a clay vase is a helpful scroll.",
+  "Bonus": "",
+  "Benefit": "Tier 1, priest\r\nDuration: Instant\r\nRange: Close\r\nYour touch restores ebbing life.\r\nRoll a number of d6s equal to 1 +\r\nhalf your level (rounded down).\r\nOne target you touch regains\r\nthat many hit points."
+ },
+ {
+  "Source": "SD",
+  "Name": "Scroll of Protection from Evil",
+  "Description": "Tucked inside a clay vase is a helpful scroll.",
+  "Bonus": "",
+  "Benefit": "Tier 1, priest, wizard\r\nDuration: Focus\r\nRange: Close\r\nFor the spell’s duration, chaotic\r\nbeings have disadvantage\r\non attack rolls and hostile\r\nspellcasting checks against the\r\ntarget. These beings also can’t\r\npossess, compel, or beguile it.\r\nWhen cast on an alreadypossessed\r\ntarget, the possessing\r\nentity makes a CHA check vs.\r\nthe last spellcasting check. On a\r\nfailure, the entity is expelled."
+ },
+ {
+  "Source": "SD",
+  "Name": "Scroll of Shield of Faith",
+  "Description": "Tucked inside a clay vase is a helpful scroll.",
+  "Bonus": "",
+  "Benefit": "Tier 1, priest\r\nDuration: 5 rounds\r\nRange: Self\r\nA protective force wrought of\r\nyour holy conviction surrounds\r\nyou. You gain a +2 bonus to your\r\narmor class for the duration."
+ },
+ {
+  "Source": "SD",
+  "Name": "Scroll of Turn Undead",
+  "Description": "Tucked inside a clay vase is a helpful scroll.",
+  "Bonus": "",
+  "Benefit": "Tier 1, priest\r\nDuration: Instant\r\nRange: Near\r\nYou rebuke undead creatures,\r\nforcing them to flee. You must\r\npresent a holy symbol to cast\r\nthis spell.\r\nUndead creatures within near\r\nof you must make a CHA check\r\nvs. your spellcasting check. If a\r\ncreature fails by 10+ points and is\r\nequal to or less than your level, it\r\nis destroyed. Otherwise, on a fail,\r\nit flees from you for 5 rounds."
+ }
+]
