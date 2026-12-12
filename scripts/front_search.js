@@ -15,7 +15,10 @@
     ["/magic_items.json", "Shadowdark item", "/magic-items.html", "list"],
     ["/OSE_monsters.json", "OSE monster", "/OSE-monsters.html", "keys"],
     ["/OSE_spells.json", "OSE spell", "/OSE-spells.html", "keys"],
-    ["/stacks/stacks_json/knave_spells.json", "Knave spell", "/knave_spells.html", "list"]
+    ["/stacks/stacks_json/knave_spells.json", "Knave spell", "/knave_spells.html", "list"],
+    ["/data/cairn/cairn_monsters.json", "Cairn monster", "/cairn-monsters.html", "list"],
+    ["/data/cairn/cairn_spellbooks.json", "Cairn spellbook", "/cairn-spellbooks.html", "list"],
+    ["/data/cairn/cairn_relics.json", "Cairn relic", "/cairn-relics.html", "list"]
   ];
 
   let entries = null;
