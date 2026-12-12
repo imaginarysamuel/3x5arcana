@@ -45,17 +45,18 @@ function blogEscape(text) {
 function getCardInnerHTML(item, cardId) {
   const face = item.Image
     ? `<img class="blog-face" src="${blogEscape(item.Image)}" alt="${blogEscape(item.Name)}, a 3x5 index card" loading="lazy">`
-    : `<div class="blog-face blog-face-blank"><span class="card-title">${blogEscape(item.Name)}</span></div>`;
+    : "";
   const canPrint = item.Pdf || (item.Image && typeof jspdf !== "undefined");
   return `
     <div class="card-header">
-      ${face}
-      <div class="favorite-icon" id="${blogEscape(cardId)}-favorite-icon">●</div>
-      <span class="card-title visually-hidden">${blogEscape(item.Name)}</span>
+      <div class="card-favorite-title">
+        <div class="favorite-icon" id="${blogEscape(cardId)}-favorite-icon">●</div>
+        <div class="card-title">${blogEscape(item.Post)}</div>
+      </div>
     </div>
     <div class="card-body" id="${blogEscape(cardId)}-body">
-      <h3 class="blog-post-title"><a href="${blogEscape(item.Url)}">${blogEscape(item.Post)}</a></h3>
-      <div class="kick">${blogEscape(item.Date)}</div>
+      ${face}
+      <div class="kick">${blogEscape(item.Date)}${item.Name !== item.Post ? " &middot; card: " + blogEscape(item.Name) : ""}</div>
       <p class="txt">${blogEscape(item.Teaser)}</p>
       <div class="row">
         <a class="btn" href="${blogEscape(item.Url)}">Read more</a>

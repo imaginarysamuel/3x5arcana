@@ -187,97 +187,32 @@
   padding: 8px 10px;
 }
 
-/* The blog page: an index of each post's gameable card (scripts/blog_index_script.js).
-   The card's header is its picture. Closed, only the top strip shows; open, the
-   whole picture (card pictures are 5x3, so 60% of the column's width, 60cqw). */
-.blog-index #cards-list,
-.blog-index #favorites-list {
-  container-type: inline-size;
-}
-
-.blog-index .index-list > .lede {
-  margin-bottom: 20px;
-}
-
+/* The blog page: an index of the posts (scripts/blog_index_script.js).
+   Headers are the post titles, like every index card. Open, the post's card
+   picture runs the full width of the card, edge to edge. */
 .blog-index .card {
-  padding: 0;
-  overflow: hidden;
-}
-
-.blog-index .card.expanded {
-  overflow: visible;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .blog-index .card > .card-header {
-  position: relative;
-  display: block;
-  margin: 0;
-  padding: 0;
-  min-height: 0;
-  height: 56px;
-  overflow: hidden;
-  border-radius: 3px 3px 0 0;
-  transition: height 0.3s ease-out;
+  margin-left: 0;
+  margin-right: 0;
 }
 
-.blog-index .card.expanded > .card-header {
-  height: 60cqw;
+.blog-index .card-body > :not(.blog-face) {
+  margin-left: 20px;
+  margin-right: 20px;
 }
 
-.blog-index .card.expanded > .card-header::after {
-  display: none;
-}
-
-.blog-face {
+.blog-index .card-body img.blog-face {
   display: block;
   width: 100%;
-  height: 60cqw;
-  object-fit: cover;
-  object-position: top;
-}
-
-.blog-face-blank {
-  padding: 14px 52px 0 16px;
-}
-
-/* The dot sits on the picture's top right corner, on a paper-colored disc so it reads on any card. */
-.blog-index .card-header .favorite-icon {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  margin: 0;
-  background: rgba(255, 254, 253, 0.92);
-  box-shadow: 0 0 0 1px var(--blue-light);
-}
-
-.blog-index .card > .card-body {
-  padding: 0 18px;
-  border-top: 0 solid var(--blue-light);
-}
-
-.blog-index .card.expanded > .card-body {
-  border-top-width: 1px;
-  padding-bottom: 2px;
+  max-width: none;
+  margin: -12px 0 14px;
+  border-bottom: 1px solid var(--blue-light);
 }
 
 .blog-index .card-body .txt {
   margin-bottom: 14px;
-}
-
-/* The post's title, under the open card (the card's own name can differ). */
-.blog-post-title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 1.2;
-  margin: 2px 0 6px;
-}
-
-.blog-post-title a {
-  color: var(--blue);
-  text-decoration: none;
-}
-
-.blog-post-title a:hover {
-  text-decoration: underline;
 }
