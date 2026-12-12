@@ -16,6 +16,11 @@ on:
     - cron: "17 */6 * * *"
   # By hand, from the Actions tab.
   workflow_dispatch:
+    inputs:
+      post:
+        description: "Off or test mode only: a post to rehearse with, like character-arc-engine, or latest. Leave empty for a normal run."
+        required: false
+        default: ""
 
 # Never two runs at once, so the daily cap holds.
 concurrency:
@@ -47,5 +52,6 @@ jobs:
           DAILY_LIMIT: ${{ vars.DAILY_LIMIT }}
           RESERVE: ${{ vars.RESERVE }}
           WINDOW_DAYS: ${{ vars.WINDOW_DAYS }}
+          REHEARSE_POST: ${{ inputs.post }}
           WAIT_FOR_BUILD_SINCE: ${{ github.event_name == 'push' && github.event.head_commit.timestamp || '' }}
         run: python3 -I mailer/send.py

@@ -10,8 +10,9 @@
   <meta property="og:title" content="{{ page_title | strip_html | escape }}">
   <meta property="og:description" content="{{ desc | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  {%- if page.image %}
-  <meta property="og:image" content="{{ page.image | absolute_url }}">
+  {%- assign share_image = page.image | default: page.card_image %}
+  {%- if share_image %}
+  <meta property="og:image" content="{{ share_image | absolute_url }}">
   <meta name="twitter:card" content="summary_large_image">
   {%- endif %}
   <link rel="stylesheet" href="/styles.css">

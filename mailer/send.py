@@ -329,7 +329,24 @@ def main():
     else:
         data = fetch_posts()
 
-    waiting = [p for p in data.get("posts", []) if now - timedelta(days=window) <= post_time(p) <= now]
+    rehearse = env("REHEARSE_POST")
+    if rehearse:
+        # A hand-run rehearsal (off) or test (test) of one post, whatever its date or email setting.
+        if mode == "live":
+            sys.exit("A post name is only for off or test mode. In live mode, leave it empty.")
+        if event != "workflow_dispatch":
+            sys.exit("A post name only works when you run the workflow by hand.")
+        posts = data.get("posts", [])
+        if rehearse.lower() == "latest":
+            waiting = posts[:1]
+        else:
+            waiting = [p for p in posts if p["slug"] == rehearse or p["url"].rstrip("/").endswith("/" + rehearse)]
+        if not waiting:
+            sys.exit(f"No post {rehearse!r} among the newest 10. Use the end of its address, like character-arc-engine, or latest.")
+        log(f"Rehearsing with {waiting[0]['title']!r} (for this run only; it does not change who gets what).")
+    else:
+        waiting = [p for p in data.get("posts", [])
+                   if p.get("email", True) and now - timedelta(days=window) <= post_time(p) <= now]
     waiting.sort(key=post_time)
     if not waiting:
         log(f"No posts from the last {window} days are marked for email. Nothing to do.")

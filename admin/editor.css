@@ -1,0 +1,17 @@
+/* The editor's own look: 3x5 Arcana blues and fonts on Sveltia's built-in theme.
+   Sveltia draws itself with --sui-* variables; these win over its defaults. */
+html:root,
+html:root:is([data-theme="light"], [data-theme="dark"]) {
+  --sui-base-hue: 200;                       /* the site's blue, #3399cc */
+  --sui-font-family-default: "Roboto", system-ui, sans-serif;
+  --sui-control-font-family: "Roboto", system-ui, sans-serif;
+  --sui-textbox-font-family: "Roboto", system-ui, sans-serif;
+  --sui-heading-font-family: "National Park", "Roboto", sans-serif;
+}
+
+html:root[data-theme="light"] {
+  --sui-primary-accent-color: #22729b;       /* the site's dark-blue buttons */
+  --sui-primary-accent-color-light: #3399cc;
+  --sui-primary-accent-color-dark: #1b5d80;
+  --sui-primary-accent-color-text: #1f6f9c;
+}
