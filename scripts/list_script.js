@@ -236,7 +236,7 @@ function addCardsToList(list, container, suffix, useAlt = false) {
         }
         favoriteIcon.addEventListener("click", (e) => {
           e.stopPropagation();
-          toggleFavorite(item["Name"]);
+          toggleFavorite(item["Name"], card);
         });
       }
     }
@@ -263,7 +263,12 @@ function openLinkedCard(container) {
 }
 
 // Toggle favorite card - now element-aware
-function toggleFavorite(name) {
+// anchorCard is the card whose dot was clicked. "Your stack" is redrawn on every
+// toggle and can change height above that card, so afterwards the page is
+// scrolled by however far the card moved: it stays where it was on screen.
+function toggleFavorite(name, anchorCard) {
+  const anchorTop = anchorCard ? anchorCard.getBoundingClientRect().top : null;
+
   const idx = favoritesIdList.indexOf(name);
   const isNowFav = idx === -1;
 
@@ -285,6 +290,11 @@ function toggleFavorite(name) {
   displayFavorites(true);
 
   refreshPrintAllButton();
+
+  if (anchorCard && anchorCard.isConnected) {
+    const moved = anchorCard.getBoundingClientRect().top - anchorTop;
+    if (moved) window.scrollBy({ top: moved, left: 0, behavior: "instant" });
+  }
 }
 
 // ============================================
