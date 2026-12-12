@@ -16,21 +16,28 @@ mkdir -p "$out"
 # Downloads each sheet tab and joins their rows into $out/<name>.json
 snapshot() {
   name=$1; shift
-  python3 - "$out/$name.json" "$@" <<'PY'
-import json, sys, urllib.request
-target, urls = sys.argv[1], sys.argv[2:]
+  tmp=$(mktemp -d)
+  i=0
+  for url in "$@"; do
+    i=$((i + 1))
+    curl -fsS --max-time 60 "$url" -o "$tmp/$i.json"
+  done
+  python3 - "$out/$name.json" "$tmp" "$i" <<'PY'
+import json, sys
+target, tmp, count = sys.argv[1], sys.argv[2], int(sys.argv[3])
 rows = []
-for url in urls:
-    with urllib.request.urlopen(url, timeout=60) as r:
-        part = json.load(r)
+for n in range(1, count + 1):
+    with open(f"{tmp}/{n}.json", encoding="utf-8") as f:
+        part = json.load(f)
     if not isinstance(part, list):
-        sys.exit(f"{url} did not return a list of rows: {part}")
+        sys.exit(f"tab {n} of {target} did not return a list of rows: {part}")
     rows += part
 with open(target, "w", encoding="utf-8") as f:
     json.dump(rows, f, ensure_ascii=False, indent=1)
     f.write("\n")
 print(f"{target}: {len(rows)} cards")
 PY
+  rm -r "$tmp"
 }
 
 snapshot cursed-knights \
