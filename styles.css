@@ -737,6 +737,13 @@ input:focus-visible,
   z-index: 1;
 }
 
+/* Right under a red bookmark, the open card sits on top of the banner
+   (bookmarks are z-index 2). Its outline covers only the banner's bottom
+   padding, so the label stays readable. */
+.card.bookmark + .card.expanded {
+  z-index: 3;
+}
+
 /* The double red rule reaches the grown outline. */
 .card.expanded > .card-header {
   position: relative;
@@ -1047,7 +1054,7 @@ input:focus-visible,
 
 .card.bookmark .card-header {
   min-height: 0;
-  padding: 11px 20px 8px 12px;
+  padding: 11px 20px 12px 12px;
   background: none;
 }
 
