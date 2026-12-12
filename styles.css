@@ -695,6 +695,9 @@ input:focus-visible,
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 0fr;
+  /* Rows pack to the top. Without this the header row stretches while the
+     body row animates open, and the title dips down and back. */
+  align-content: start;
   background-color: var(--paper);
   border: 1px solid var(--blue-light);
   border-radius: 4px;
@@ -731,10 +734,18 @@ input:focus-visible,
     0 0 0 6px var(--card-open),
     0 0 0 7px var(--blue-light),
     0 9px 16px 4px rgba(0, 0, 0, 0.2);
-  transform: translateY(-1px);
+  transform: none;
   padding-bottom: 20px;
   margin-bottom: 21px;
   z-index: 1;
+}
+
+/* With a mouse the card is already lifted 1px by hover when clicked; keep it
+   there. On touch screens there is no hover, so no lift at all. */
+@media (hover: hover) {
+  .card.expanded {
+    transform: translateY(-1px);
+  }
 }
 
 /* Right under a red bookmark, the open card sits on top of the banner
