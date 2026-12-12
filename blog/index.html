@@ -1,0 +1,57 @@
+---
+title: Blog
+description: Posts from 3x5 Arcana. A gameable index card in every post.
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include blog-head.html %}
+</head>
+<body class="blog blog-index">
+
+  <!-- HEADER: the nav loads into #menu-container from /main-menu.html -->
+  <header class="header">
+    <div id="menu-container"></div>
+    <div class="page-head">
+      <h1 class="main-title">3x5 Arcana Blog</h1>
+      <p class="header-area">A gameable index card in every post. Open a card to read the post, star it for your stack, or print it.</p>
+      <p class="creator-link"><a class="btn dark" href="{{ site.subscribe_url }}" data-track="subscribe">Subscribe</a> <a class="btn dark" href="/blog/rss/">RSS</a></p>
+      <div class="controls">
+        <label class="search-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+          <span class="visually-hidden">Search posts</span>
+          <input type="search" id="search-bar" placeholder="Search posts…" autocomplete="off">
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENT: one card per post (its gameable card picture), with starred cards in "Your stack".
+       The cards come from /blog/cards.json; scripts/blog_index_script.js draws them. -->
+  <main class="index-layout">
+    <aside class="your-stack is-empty" id="your-stack">
+      <div class="tabrow"><h2 class="h2 small">Your stack</h2></div>
+      <div class="panel">
+        <p class="lede" id="stack-count">Click the dot on a card to add it here.</p>
+        <div id="favorites-list"></div>
+        <div id="stack-actions" class="row"></div>
+      </div>
+    </aside>
+    <div class="index-list">
+      {%- if site.posts.size == 0 %}
+      <p class="lede">The first post is on its way. Until then, the older posts are at <a href="https://blog.3x5arcana.com">blog.3x5arcana.com</a>.</p>
+      {%- endif %}
+      <div id="cards-list"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER: about, credits and licenses load from /license_card.html -->
+  <div id="license-container"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="/scripts/burgermenu_script.js"></script>
+  <script src="/scripts/list_script.js"></script>
+  <script src="/scripts/script.js"></script>
+  <script src="/scripts/blog_index_script.js"></script>
+</body>
+</html>

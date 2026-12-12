@@ -20,7 +20,8 @@ document.addEventListener("DOMContentLoaded", createMenu);
 // catches links added later too (cards rendered from JSON). Events:
 //   shop_click   - links to itch, RPG Trader, Kickstarter, DriveThruRPG, Fantasy Grounds
 //   pdf_download - links to any .pdf
-//   blog_click   - links to the blog
+//   blog_click   - links to the blog (from pages outside it)
+//   subscribe_click - the blog's Subscribe buttons
 // link_url and link_text are GA4's built-in parameters, so "Link URL" works as a report dimension.
 (function trackLinkClicks() {
   const SHOPS = /(^|\.)(itch\.io|rpgtrader\.[a-z.]+|kickstarter\.com|drivethrurpg\.com|fantasygrounds\.com)$/i;
@@ -36,7 +37,9 @@ document.addEventListener("DOMContentLoaded", createMenu);
     let name = null;
     if (SHOPS.test(url.hostname)) name = "shop_click";
     else if (/\.pdf$/i.test(url.pathname)) name = "pdf_download";
+    else if (link.dataset.track === "subscribe") name = "subscribe_click";
     else if (url.hostname === "blog.3x5arcana.com") name = "blog_click";
+    else if (url.hostname === location.hostname && url.pathname.startsWith("/blog/") && !location.pathname.startsWith("/blog/")) name = "blog_click";
     if (!name) return;
 
     gtag("event", name, {

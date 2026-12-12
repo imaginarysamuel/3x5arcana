@@ -1,0 +1,363 @@
+/* ==========================================================
+   Blog pages (/blog/ and every post). Loaded after styles.css.
+   ========================================================== */
+
+.blog-page {
+  max-width: 900px;
+}
+
+/* A post: the whole post on one wide, always-open index card. */
+.blog-post .blog-page {
+  padding-top: 48px;
+}
+
+.post-sheet {
+  margin: 0 0 40px !important;
+}
+
+/* The post's title sits on its card, a size up from index-card titles. */
+.post-sheet > .card-header {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: clamp(19px, 2.6vw, 24px);
+  line-height: 1.2;
+  padding-top: 14px;
+  padding-bottom: 16px;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 10px;
+}
+
+.post-meta .kick { margin: 0; }
+
+.post-card-jump .jump-arrow {
+  display: inline-block;
+  font-size: 24px;
+  line-height: 0;
+  font-weight: 700;
+  margin-left: 2px;
+  vertical-align: -2px;
+}
+
+.post-lede {
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0 0 18px;
+}
+
+.blog-masthead a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-card-jump {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--blue-ink);
+  text-decoration: none;
+}
+
+.post-sheet > .card-body {
+  padding: 18px 16px 8px;
+}
+
+.post-more {
+  margin-top: 40px;
+}
+
+/* Breadcrumbs on a post: where you are on the left, older/newer on the right. */
+.post-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 20px;
+  max-width: 900px;
+}
+
+.post-crumbs a {
+  color: inherit;
+}
+
+.crumb-steps a {
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.blog-page .h2.small {
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* The post itself: reading text, sized for long reads. */
+.post-body {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.7;
+  color: #2f2f2f;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.post-body > :first-child {
+  margin-top: 0;
+}
+
+.post-body > :last-child {
+  margin-bottom: 0;
+}
+
+.post-body p,
+.post-body ul,
+.post-body ol,
+.post-body blockquote,
+.post-body table,
+.post-body figure {
+  margin: 0 0 1.1em;
+}
+
+.post-body h2,
+.post-body h3,
+.post-body h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--blue);
+  line-height: 1.2;
+  margin: 1.6em 0 0.5em;
+}
+
+.post-body h2 { font-size: 30px; }
+.post-body h3 { font-size: 24px; }
+.post-body h4 { font-size: 20px; }
+
+.post-body a {
+  color: var(--link);
+}
+
+.post-body img,
+.post-body video,
+.post-body iframe {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 4px;
+}
+
+.post-body blockquote {
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--red);
+  color: #4a4a4a;
+  font-style: italic;
+}
+
+.post-body hr {
+  border: 0;
+  height: 6px;
+  background: var(--rule-double);
+  margin: 2em 0;
+}
+
+.post-body code {
+  font-size: 0.9em;
+  background: #fff;
+  border: 1px solid var(--blue-light);
+  border-radius: 3px;
+  padding: 0 4px;
+}
+
+.post-body pre {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--blue-light);
+  border-radius: 4px;
+  padding: 12px 14px;
+  font-size: 15px;
+}
+
+.post-body pre code {
+  border: 0;
+  padding: 0;
+}
+
+.post-body table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 16px;
+}
+
+.post-body th,
+.post-body td {
+  border-bottom: 1px solid var(--blue-light);
+  padding: 6px 8px;
+  text-align: left;
+}
+
+/* A stack of index cards inside a post. Built by scripts/blog_script.js. */
+.post-body .card-stack {
+  max-width: 5in;
+  margin: 1.4em auto 1.8em;
+  padding-top: 7px;
+}
+
+.post-body .card-stack .card-header {
+  margin-top: 0;
+  margin-bottom: 0;
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.post-body .card-stack .card-body {
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.post-body .card-stack .card-body h2,
+.post-body .card-stack .card-body h3,
+.post-body .card-stack .card-body h4 {
+  font-size: 17px;
+  margin: 0.6em 0 0.3em;
+}
+
+/* The post's own gameable card, with its picture and PDF. */
+.post-card {
+  max-width: 5.5in !important;
+  margin: 0 auto !important;
+  scroll-margin-top: 24px;
+}
+
+.post-card img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--blue-light);
+  border-radius: 3px;
+  margin-bottom: 16px;
+}
+
+/* The list of posts */
+.blog-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  border-radius: 3px;
+  margin: 0 0 12px;
+}
+
+.blog-foot-links {
+  margin: 20px 0 0;
+  font-size: 15px;
+}
+
+@media (max-width: 560px) {
+  .post-body {
+    font-size: 17px;
+  }
+}
+
+.feed-url {
+  display: block;
+  font-size: 15px;
+  word-break: break-all;
+  background: #fff;
+  border: 1px solid var(--blue-light);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+
+/* The blog page: an index of the posts (scripts/blog_index_script.js).
+   Headers are the post titles, like every index card. Open, the post's card
+   picture runs the full width of the card, edge to edge. */
+.blog-index .card {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.blog-index .card > .card-header {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.blog-index .card-body > :not(.blog-face) {
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+.blog-index .card-body img.blog-face {
+  display: block;
+  width: calc(100% - 24px);
+  max-width: none;
+  margin: 0 12px 12px;
+  border: 1px solid var(--blue-light);
+  border-radius: 3px;
+}
+
+.blog-index .blog-print-row {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+/* "Your stack": each starred card is just its picture. */
+.blog-index #favorites-list > .card {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: default;
+}
+
+.blog-index #favorites-list > .card + .card {
+  margin-top: 10px;
+}
+
+.blog-index .card-header.stack-face {
+  position: relative;
+  display: block;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+.blog-index .stack-face .blog-face {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--blue-light);
+  border-radius: 3px;
+  box-shadow: var(--card-shadow);
+}
+
+.blog-index .stack-face .favorite-icon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  margin: 0;
+  background: rgba(255, 254, 253, 0.92);
+  box-shadow: 0 0 0 1px var(--blue-light);
+}
+
+.blog-index .card-body .txt {
+  margin-bottom: 14px;
+}
+
+/* Short month + year on the right of each card header on the blog page. */
+.blog-index .card-favorite-title { min-width: 0; }
+.blog-card-date {
+  flex: none;
+  color: #8a8a85;
+  font-family: Roboto, system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  white-space: nowrap;
+}
