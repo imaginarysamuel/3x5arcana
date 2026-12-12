@@ -840,7 +840,7 @@ input:focus-visible,
 
 /* The dot by a title adds the card to "Your stack". */
 /* Drawn in CSS so it is the same size on every index (the glyph in the
-   markup is hidden). The dot is 15px; its click and tap target is 40px. */
+   markup is hidden). The dot is 11px; its click and tap target is 40px. */
 .favorite-icon {
   flex: none;
   display: grid;
@@ -849,7 +849,7 @@ input:focus-visible,
   height: 40px;
   margin: -12px -8px -12px -11px;
   position: relative;
-  top: 2px;
+  top: 7px;
   font-size: 0;
   line-height: 0;
   border-radius: 50%;
@@ -859,8 +859,8 @@ input:focus-visible,
 .favorite-icon::before {
   content: "";
   box-sizing: border-box;
-  width: 15px;
-  height: 15px;
+  width: 11px;
+  height: 11px;
   border: 2px solid #7d8a93;
   border-radius: 50%;
   background: transparent;
