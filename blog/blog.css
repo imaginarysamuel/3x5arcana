@@ -186,3 +186,17 @@
   border-radius: 4px;
   padding: 8px 10px;
 }
+
+/* The post list: a stack of each post's gameable card. */
+.blog-stack {
+  max-width: 5.5in;
+  margin: 0 auto;
+}
+
+.blog-card-img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--blue-light);
+  border-radius: 3px;
+  margin: 0 0 14px;
+}

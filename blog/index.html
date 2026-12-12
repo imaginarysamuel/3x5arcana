@@ -25,15 +25,24 @@ description: Posts from 3x5 Arcana. A gameable index card in every post.
         {%- if site.posts.size == 0 %}
         <p class="lede">The first post is on its way. Until then, the older posts are at <a href="https://blog.3x5arcana.com">blog.3x5arcana.com</a>.</p>
         {%- endif %}
-        <div class="card-grid wide blog-list">
+        <!-- A card index of the posts' gameable cards. Click a card to open it:
+             the post's index card picture and PDF (card_image and card_pdf in the
+             post's front matter), then a button to the post. The newest starts open. -->
+        <div class="stack blog-stack">
           {%- for post in site.posts %}
-          <div class="card is-fixed">
-            <h2 class="card-header"><span class="card-title">{{ post.title }}</span></h2>
+          <div class="card{% if forloop.first %} expanded{% endif %}" data-static>
+            <h2 class="card-header"><span class="card-title">{{ post.card_title | default: post.title }}</span></h2>
             <div class="card-body">
-              <div class="kick"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>{% if post.card_image or post.card_pdf %} &middot; gameable card inside{% endif %}</div>
-              {%- if post.image %}<a href="{{ post.url }}"><img class="blog-thumb" src="{{ post.image }}" alt="" loading="lazy"></a>{% endif %}
+              <div class="kick"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>{% if post.card_title and post.card_title != post.title %} &middot; from {{ post.title }}{% endif %}</div>
+              {%- if post.card_image %}
+              <a href="{{ post.url }}"><img class="blog-card-img" src="{{ post.card_image }}" alt="{{ post.card_title | default: post.title | escape }}, a 3x5 index card" loading="lazy"></a>
+              {%- else %}
               <p class="txt">{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 180 }}</p>
-              <div class="row"><a class="btn sm" href="{{ post.url }}">Read the post</a></div>
+              {%- endif %}
+              <div class="row">
+                <a class="btn" href="{{ post.url }}">Read the post</a>
+                {%- if post.card_pdf %}<a class="btn2" href="{{ post.card_pdf }}" download>Card PDF</a>{% endif %}
+              </div>
             </div>
           </div>
           {%- endfor %}

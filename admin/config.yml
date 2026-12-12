@@ -60,17 +60,20 @@ collections:
         required: false
         hint: "Shown in the post list and in link previews."
       - name: card_title
-        label: Index card title
+        label: Gameable card title
         widget: string
         required: false
+        hint: "The card's name on the blog page. Leave empty to use the post title."
       - name: card_image
-        label: Index card picture
+        label: Gameable card picture (PNG or JPG)
         widget: image
         required: false
+        hint: "Shown first when this post's card is opened on the blog page, at the end of the post, and in the email."
       - name: card_pdf
-        label: Index card PDF
+        label: Gameable card PDF
         widget: file
         required: false
+        hint: "The printable card. Gets a download button on the blog page, the post and the email."
       - name: body
         label: Post
         widget: markdown
