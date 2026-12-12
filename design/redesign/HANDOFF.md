@@ -119,9 +119,9 @@ Graph paper: `#fff9f5` with a uniform 1px grid in `rgba(158,206,230,.7)` every 2
 - **Analytics:** GA4 is `G-PFMKRV8VBN`. Keep the gtag snippet and `burgermenu_script.js` on every page, so the click tracking keeps working.
 - **Testing:** this cloud session can't reach cdnjs, googletagmanager or opensheet. Test locally over `http.server`.
 
-## Open questions for Samuel
+## Questions for Samuel (1-3 answered)
 
-1. Should "Also on the shelf" start fully collapsed? The blog stack does now. On the shelf, Solocrawl currently starts open.
-2. RPG Trader storefront URL: there's a TODO comment in `index.html`.
-3. Should the titles and click tracking split out of PR #13, so they can merge before the redesign is done?
+1. Decided: every stack starts fully collapsed (Samuel, Dec 12).
+2. RPG Trader storefront: https://rpgtrader.com/creator/1546/3x5-arcana (now linked in index.html).
+3. Decided: keep titles and tracking in PR #13 with the redesign; no split (Samuel, Dec 12).
 4. The Undercrawl page needs the final player-facing PDFs that the Kickstarter promised, for about 800 backers. Samuel was asked for the final book PDF.
