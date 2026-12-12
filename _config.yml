@@ -29,7 +29,7 @@ defaults:
 #   https://xxxxxxxx.sibforms.com/serve/MUIF...). The form posts addresses there; readers never see Brevo.
 # Until it is filled in, /subscribe/ sends people to old_subscribe_url instead.
 subscribe_url: /subscribe/
-brevo_form_url: ""
+brevo_form_url: "https://81270be3.sibforms.com/serve/MUIFAF_vo0CaOpEEa-hEkdbpW1aP9TjAIoxtvG6nyK1CQ1EnEts6nSnEW-P2q2P0fnWVgKE_kB_3NnDrYgZEcp155muB4eCFIr39aYVldByq0FqUT_EDWHoO8MrTMfA9X17UBA8TL8AUi1-z-ag-ABPsHvI_5SXOv76L6bcpQWsr0-kIyZ0qz7WDMxL7TrBRSx2oaGNpV1n2eIsUOw=="
 old_subscribe_url: "https://blog.3x5arcana.com/subscribe"
 
 # Google Analytics 4
