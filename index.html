@@ -1,241 +1,220 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3x5 Arcana: OSR Indexes, Games and Tools on Index Cards</title>
-  <link rel="stylesheet" href="styles.css">
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMKRV8VBN"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-PFMKRV8VBN');
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3x5 Arcana: OSR Indexes, Games and Tools on Index Cards</title>
+<meta name="description" content="Free monster, spell and item indexes for Shadowdark, OSE and Knave, printable on 3x5 cards, plus dungeon generators and games by 3x5 Arcana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400..800&family=Caprasimo&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMKRV8VBN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PFMKRV8VBN');
+</script>
+<style>
+html,body{margin:0}
+
+a{color:#0b6577;text-underline-offset:3px}a:hover{color:#074a57}
+.card{display:flex;flex-direction:column;background:#fff9f5;border:1px solid #dfe9ee;border-radius:8px;padding:12px 24px 24px;box-shadow:0 1px 2px rgba(38,38,38,.06),0 8px 24px -12px rgba(38,38,38,.18)}
+.ttl{font-family:'National Park',sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;line-height:1.2;color:#262626;margin:0 -24px 16px;padding:0 24px 4px 14px;border-bottom:2px solid #fa8072}
+.kick{font-family:'Roboto',sans-serif;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:#1f6f9c;margin:-8px 0 10px}
+.txt{font-family:'Roboto',sans-serif;font-size:16px;line-height:1.6;color:#3a3a3a;margin:0 0 18px}
+.tabrow{display:flex;position:relative;z-index:1}
+.panel{background:#eaf5fa;border:1.5px solid #9ecee6;border-radius:0 10px 10px 10px;padding:28px 28px 32px;box-shadow:0 1px 0 #fff inset,0 10px 30px -18px rgba(30,70,100,.35)}
+.tabrow+.panel{margin-top:-1.5px}
+.h2{font-family:'Caprasimo',serif;font-weight:400;font-size:28px;line-height:1;margin:0;color:#3399cc;background:#eaf5fa;padding:12px 24px 10px;border:1.5px solid #9ecee6;border-bottom:0;border-radius:10px 10px 0 0;white-space:nowrap;flex-shrink:0}
+.lede{font-family:'Roboto',sans-serif;font-size:17px;line-height:1.55;color:#33495a;margin:0}
+.btn{display:inline-block;padding:9px 14px;border-radius:6px;background:#22729b;border:1px solid #22729b;color:#ffffff;text-decoration:none;font-family:'Roboto',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{background:#195a80;border-color:#195a80;color:#fff}
+.btn2{display:inline-block;padding:9px 14px;border-radius:6px;border:1px solid #9ecee6;background:#fff9f5;color:#262626;text-decoration:none;font-family:'Roboto',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.btn2:hover{background:#9ecee6;color:#000}
+.card>.row:last-child,.card>.btn:last-child,.card>.btn2:last-child{margin-top:auto;align-self:flex-start}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.results{position:absolute;left:0;right:0;top:calc(100% - 22px);z-index:5;list-style:none;margin:0;padding:6px;background:#fff9f5;border:1px solid #9ecee6;border-radius:10px;box-shadow:0 12px 30px -12px rgba(30,70,100,.35);max-height:360px;overflow:auto;font-family:'Roboto',sans-serif}
+.results a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:6px;color:#262626;text-decoration:none}
+.results a:hover,.results a:focus{background:#eaf5fa;outline:none}
+.results span{color:#5b6b75;font-size:13px;white-space:nowrap}
+.results li.none{padding:9px 12px;color:#5b6b75}
+a:focus-visible,.btn:focus-visible,.btn2:focus-visible,input:focus-visible{outline:3px solid #3399cc;outline-offset:2px}
+</style>
 </head>
 <body>
+<div style="font-family: 'Roboto', sans-serif; color: #262626; background-color: #fff9f5; background-image: linear-gradient(rgba(158,206,230,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(158,206,230,.7) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px; min-height: 100%;">
 
-  <!-- HEADER -->
-  <header class="header">
-   <div id="menu-container"></div>
-    <img src="/files/3_1_Banner_White.png"
-     alt="Designed for use with OSE Logo"
-     style="width: 250px; max-width: 100%; height: auto; vertical-align: middle;">
-    <p class="header-area">OSR resources in a love language of index cards</p>
-  </header>
-
-<!-- Bookmark -->
-  <div class="card collapsed bookmark">
-    <div class="card-header">
-      <div class="card-favorite-title">
-        <div class="card-title">Arcane Indexes</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Shadowdark Card -->
-  <div class="card-container">
-    <div class="card" data-static>
-      <div class="card-header">
-        <div class="card-title">Shadowdark</div>
-      </div>
-      <div class="card-body">
-        <p>All spells, monsters, and magic items in the Shadowdark Core Rules.</p>
-        <p><a href="spells.html" class="card-button" onclick="event.stopPropagation();">Spells</a></p>
-        <p><a href="monsters.html" class="card-button" onclick="event.stopPropagation();">Monsters</a></p>
-        <p><a href="magic-items.html" class="card-button" onclick="event.stopPropagation();">Magic Items</a></p>
-      <div class="spacer"></div>
-      <div class="spacer"></div>
-      <p><strong>3x5 Character Sheet for Shadowdark. </strong>Print this on the blank side of a 3x5 card. Use the lined side for gear, talents & spells. (<a href="https://www.google.com/search?q=how+to+print+on+a+3x5+card">How?</a>)</p>
-        <img class="character-sheet-img" src="/files/SD_3x5_CS.png"
-     alt="3x5 Character Sheet for Shadowdark">
-      <div class="spacer"></div>
-<p><a href="/files/SD_3x5_CS.pdf" class="card-button" >Print/Download</a></p>
- <div class="spacer"></div>
-      </div>
-    </div>
-  </div>
-
-    <!-- OSE Card -->
-  <div class="card-container">
-    <div class="card" data-static>
-      <div class="card-header">
-        <div class="card-title">Old School Essentials (b/x)</div>
-      </div>
-      <div class="card-body">
-        <p>All monsters and spells in the OSE SRD.</p>
-        <p><a href="OSE-monsters.html" class="card-button" onclick="event.stopPropagation();">Monsters</a></p>
-        <p><a href="OSE-spells.html" class="card-button" onclick="event.stopPropagation();">Spells</a></p>
-      </div>
-    </div>
-  </div>
-  
-<!-- Knave Card -->
-<div class="card-container">
-  <div class="card" data-static>
-    <div class="card-header">
-      <div class="card-title">Knave</div>
-    </div>
-    <div class="card-body">
-      <p> <strong>Pocket Folder</strong> version of Ben Milton's Knave (1e).</p>
-     <div class="spacer"></div>
-<p><a href="https://3x5arcana.itch.io/pocket-knave" class="card-button" >Download PDF</a></p>
- <div class="spacer"></div>
-      <p>All Spells in Knave 1e.</p>
-        <p><a href="/knave_spells.html" class="card-button" onclick="event.stopPropagation();">View Spells!</a></p>
-    </div>
-  </div>
+<header style="background: #fa8072; padding: 18px 24px 40px;">
+<nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+<a href="/" aria-label="3x5 Arcana home"><img src="/files/3_1_Banner_White.png" alt="3x5 Arcana" style="width: 170px; height: auto; display: block;"></a>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 22px; font-family: 'National Park', sans-serif; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .03em;">
+<a href="#look" style="color: #262626; text-decoration: none;">Indexes</a>
+<a href="#make" style="color: #262626; text-decoration: none;">Generators</a>
+<a href="#play" style="color: #262626; text-decoration: none;">Games</a>
+<a href="https://blog.3x5arcana.com" style="color: #262626; text-decoration: none;">Blog</a>
+<a href="https://3x5arcana.itch.io/" style="color: #262626; text-decoration: none;">Shop</a>
 </div>
+</nav>
+<div style="max-width: 1120px; margin: 44px auto 0; display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
+<div style="flex: 1 1 460px;">
+<h1 style="font-family: 'Caprasimo', serif; font-weight: 400; font-size: clamp(40px, 6vw, 56px); line-height: 1.04; letter-spacing: -0.01em; margin: 0;">Old-school dungeon tools on index cards.</h1>
+<p style="font-family: 'Roboto', sans-serif; font-size: 20px; line-height: 1.55; margin: 20px 0 28px; max-width: 540px; color: #262626;">Free monster, spell and item indexes for Shadowdark, OSE and Knave, plus the games and generators I make. Print any card on a 3x5.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<a class="btn" href="#look" style="font-size: 16px; padding: 12px 20px; background: #262626; border-color: #262626; color: #fffefd;">Look up a monster or spell</a>
+<a class="btn2" href="#play" style="font-size: 16px; padding: 12px 20px;">See the games</a>
+</div>
+</div>
+<div class="card" style="flex: 0 1 380px; transform: rotate(1.5deg); box-shadow: 0 18px 40px -16px rgba(80,20,10,.45);">
+<h3 class="ttl" style="font-size: 18px;">Undercrawl</h3>
+<div class="kick">New this year</div>
+<p class="txt">Travel rules for dungeon games in the mythic underworld. Now with Solocrawl for solo play and Seeds of Hope, a drow undercrawl.</p>
+<div class="row">
+<a class="btn" href="https://3x5arcana.itch.io/arc2">Get Undercrawl, $10</a>
+<a class="btn2" href="/undercrawl/generator.html">Free generator</a>
+</div>
+</div>
+</div>
+</header>
 
-  <!-- Modules Card -->
-  <div class="card-container">
-    <div class="card" data-static>
-      <div class="card-header">
-        <div class="card-title">Assorted OSR Modules</div>
-      </div>
-      <div class="card-body">
-        <p>Stat blocks at your fingertips for selected OSR adventures. </p>
-        <p><a href="stacks.html" class="card-button" onclick="event.stopPropagation();">Modules</a></p>
-      <div class="spacer"></div>
-             </div>
-    </div>
-  </div>
+<main style="max-width: 1120px; margin: 0 auto; padding: 0 24px 88px;">
 
-<!-- Knave Spells Card
-  <div class="card-container">
-    <div class="card" data-static>
-      <div class="card-header">
-        <div class="card-title">Knave Spells</div>
-      </div>
-      <div class="card-body">
+<section id="look" style="padding-top: 64px;">
+<div class="tabrow"><span style="flex: 0 1 0%;"></span><h2 class="h2">Look it up</h2></div>
+<div class="panel">
+<p class="lede" style="margin: 0;">Free, searchable, printable. Star cards to build a stack for tonight's game.</p>
+<div style="position: relative;"><form id="index-search" role="search" action="/monsters.html" style="display: flex; align-items: center; gap: 10px; margin: 22px 0 28px; background: #fffefd; border: 1px solid #b9d9e8; border-radius: 10px; padding: 14px 18px; font-size: 17px; font-family: 'Roboto', sans-serif; box-shadow: 0 1px 2px rgba(38,38,38,.05);">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<label for="q" style="position: absolute; left: -9999px;">Search every index</label>
+<input id="q" name="q" type="search" autocomplete="off" aria-controls="search-results" placeholder="Search every index: gelatinous cube, sleep, bag of holding…" style="border: 0; outline: 0; flex: 1; font: inherit; background: transparent; color: #262626;">
+</form>
+<ul id="search-results" class="results" hidden></ul></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px;">
+<div class="card">
+<h3 class="ttl">Shadowdark</h3>
+<p class="txt">Every monster, spell and magic item in the core rules, plus a 3x5 character sheet.</p>
+<div class="row"><a class="btn2" href="/monsters.html">Monsters</a><a class="btn2" href="/spells.html">Spells</a><a class="btn2" href="/magic-items.html">Items</a><a class="btn2" href="/files/SD_3x5_CS.pdf">Character card</a></div>
+</div>
+<div class="card">
+<h3 class="ttl">Old-School Essentials</h3>
+<p class="txt">Every monster and spell in the OSE SRD, as cards.</p>
+<div class="row"><a class="btn2" href="/OSE-monsters.html">Monsters</a><a class="btn2" href="/OSE-spells.html">Spells</a></div>
+</div>
+<div class="card">
+<h3 class="ttl">Knave</h3>
+<p class="txt">All the spells in Knave 1e, and Pocket Knave, the whole game in one folded page.</p>
+<div class="row"><a class="btn2" href="/knave_spells.html">Spells</a><a class="btn2" href="https://3x5arcana.itch.io/pocket-knave">Pocket Knave</a></div>
+</div>
+<div class="card">
+<h3 class="ttl">Adventure stat cards</h3>
+<p class="txt">Every stat block for 10 OSR adventures, from Winter's Daughter to the Scarlet Minotaur.</p>
+<div class="row"><a class="btn2" href="/stacks.html">Pick an adventure</a></div>
+</div>
+</div>
+</div>
+</section>
 
-      </div>
-    </div>
-  </div> -->
-<!-- Bookmark -->
-  <div class="card collapsed bookmark">
-    <div class="card-header">
-      <div class="card-favorite-title">
-        <div class="card-title">3x5</div>
-      </div>
-    </div>
-  </div>
+<section id="make" style="padding-top: 64px;">
+<div class="tabrow"><span style="flex: 0 1 12%;"></span><h2 class="h2">Make a dungeon</h2></div>
+<div class="panel">
+<p class="lede" style="margin: 0;">Free generators that deal out dungeons as printable index cards.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); gap: 24px; margin-top: 24px;">
+<div class="card">
+<h3 class="ttl">Undercrawl Generator</h3>
+<p class="txt">Rapidly build an undercrawl for your next underworld journey.</p>
+<div class="row"><a class="btn" href="/undercrawl/generator.html">Generate an undercrawl</a><a href="https://3x5arcana.itch.io/arc2" style="font-weight: 700; font-size: 14px;">Play it with Undercrawl, $10</a></div>
+</div>
+<div class="card">
+<h3 class="ttl">Dungeon Generator</h3>
+<p class="txt">Roll a dungeon as a person: six stats, one per room, dealt out as index cards. Save, load and print.</p>
+<div class="row"><a class="btn" href="/dungeon.html">Generate a dungeon</a><a href="https://blog.3x5arcana.com/p/dungeons-are-people" style="font-weight: 700; font-size: 14px;">Read how it works</a></div>
+</div>
+</div>
+</div>
+</section>
 
-<!-- Undercrawl Card -->
-  <div class="card-container">
-    <div class="card" data-static>
-      <div class="card-header">
-        <div class="card-title">Undercrawl</div>
-      </div>
-      <div class="card-body">
-        <p>Travel rules for dungeon games in the mythic underworld.</p>
-        <p><a href="undercrawl.html" class="card-button" onclick="event.stopPropagation();">Undercrawl</a></p>
-      </div>
-    </div>
-  </div>
+<section id="play" style="padding-top: 64px;">
+<div class="tabrow"><span style="flex: 0 1 24%;"></span><h2 class="h2">Play my games</h2></div>
+<div class="panel">
+<p class="lede" style="margin: 0;">Games and adventures for sale at <a href="https://3x5arcana.itch.io/">itch.io</a><!-- TODO: add RPG Trader storefront link -->.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); gap: 24px; margin-top: 24px;">
+<div class="card">
+<h3 class="ttl">Undercrawl</h3>
+<div class="kick">Travel rules · 3 books</div>
+<p class="txt">Journeys through the mythic underworld. <a href="https://3x5arcana.itch.io/arc2s"><b>Solocrawl</b></a> ($5) for solo journaling, <a href="https://3x5arcana.itch.io/arc3"><b>Seeds of Hope</b></a> ($7), a drow undercrawl.</p>
+<div class="row"><a class="btn" href="https://3x5arcana.itch.io/arc2">Undercrawl, $10</a><a class="btn2" href="/undercrawl.html">Player sheets</a></div>
+</div>
+<div class="card">
+<h3 class="ttl">The Spear of Horrendous Iron</h3>
+<div class="kick">Shadowdark adventure</div>
+<p class="txt">An adventure featuring devout religious anarchists. Also on Fantasy Grounds, with free stat cards here.</p>
+<div class="row"><a class="btn" href="https://3x5arcana.itch.io/arc1">Get it, $15</a><a class="btn2" href="/stacks/ARC1.html">Stat cards</a></div>
+</div>
+<div class="card">
+<h3 class="ttl">3x5 Heartbreaker</h3>
+<div class="kick">Game for GMs and their kids</div>
+<p class="txt">A bonkers dungeon game on index cards. Kid energy, OSR design. Starter adventure: <a href="https://3x5arcana.itch.io/the-orangery">The Orangery of Zizzana the Mad</a>.</p>
+<div class="row"><a class="btn" href="https://3x5arcana.itch.io/heartbreaker">Download</a><a class="btn2" href="/game.html">Read the SRD</a></div>
+</div>
+<div class="card" style="border: 2px dashed #e0c9c4; background: rgba(255,254,253,.7); box-shadow: none;">
+<h3 class="ttl">New adventures</h3>
+<div class="kick">Coming in 2027</div>
+<p class="txt">Two adventures in the works and a third planned. One-page dungeons too. This slot swaps for each new release.</p>
+<a class="btn2" href="https://blog.3x5arcana.com/subscribe">Get notified</a>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 20px; font-size: 15px; font-family: 'Roboto', sans-serif;">
+<span style="font-weight: 700;">Also on the shelf:</span>
+<a href="https://3x5arcana.itch.io/3x5-screen-of-holding">3x5 Screen of Holding ($1)</a>
+<a href="https://3x5arcana.itch.io/pocket-knave">Pocket Knave</a>
+<a href="https://3x5arcana.itch.io/3x5-shadowdark-character-card">3x5 Shadowdark Character Card</a>
+</div>
+</div>
+</section>
 
-<!-- 3x5 Heartbreaker Card -->
-<div class="card-container">
-  <div class="card" data-static>
-    <div class="card-header">
-      <div class="card-title">3x5 Heartbreaker</div>
-    </div>
-    <div class="card-body">
-      <p>A bonkers dungeon game on 3x5 cards, for OSR GMs and their kids. Also perfect for the co-worker lunch game. 
-        Kid energy, OSR design.</p>
-      <p><strong>3x5 Pocketfolder</strong>. Single page folds cleverly to become either a GM screen or a character sheet that stands up, with a nametag facing out. It also neatly holds 3x5 index cards.</p>
 
-      <div class="spacer"></div>
-          <p><a href="https://3x5arcana.itch.io/heartbreaker" target="_blank" class="card-button" onclick="event.stopPropagation();">Download!</a></p>
-           <p><a href="/game.html" class="card-button" onclick="event.stopPropagation();">View SRD!</a></p>
-       <div class="spacer"></div>
-    </div>
-  </div>
-</div> 
+<section id="read" style="padding-top: 64px;">
+<div class="tabrow"><span style="flex: 0 1 36%;"></span><h2 class="h2">Read the blog</h2></div>
+<div class="panel">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+<div style="flex: 1 1 420px;">
+<p class="lede" style="margin: 0 0 18px;">Essays on dungeon design, with a gameable index card in every post.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 17px; font-family: 'Roboto', sans-serif;">
+<li><a href="https://blog.3x5arcana.com/p/character-arc-engine">Character Arc Engine</a></li>
+<li><a href="https://blog.3x5arcana.com/p/spear-of-horrendous-iron-now-on-fantasy-grounds-vtt">Spear of Horrendous Iron now on Fantasy Grounds VTT</a></li>
+<li><a href="https://blog.3x5arcana.com/p/against-the-cult-of-the-hit-point-god">Against the Cult of the Hit Point God</a></li>
+</ul>
+</div>
+<div class="card" style="flex: 1 1 300px; max-width: 420px; min-width: 0;">
+<h3 class="ttl">Get a card in your inbox</h3>
+<p class="txt">New posts and releases. No spam, just dungeons.</p>
+<a class="btn" href="https://blog.3x5arcana.com/subscribe">Subscribe</a>
+</div>
+</div>
+</div>
+</section>
+</main>
 
-
-    <!-- 3x5 Dungeon Generator Card -->
-  <div class="card-container">
-    <div class="card" data-static>
-      <div class="card-header">
-        <div class="card-title">3x5 Dungeon Generator</div>
-      </div>
-      <div class="card-body">
-        <p>A tool to make dungeons on index cards. Save, load, and print your dungeons.</p>
-        <p><a href="dungeon.html" class="card-button" onclick="event.stopPropagation();">Dungeon Generator</a></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3x5 Blog -->
-  <div class="card-container">
-    <div class="card" data-static>
-      <div class="card-header">
-        <div class="card-title">3x5 Blog</div>
-      </div>
-      <div class="card-body">
-        <p>A blog about dungeons and index cards.</p>
-        <p><a href="https://blog.3x5arcana.com" class="card-button" onclick="event.stopPropagation();">Blog</a></p>
-      </div>
-    </div>
-  </div>
-
-<!-- Bookmark --> 
-  <div class="card collapsed bookmark">
-    <div class="card-header">
-      <div class="card-favorite-title">
-        <div class="card-title">Receipts</div>
-      </div>
-    </div>
-  </div>
-
-    <!-- Thanks -->
-    <div class="card-container">
-    <div class="card" data-static>
-      <div class="card-header">
-        <div class="card-title">Credits</div>
-      </div>
-        <div class="card-body">
-        <p>Many thanks to Night Noon games for their work collecting a usable Shadowdark monster database.</p> 
-          <p>Thanks to Shane Lynch for the handful of coding assists.</p>
-          <p>Thanks to Arcane Library and Necrotic Gnome for having generous 3rd party licenses. Buy their stuff!</p>
-        <div class="spacer"></div>
-      </div>
-    </div>
-  </div>
-
-  
-  <!-- About Card -->
-  <div class="card-container">
-    <div class="card" data-static>
-      <div class="card-header">
-        <div class="card-title">About</div>
-      </div>
-      <div class="card-body">
-        <p>For me, the humble 3x5 card captures the soul of flexible, creative dungeon delving.</p>
-        <p>Alas, it's not always practical to have paper cards. So I built this. I hope you like it!</p>
-        <p>Find me on the Shadowdark and NSR Discords.</p>
-        <p><i>Get ye into that darkness, ye mad fools!</i></p>
-          <p> &shy;&shy;-Samuel</p>
-<div class="spacer"></div>
-      </div>
-    </div>
-  </div>
-
-   <!-- License Card -->
-  <div id="license-container"></div>
-  <div class="spacer"></div>
-  
-  <!-- Logo Image -->
-  <img src="/designed-for-use-with_SDRPG-black-transparent.png" 
-     alt="Designed for use with Shadowdark Logo" 
-     class="share-icon">
-     <div class="spacer"></div>
-
-  <!-- Scripts -->
-  <script src="/scripts/burgermenu_script.js"></script>
-  <script src="/scripts/script.js"></script>
-  <script src="/scripts/list_script.js"></script>
-
+<footer style="background: #262626; color: #f7f7f7; padding: 48px 24px; font-family: 'Roboto', sans-serif; font-size: 15px; line-height: 1.65;">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between;">
+<div style="flex: 1 1 340px;">
+<p style="margin: 0 0 12px;"><b>About.</b> For me, the humble 3x5 card captures the soul of flexible, creative dungeon delving. Alas, it's not always practical to have paper cards. So I built this. I hope you like it! Find me on the Shadowdark and NSR Discords. <i>Get ye into that darkness, ye mad fools!</i> &mdash;Samuel</p>
+<p style="margin: 0;"><b>Credits.</b> Many thanks to Night Noon Games for their work collecting a usable Shadowdark monster database, to Shane Lynch for the handful of coding assists, and to Arcane Library and Necrotic Gnome for having generous third-party licenses. Buy their stuff!</p>
+</div>
+<div style="flex: 1 1 340px; font-size: 13px; color: #d6d6d6;">
+<p style="margin: 0 0 8px;"><b>3x5 Arcana</b> is an independent product published under the Shadowdark RPG Third-Party License and is not affiliated with <a href="https://www.thearcanelibrary.com/" style="color: #9ecee6;">The Arcane Library, LLC</a>. Shadowdark RPG &copy; 2023 The Arcane Library, LLC.</p>
+<p style="margin: 0 0 8px;">Old-School Essentials is a trademark of Necrotic Gnome. The trademark and Old-School Essentials logo are used with permission of Necrotic Gnome, under license. Any portion of this site that uses OSE statblocks requires Old-School Essentials.</p>
+<p style="margin: 0 0 8px;">This site also includes material available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color: #9ecee6;">CC BY-SA 4.0</a> license. Knave, by Ben Milton, uses the <a href="https://creativecommons.org/licenses/by/4.0/legalcode.en" style="color: #9ecee6;">CC BY 4.0</a> license.</p>
+<p style="margin: 0 0 12px;"><a href="/license_ogl.html" style="color: #9ecee6;">Open Game License 1.0a</a> &middot; <a href="/brokenheart.html" style="color: #9ecee6;">Publish for 3x5 games: Mark of the Broken Heart</a></p>
+<div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+<img src="/designed-for-use-with_SDRPG-black-transparent.png" alt="Designed for use with Shadowdark RPG" style="width: 130px; height: auto; filter: invert(1);">
+<img src="/designed_for_use_with_OSE_white.png" alt="Designed for use with Old-School Essentials" style="width: 130px; height: auto;">
+</div>
+</div>
+</div>
+</footer>
+</div>
+<script src="/scripts/burgermenu_script.js"></script>
+<script src="/scripts/front_search.js"></script>
 </body>
 </html>

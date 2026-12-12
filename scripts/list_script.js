@@ -233,6 +233,13 @@ if (searchBar) {
     currentSearchQuery = this.value.toLowerCase();
     displayList();
   }, 300));
+
+  // A link like /monsters.html?q=Goblin (from the front page search) pre-fills the search bar.
+  const linkedQuery = new URLSearchParams(location.search).get("q");
+  if (linkedQuery) {
+    searchBar.value = linkedQuery;
+    currentSearchQuery = linkedQuery.toLowerCase();
+  }
 } else {
   currentSearchQuery = "";
 }
