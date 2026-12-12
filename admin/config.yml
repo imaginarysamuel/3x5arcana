@@ -34,21 +34,47 @@ collections:
     sortable_fields: [date, title]
     summary: "{{title}} ({{date | date('YYYY-MM-DD')}})"
     fields:
+      # Writing
       - { name: title, label: Title, widget: string }
-      - name: date
-        label: Publish date
-        widget: datetime
-        hint: "A future date waits: the post appears after the next site rebuild on or after that date."
       - name: description
-        label: One-line summary
+        label: Subtitle
         widget: string
         required: false
-        hint: "Shown in the post list, link previews and the email inbox preview."
+        hint: "One line under '3x5 Arcana Blog' at the top of the post. Also used in link previews and the email inbox preview."
+      - name: body
+        label: Post
+        widget: markdown
+        hint: >-
+          For a stack of index cards, put a line with :::cards, then a ### heading for each card,
+          then a line with ::: to end the stack. Write :::cards open to start with the cards open.
+
+      # The gameable card
+      - name: card_image
+        label: Card picture (PNG or JPG)
+        widget: image
+        required: false
+        hint: "A 5x3 picture of the whole card. It is this post's card on the blog page, at the end of the post and in the email."
+      - name: card_pdf
+        label: Card PDF
+        widget: file
+        required: false
+        hint: "The printable card. Gets a Download / print button."
+      - name: card_title
+        label: Card name (optional)
+        widget: string
+        required: false
+        hint: "Only if the card's name differs from the post title."
       - name: teaser
         label: Text under the card (optional)
         widget: text
         required: false
-        hint: "Shown under the card when it is opened on the blog page. Leave empty to use the post's first six sentences."
+        hint: "Shown under the card on the blog page. Leave empty to use the post's first six sentences."
+
+      # Publishing
+      - name: date
+        label: Publish date
+        widget: datetime
+        hint: "A future date waits: the post appears after the next site rebuild on or after that date."
       - name: published
         label: Published
         widget: boolean
@@ -60,28 +86,7 @@ collections:
         default: true
         hint: "On = once published, the mailer sends it to everyone over the next few days."
       - name: image
-        label: Header picture
+        label: Link preview picture (optional)
         widget: image
         required: false
-        hint: "Shown in the post list and in link previews."
-      - name: card_title
-        label: Gameable card title
-        widget: string
-        required: false
-        hint: "The card's name on the blog page. Leave empty to use the post title."
-      - name: card_image
-        label: Gameable card picture (PNG or JPG)
-        widget: image
-        required: false
-        hint: "A 5x3 picture of the whole card. It is the post's card in the blog's card catalog, and shows at the end of the post and in the email."
-      - name: card_pdf
-        label: Gameable card PDF
-        widget: file
-        required: false
-        hint: "The printable card. Gets a download button on the blog page, the post and the email."
-      - name: body
-        label: Post
-        widget: markdown
-        hint: >-
-          For a stack of index cards, put a line with :::cards, then a ### heading for each card,
-          then a line with ::: to end the stack. Write :::cards open to start with the cards open.
+        hint: "The picture social sites and chat apps show when someone shares the post. Leave empty to use the card picture."

@@ -1,0 +1,32 @@
+/* The preview pane, drawn like a published post. Loaded after styles.css and blog.css. */
+html, body { margin: 0; }
+body { background-color: var(--paper, #f6f4ec); }
+
+.pv-header {
+  background: var(--red);
+  padding: 22px 24px 26px;
+}
+.pv-header .main-title { font-size: 34px; }
+.pv-header p { margin: 8px 0 0; font-size: 17px; }
+
+.pv-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.pv-flag {
+  font: 500 11px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 9px;
+  border-radius: 3px;
+  background: #fffefd;
+  color: var(--ink);
+}
+.pv-flag.is-draft { background: #262626; color: #fff; }
+
+.pv-page { padding: 28px 18px 40px; max-width: 900px; margin: 0 auto; }
+.pv-page .post-sheet > .card-body { padding: 16px 14px 8px; }
+.pv-empty { color: #8a8a85; font-style: italic; }
+
