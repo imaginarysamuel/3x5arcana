@@ -46,6 +46,7 @@ API = os.environ.get("BREVO_API_BASE", "https://api.brevo.com/v3").rstrip("/")
 SITE = os.environ.get("SITE_URL", "https://3x5arcana.com").rstrip("/")
 ATTR = "BLOG_LAST"
 BATCH_PREFIX = "blog-batch "
+USER_AGENT = "Mozilla/5.0 (compatible; 3x5ArcanaBlogMailer/1.0; +https://3x5arcana.com/blog/)"
 FOLDER_NAME = "Blog mailer"
 
 
@@ -69,6 +70,7 @@ class Brevo:
         req = urllib.request.Request(API + path, data=data, method=method)
         req.add_header("api-key", self.key)
         req.add_header("accept", "application/json")
+        req.add_header("user-agent", USER_AGENT)
         if data is not None:
             req.add_header("content-type", "application/json")
         for attempt in range(4):
@@ -134,7 +136,12 @@ class Brevo:
 
 def fetch_posts():
     url = f"{SITE}/blog/mail.json?t={int(time.time())}"
-    with urllib.request.urlopen(url, timeout=60) as resp:
+    # The site's host refuses Python's default user agent (HTTP 403), so name ourselves.
+    req = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json",
+    })
+    with urllib.request.urlopen(req, timeout=60) as resp:
         return json.loads(resp.read())
 
 
