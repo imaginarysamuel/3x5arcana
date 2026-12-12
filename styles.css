@@ -377,6 +377,14 @@ input:focus-visible,
   color: #fff;
 }
 
+/* Not selected: grey text, so the selected (filled) ones stand out. */
+.sort-option:not(:has(input:checked)),
+.filter-group label:not(:has(input:checked)),
+.header .sort-option:not(:has(input:checked)) *,
+.header .filter-group label:not(:has(input:checked)) * {
+  color: #6e6e6e;
+}
+
 .sort-option:has(input:focus-visible),
 .filter-group label:has(input:focus-visible) {
   outline: 3px solid var(--blue);
@@ -695,6 +703,9 @@ input:focus-visible,
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 0fr;
+  /* Rows pack to the top. Without this the header row stretches while the
+     body row animates open, and the title dips down and back. */
+  align-content: start;
   background-color: var(--paper);
   border: 1px solid var(--blue-light);
   border-radius: 4px;
@@ -731,10 +742,18 @@ input:focus-visible,
     0 0 0 6px var(--card-open),
     0 0 0 7px var(--blue-light),
     0 9px 16px 4px rgba(0, 0, 0, 0.2);
-  transform: translateY(-1px);
+  transform: none;
   padding-bottom: 20px;
   margin-bottom: 21px;
   z-index: 1;
+}
+
+/* With a mouse the card is already lifted 1px by hover when clicked; keep it
+   there. On touch screens there is no hover, so no lift at all. */
+@media (hover: hover) {
+  .card.expanded {
+    transform: translateY(-1px);
+  }
 }
 
 /* Right under a red bookmark, the open card sits on top of the banner
@@ -758,6 +777,22 @@ input:focus-visible,
   height: 6px;
   background: var(--rule-double);
   pointer-events: none;
+  animation: rule-bounce 0.45s ease-out;
+}
+
+/* Only the double rule bounces when a card opens: it drops, overshoots back
+   and settles. The title and body text do not move. */
+@keyframes rule-bounce {
+  0%   { transform: translateY(0); }
+  35%  { transform: translateY(14px); }
+  70%  { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card.expanded > .card-header::after {
+    animation: none;
+  }
 }
 
 /* Keyboard focus ring sits inside the card instead of spilling past its edges. */
@@ -813,7 +848,7 @@ input:focus-visible,
 
 /* The dot by a title adds the card to "Your stack". */
 /* Drawn in CSS so it is the same size on every index (the glyph in the
-   markup is hidden). The dot is 15px; its click and tap target is 40px. */
+   markup is hidden). The dot is 11px; its click and tap target is 40px. */
 .favorite-icon {
   flex: none;
   display: grid;
@@ -822,7 +857,7 @@ input:focus-visible,
   height: 40px;
   margin: -12px -8px -12px -11px;
   position: relative;
-  top: 2px;
+  top: 7px;
   font-size: 0;
   line-height: 0;
   border-radius: 50%;
@@ -832,8 +867,8 @@ input:focus-visible,
 .favorite-icon::before {
   content: "";
   box-sizing: border-box;
-  width: 15px;
-  height: 15px;
+  width: 11px;
+  height: 11px;
   border: 2px solid #7d8a93;
   border-radius: 50%;
   background: transparent;
