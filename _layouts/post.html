@@ -20,6 +20,7 @@
         </span>
       </nav>
       <div class="main-title blog-masthead"><a href="/blog/">3x5 Arcana Blog</a></div>
+      {%- if page.description %}<p class="header-area">{{ page.description }}</p>{% endif %}
     </div>
   </header>
 
@@ -29,7 +30,6 @@
       <h1 class="card-header"><span class="card-title">{{ page.title }}</span></h1>
       <div class="card-body post-body" data-post="{{ page.slug }}">
         <div class="post-meta"><time class="kick" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.card_pdf %}<a class="post-card-jump" href="#the-card">Gameable card &darr;</a>{% endif %}</div>
-        {%- if page.description %}<p class="post-lede">{{ page.description }}</p>{% endif %}
 {% include card-stacks.html html=content %}
       </div>
     </article>
