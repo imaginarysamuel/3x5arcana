@@ -325,7 +325,7 @@ if (searchBar) {
 
 function getCardActionButtonsHTML() {
   const printBtn = typeof jspdf !== 'undefined'
-    ? `<button type="button" class="card-action-btn btn2 sm print-btn" title="Print as 3x5 PDF">Print card</button>`
+    ? `<button type="button" class="card-action-btn btn2 sm print-btn" title="Download as a 3x5 PDF to print">Download / print</button>`
     : '';
 
   return `

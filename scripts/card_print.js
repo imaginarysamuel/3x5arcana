@@ -786,7 +786,7 @@
       printButton.type = 'button';
       printButton.className = 'btn print-all-favorites';
       printButton.title = 'Print every card in your stack as 3x5 PDFs';
-      printButton.textContent = 'Print my stack';
+      printButton.textContent = 'Download / print stack';
       printButton.addEventListener('click', printAllFavorites);
       // Index pages have a slot for it under the stack; elsewhere it follows the list.
       const slot = document.getElementById('stack-actions');
