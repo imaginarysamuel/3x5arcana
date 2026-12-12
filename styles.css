@@ -769,6 +769,22 @@ input:focus-visible,
   height: 6px;
   background: var(--rule-double);
   pointer-events: none;
+  animation: rule-bounce 0.45s ease-out;
+}
+
+/* Only the double rule bounces when a card opens: it drops, overshoots back
+   and settles. The title and body text do not move. */
+@keyframes rule-bounce {
+  0%   { transform: translateY(0); }
+  35%  { transform: translateY(14px); }
+  70%  { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card.expanded > .card-header::after {
+    animation: none;
+  }
 }
 
 /* Keyboard focus ring sits inside the card instead of spilling past its edges. */
