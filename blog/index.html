@@ -25,25 +25,21 @@ description: Posts from 3x5 Arcana. A gameable index card in every post.
         {%- if site.posts.size == 0 %}
         <p class="lede">The first post is on its way. Until then, the older posts are at <a href="https://blog.3x5arcana.com">blog.3x5arcana.com</a>.</p>
         {%- endif %}
-        <!-- A card index of the posts' gameable cards. Click a card to open it:
-             the post's index card picture and PDF (card_image and card_pdf in the
-             post's front matter), then a button to the post. The newest starts open. -->
-        <div class="stack blog-stack">
+        <!-- A card catalog: each post is its gameable card's picture (card_image in the
+             post's front matter). Closed, only the top strip of each card shows, like cards
+             in a drawer. Click one to pull it out: the whole card, then "Read the post".
+             scripts/blog_script.js handles the clicks. The newest starts open. -->
+        <div class="catalog">
           {%- for post in site.posts %}
-          <div class="card{% if forloop.first %} expanded{% endif %}" data-static>
-            <h2 class="card-header"><span class="card-title">{{ post.card_title | default: post.title }}</span></h2>
-            <div class="card-body">
-              <div class="kick"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>{% if post.card_title and post.card_title != post.title %} &middot; from {{ post.title }}{% endif %}</div>
+          <div class="catalog-card{% if forloop.first %} open{% endif %}" tabindex="0" role="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ post.card_title | default: post.title | escape }}">
+            <div class="catalog-face">
               {%- if post.card_image %}
-              <a href="{{ post.url }}"><img class="blog-card-img" src="{{ post.card_image }}" alt="{{ post.card_title | default: post.title | escape }}, a 3x5 index card" loading="lazy"></a>
+              <img src="{{ post.card_image }}" alt="{{ post.card_title | default: post.title | escape }}, a 3x5 index card from the post {{ post.title | escape }}" loading="lazy">
               {%- else %}
-              <p class="txt">{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 180 }}</p>
+              <div class="catalog-blank"><span class="card-title">{{ post.card_title | default: post.title }}</span><p class="txt">{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 160 }}</p></div>
               {%- endif %}
-              <div class="row">
-                <a class="btn" href="{{ post.url }}">Read the post</a>
-                {%- if post.card_pdf %}<a class="btn2" href="{{ post.card_pdf }}" download>Card PDF</a>{% endif %}
-              </div>
             </div>
+            <div class="catalog-actions"><a class="btn" href="{{ post.url }}" tabindex="-1">Read the post</a></div>
           </div>
           {%- endfor %}
         </div>
@@ -64,6 +60,7 @@ description: Posts from 3x5 Arcana. A gameable index card in every post.
   <div id="license-container"></div>
 
   <script src="/scripts/burgermenu_script.js"></script>
+  <script src="/scripts/blog_script.js"></script>
   <script src="/scripts/list_script.js"></script>
   <script src="/scripts/script.js"></script>
 </body>

@@ -68,7 +68,7 @@ collections:
         label: Gameable card picture (PNG or JPG)
         widget: image
         required: false
-        hint: "Shown first when this post's card is opened on the blog page, at the end of the post, and in the email."
+        hint: "A 5x3 picture of the whole card. It is the post's card in the blog's card catalog, and shows at the end of the post and in the email."
       - name: card_pdf
         label: Gameable card PDF
         widget: file

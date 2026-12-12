@@ -187,16 +187,103 @@
   padding: 8px 10px;
 }
 
-/* The post list: a stack of each post's gameable card. */
-.blog-stack {
+/* The post list: a card catalog. Each card is just its picture.
+   Closed cards show their top strip; an open card shows the whole card.
+   Card pictures are 5x3, so an open face is 60% of the stack's width (60cqw). */
+.catalog {
+  container-type: inline-size;
   max-width: 5.5in;
   margin: 0 auto;
 }
 
-.blog-card-img {
+.catalog-card {
+  position: relative;
+  margin-top: -7px;
+  background: var(--card-open);
+  border: 1px solid var(--blue-light);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.25s ease-out, margin-bottom 0.3s ease-out;
+}
+
+.catalog-card:first-child {
+  margin-top: 0;
+}
+
+.catalog-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--card-shadow);
+}
+
+.catalog-card:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.catalog-face {
+  height: 56px;
+  overflow: hidden;
+  transition: height 0.3s ease-out;
+}
+
+.catalog-face img {
   display: block;
   width: 100%;
-  border: 1px solid var(--blue-light);
-  border-radius: 3px;
-  margin: 0 0 14px;
+  height: 60cqw;
+  object-fit: cover;
+  object-position: top;
+}
+
+.catalog-actions {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease-out;
+}
+
+.catalog-actions > .btn {
+  min-height: 0;
+  overflow: hidden;
+  justify-self: end;
+  margin: 0 14px;
+  visibility: hidden;
+}
+
+.catalog-card.open {
+  z-index: 1;
+  transform: translateY(-1px);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 21px;
+  cursor: default;
+}
+
+.catalog-card.open .catalog-face {
+  height: 60cqw;
+}
+
+.catalog-card.open .catalog-actions {
+  grid-template-rows: 1fr;
+}
+
+.catalog-card.open .catalog-actions > .btn {
+  visibility: visible;
+  margin: 12px 14px 14px;
+}
+
+/* A post with no card picture yet: its title on a plain card. */
+.catalog-blank {
+  height: 60cqw;
+  padding: 16px 20px;
+}
+
+.catalog-blank .card-title {
+  display: block;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  background: var(--rule-double);
 }
