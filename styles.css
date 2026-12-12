@@ -377,6 +377,14 @@ input:focus-visible,
   color: #fff;
 }
 
+/* Not selected: grey text, so the selected (filled) ones stand out. */
+.sort-option:not(:has(input:checked)),
+.filter-group label:not(:has(input:checked)),
+.header .sort-option:not(:has(input:checked)) *,
+.header .filter-group label:not(:has(input:checked)) * {
+  color: #6e6e6e;
+}
+
 .sort-option:has(input:focus-visible),
 .filter-group label:has(input:focus-visible) {
   outline: 3px solid var(--blue);
