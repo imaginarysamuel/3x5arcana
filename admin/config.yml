@@ -44,6 +44,11 @@ collections:
         widget: string
         required: false
         hint: "Shown in the post list, link previews and the email inbox preview."
+      - name: teaser
+        label: Text under the card (optional)
+        widget: text
+        required: false
+        hint: "Shown under the card when it is opened on the blog page. Leave empty to use the post's first three sentences."
       - name: published
         label: Published
         widget: boolean

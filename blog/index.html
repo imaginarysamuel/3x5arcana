@@ -27,7 +27,8 @@ description: Posts from 3x5 Arcana. A gameable index card in every post.
         {%- endif %}
         <!-- A card catalog: each post is its gameable card's picture (card_image in the
              post's front matter). Closed, only the top strip of each card shows, like cards
-             in a drawer. Click one to pull it out: the whole card, then "Read the post".
+             in a drawer. Click one to pull it out: the whole card, the post's first three
+             sentences (or its "teaser" field), and "Read more".
              scripts/blog_script.js handles the clicks. The newest starts open. -->
         <div class="catalog">
           {%- for post in site.posts %}
@@ -39,7 +40,20 @@ description: Posts from 3x5 Arcana. A gameable index card in every post.
               <div class="catalog-blank"><span class="card-title">{{ post.card_title | default: post.title }}</span><p class="txt">{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 160 }}</p></div>
               {%- endif %}
             </div>
-            <div class="catalog-actions"><a class="btn" href="{{ post.url }}" tabindex="-1">Read the post</a></div>
+            {%- if post.teaser %}
+              {%- assign teaser = post.teaser %}
+            {%- else %}
+              {%- comment %} The first three sentences of the post. {% endcomment %}
+              {%- assign plain = post.content | strip_html | normalize_whitespace | replace: ':::cards open', '' | replace: ':::cards', '' | replace: ':::', '' | strip %}
+              {%- assign sentences = plain | split: '. ' %}
+              {%- capture teaser %}{% for s in sentences limit: 3 %}{{ s }}{% unless s contains '.' and forloop.last %}{% if forloop.last %}{% if sentences.size > 3 %}.{% endif %}{% else %}. {% endif %}{% endunless %}{% endfor %}{% endcapture %}
+            {%- endif %}
+            <div class="catalog-actions">
+              <div class="catalog-more">
+                <p class="txt">{{ teaser | strip }}</p>
+                <a class="btn" href="{{ post.url }}" tabindex="-1">Read more</a>
+              </div>
+            </div>
           </div>
           {%- endfor %}
         </div>

@@ -241,12 +241,20 @@
   transition: grid-template-rows 0.3s ease-out;
 }
 
-.catalog-actions > .btn {
+.catalog-more {
   min-height: 0;
   overflow: hidden;
-  justify-self: end;
-  margin: 0 14px;
   visibility: hidden;
+  padding: 0 18px;
+  cursor: default;
+}
+
+.catalog-more .txt {
+  margin: 14px 0 14px;
+}
+
+.catalog-more .btn {
+  margin-bottom: 18px;
 }
 
 .catalog-card.open {
@@ -265,9 +273,9 @@
   grid-template-rows: 1fr;
 }
 
-.catalog-card.open .catalog-actions > .btn {
+.catalog-card.open .catalog-more {
   visibility: visible;
-  margin: 12px 14px 14px;
+  border-top: 1px solid var(--blue-light);
 }
 
 /* A post with no card picture yet: its title on a plain card. */
