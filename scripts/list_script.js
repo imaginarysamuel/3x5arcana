@@ -243,6 +243,23 @@ function addCardsToList(list, container, suffix, useAlt = false) {
 
     container.appendChild(card);
   });
+
+  if (container === cardListContainer) openLinkedCard(container);
+}
+
+// A front page search result links to ?q=<card name>. The first time the main
+// list is drawn, open the card with exactly that name and bring it into view.
+let linkedCardName = new URLSearchParams(location.search).get("q");
+
+function openLinkedCard(container) {
+  if (!linkedCardName) return;
+  const wanted = linkedCardName.trim().toLowerCase();
+  const card = Array.from(container.querySelectorAll(".card:not(.bookmark)"))
+    .find(c => (c.dataset.itemName || "").trim().toLowerCase() === wanted);
+  if (!card) return;
+  linkedCardName = null;
+  if (!card.classList.contains("expanded")) toggleCard(card);
+  requestAnimationFrame(() => card.scrollIntoView({ block: "center" }));
 }
 
 // Toggle favorite card - now element-aware
