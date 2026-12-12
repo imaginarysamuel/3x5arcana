@@ -1,0 +1,33 @@
+---
+title: Subscribe
+description: Get a gameable index card in your inbox with every 3x5 Arcana post.
+permalink: /subscribe/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include blog-head.html %}
+</head>
+<body class="blog subscribe-page">
+
+  <!-- HEADER: the nav loads into #menu-container from /main-menu.html -->
+  <header class="header">
+    <div id="menu-container"></div>
+    <div class="page-head">
+      <div class="main-title blog-masthead"><a href="/blog/">3x5 Arcana Blog</a></div>
+      <p class="header-area">A gameable index card in your inbox with every post.</p>
+    </div>
+  </header>
+
+  <main class="page blog-page">
+    {% include blog-subscribe.html id="page" %}
+  </main>
+
+  <div id="license-container"></div>
+
+  <script src="/scripts/burgermenu_script.js"></script>
+  <script src="/scripts/subscribe_form.js"></script>
+  <script src="/scripts/list_script.js"></script>
+  <script src="/scripts/script.js"></script>
+</body>
+</html>

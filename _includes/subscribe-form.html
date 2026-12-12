@@ -1,0 +1,20 @@
+{%- comment -%}
+  The newsletter sign-up form, in the site's style. It posts the address to Samuel's Brevo
+  sign-up form (site.brevo_form_url), the same thing Brevo's own form does, so no key is needed.
+  scripts/subscribe_form.js sends it without leaving the page. Brevo may email a confirm link first.
+{%- endcomment -%}
+{%- if site.brevo_form_url and site.brevo_form_url != "" %}
+<form class="subscribe-form" method="POST" action="{{ site.brevo_form_url }}" target="_blank" data-subscribe>
+  <label class="subscribe-label" for="sub-email-{{ include.id | default: 'x' }}">Your email</label>
+  <div class="subscribe-row">
+    <input class="subscribe-input" id="sub-email-{{ include.id | default: 'x' }}" type="email" name="EMAIL" autocomplete="email" placeholder="you@example.com" required>
+    <button class="btn" type="submit">Subscribe</button>
+  </div>
+  <!-- Brevo's spam trap: people never see it, bots fill it in. -->
+  <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="subscribe-trap">
+  <input type="hidden" name="locale" value="en">
+  <p class="subscribe-status" role="status" aria-live="polite"></p>
+</form>
+{%- else %}
+<div class="row"><a class="btn" href="{{ site.old_subscribe_url }}" data-track="subscribe">Subscribe</a></div>
+{%- endif %}

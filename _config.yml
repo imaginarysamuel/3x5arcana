@@ -23,9 +23,14 @@ defaults:
       layout: post
       email: true
 
-# Newsletter sign-up. Paste your Brevo sign-up form's share link here
-# (Brevo > Contacts > Forms > your form > Share > copy link).
-subscribe_url: "https://blog.3x5arcana.com/subscribe"
+# Newsletter sign-up. Every Subscribe button goes to /subscribe/, which shows the site's own form.
+# brevo_form_url: your Brevo sign-up form's share link
+#   (Brevo > Contacts > Forms > your form > Share > "Share a link"; it looks like
+#   https://xxxxxxxx.sibforms.com/serve/MUIF...). The form posts addresses there; readers never see Brevo.
+# Until it is filled in, /subscribe/ sends people to old_subscribe_url instead.
+subscribe_url: /subscribe/
+brevo_form_url: ""
+old_subscribe_url: "https://blog.3x5arcana.com/subscribe"
 
 # Google Analytics 4
 ga_id: G-PFMKRV8VBN
