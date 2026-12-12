@@ -29,7 +29,7 @@
     <article class="card is-fixed post-sheet">
       <h1 class="card-header"><span class="card-title">{{ page.title }}</span></h1>
       <div class="card-body post-body" data-post="{{ page.slug }}">
-        <div class="post-meta"><time class="kick" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.card_pdf %}<a class="post-card-jump" href="#the-card">Gameable card &darr;</a>{% endif %}</div>
+        <div class="post-meta"><time class="kick" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.card_pdf %}<a class="post-card-jump" href="#the-card">Gameable card <span class="jump-arrow" aria-hidden="true">&darr;</span></a>{% endif %}</div>
 {% include card-stacks.html html=content %}
       </div>
     </article>

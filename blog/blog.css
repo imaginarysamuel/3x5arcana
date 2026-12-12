@@ -36,6 +36,15 @@
 
 .post-meta .kick { margin: 0; }
 
+.post-card-jump .jump-arrow {
+  display: inline-block;
+  font-size: 24px;
+  line-height: 0;
+  font-weight: 700;
+  margin-left: 2px;
+  vertical-align: -2px;
+}
+
 .post-lede {
   font-size: 19px;
   line-height: 1.5;
