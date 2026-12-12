@@ -1,0 +1,263 @@
+<!doctype html><html><head><meta charset=utf-8><title>FrontV2 mockup</title></head><body style="margin:0">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400..800&amp;family=Caprasimo&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0b6577;text-underline-offset:3px}a:hover{color:#074a57}
+/* Index card: middle ground between the live site and the mockup */
+.card{display:flex;flex-direction:column;background:#fff9f5;border:1px solid #9ecee6;border-radius:4px;padding:0 20px 20px;transition:transform .1s,box-shadow .1s,background-color .1s}
+/* cards that don't open already look open: white, shadow, no hover jump */
+.card:not(details){background:#fffefd;box-shadow:0 5px 12px rgba(0,0,0,.2)}
+details.card:hover{transform:translateY(-1px);background:#fffefd;box-shadow:0 5px 12px rgba(0,0,0,.2)}
+.ttl{display:flex;align-items:center;gap:8px;font-family:'National Park',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.25;color:#262626;margin:0 -20px 14px;padding:11px 20px 13px 12px;min-height:49px;box-sizing:border-box;background:linear-gradient(#fa8072,#fa8072) left bottom/100% 1px no-repeat,linear-gradient(#fa8072,#fa8072) left calc(100% - 4px)/100% 1px no-repeat;list-style:none;cursor:pointer}
+.ttl::-webkit-details-marker{display:none}
+.card:not(details)>.ttl{cursor:default}
+.ttl .lv{margin-left:auto;font-weight:700}
+.dot{width:7px;height:7px;border-radius:50%;background:#8a8a8a;flex:0 0 7px}
+.dot.on{background:#3399cc}
+.kick{font-family:'Roboto',sans-serif;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:#1f6f9c;margin:-6px 0 10px}
+.txt{font-family:'Roboto',sans-serif;font-size:16px;line-height:1.6;color:#3a3a3a;margin:0 0 18px}
+/* Stacks: collapsed cards overlap like the live site, open ones lift out */
+.stack{display:flex;flex-direction:column}
+.stack>.card{padding-bottom:0;margin-top:-7px}
+.stack>.card:first-child{margin-top:0}
+.stack>.card>.ttl{margin-bottom:0;background:none}
+.stack>.card[open]{background:#fffefd;transform:translate(2%,-2%);box-shadow:0 5px 12px rgba(0,0,0,.2);margin-bottom:15px;padding-bottom:20px;position:relative;z-index:1}
+.stack>.card[open]>.ttl{background:linear-gradient(#fa8072,#fa8072) left bottom/100% 1px no-repeat,linear-gradient(#fa8072,#fa8072) left calc(100% - 4px)/100% 1px no-repeat;margin-bottom:8px}
+details.card .kick{margin-top:0}
+/* open/close: animate the real height (no max-height trick). Browsers without ::details-content just snap open. */
+:root{interpolate-size:allow-keywords}
+details.card::details-content{block-size:0;overflow:hidden;transition:block-size .3s ease-out,content-visibility .3s allow-discrete}
+details.card[open]::details-content{block-size:auto}
+.stack>.card{transition:transform .1s,box-shadow .1s,background-color .1s,padding .3s ease-out,margin .3s ease-out}
+.bookmark{background:#fa8072;border:1px solid #f0a49a;border-radius:4px;margin:7px 0 4px -12px;padding:11px 20px 8px 12px;font-family:'National Park',sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.02em;color:#fffefd;position:relative;z-index:2}
+.rule{height:1px;background:#9ecee6;margin:12px 0}
+.stat{font-family:'Roboto',sans-serif;font-size:15.5px;line-height:1.55;color:#262626;margin:0}
+.stat b{font-weight:700}
+.btn.sm,.btn2.sm{padding:6px 10px;font-size:11.5px}
+
+.tabrow{display:flex;position:relative;z-index:1}
+.panel{background:#eaf5fa;border:1.5px solid #9ecee6;border-radius:0 10px 10px 10px;padding:28px 28px 32px;box-shadow:0 1px 0 #fff inset,0 10px 30px -18px rgba(30,70,100,.35)}
+.tabrow+.panel{margin-top:-1.5px}
+.h2{font-family:'Caprasimo',serif;font-weight:400;font-size:28px;line-height:1;margin:0;color:#3399cc;background:#eaf5fa;padding:12px 24px 10px;border:1.5px solid #9ecee6;border-bottom:0;border-radius:10px 10px 0 0;white-space:nowrap;flex-shrink:0}
+.lede{font-family:'Roboto',sans-serif;font-size:17px;line-height:1.55;color:#33495a;margin:0}
+.btn{display:inline-block;padding:9px 14px;border-radius:6px;background:#22729b;border:1px solid #22729b;color:#ffffff;text-decoration:none;font-family:'Roboto',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{background:#195a80;border-color:#195a80;color:#fff}
+.btn2{display:inline-block;padding:9px 14px;border-radius:6px;border:1px solid #9ecee6;background:#fff9f5;color:#262626;text-decoration:none;font-family:'Roboto',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.btn2:hover{background:#9ecee6;color:#000}
+.card>.row:last-child,.card>.btn:last-child,.card>.btn2:last-child{margin-top:auto;align-self:flex-start}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+</style>
+
+<div style="font-family: 'Roboto', sans-serif; color: #262626; background-color: #fff9f5; background-image: linear-gradient(rgba(158,206,230,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(158,206,230,.7) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px; min-height: 100%;">
+
+<header style="background: #fa8072; padding: 18px 24px 40px;">
+<nav style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+<img src="/files/3_1_Banner_White.png" alt="3x5 Arcana" style="width: 170px; height: auto;">
+<div style="display: flex; flex-wrap: wrap; gap: 10px 22px; font-family: 'National Park', sans-serif; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .03em;">
+<a href="#look" style="color: #262626; text-decoration: none;">Indexes</a>
+<a href="#make" style="color: #262626; text-decoration: none;">Generators</a>
+<a href="#play" style="color: #262626; text-decoration: none;">Games</a>
+<a href="#read" style="color: #262626; text-decoration: none;">Blog</a>
+<a href="#play" style="color: #262626; text-decoration: none;">Shop</a>
+</div>
+</nav>
+<div style="max-width: 1120px; margin: 44px auto 0; display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
+<div style="flex: 1 1 460px;">
+<h1 style="font-family: 'Caprasimo', serif; font-weight: 400; font-size: clamp(40px, 6vw, 56px); line-height: 1.04; letter-spacing: -0.01em; margin: 0;">Old-school dungeon tools on index cards.</h1>
+<p style="font-family: 'Roboto', sans-serif; font-size: 20px; line-height: 1.55; margin: 20px 0 28px; max-width: 540px; color: #262626;">Free monster, spell and item indexes for Shadowdark, OSE and Knave, plus the games and generators I make. Print any card on a 3x5.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<a class="btn" href="#look" style="font-size: 16px; padding: 12px 20px; background: #262626; border-color: #262626; color: #fffefd;">Look up a monster or spell</a>
+<a class="btn2" href="#play" style="font-size: 16px; padding: 12px 20px;">See the games</a>
+</div>
+</div>
+<div class="card" style="flex: 0 1 380px; transform: rotate(1.5deg); padding-bottom: 22px; box-shadow: 0 18px 40px -16px rgba(80,20,10,.45);">
+<h3 class="ttl" style="font-size: 18px;">Undercrawl</h3>
+<div class="kick">New this year</div>
+<p class="txt">Travel rules for dungeon games in the mythic underworld. Now with Solocrawl for solo play and Seeds of Hope, a drow undercrawl.</p>
+<div class="row">
+<a class="btn" href="#">Get Undercrawl, $10</a>
+<a class="btn2" href="#">Free generator</a>
+</div>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1120px; margin: 0 auto; padding: 0 24px 88px;">
+
+<section id="look" style="padding-top: 64px;">
+<div class="tabrow"><span style="flex: 0 1 0%;"></span><h2 class="h2">Look it up</h2></div>
+<div class="panel">
+<p class="lede" style="margin: 0;">Free, searchable, printable. Star cards to build a stack for tonight's game.</p>
+<label style="display: flex; align-items: center; gap: 10px; margin: 22px 0 28px; background: #fffefd; border: 1px solid #b9d9e8; border-radius: 10px; padding: 14px 18px; font-size: 17px; font-family: 'Roboto', sans-serif; box-shadow: 0 1px 2px rgba(38,38,38,.05);">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<span style="position: absolute; left: -9999px;">Search every index</span>
+<input type="search" placeholder="Search every index: gelatinous cube, sleep, bag of holding…" style="border: 0; outline: 0; flex: 1; font: inherit; background: transparent; color: #262626;">
+</label>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px;">
+<div class="card">
+<h3 class="ttl">Shadowdark</h3>
+<p class="txt">Every monster, spell and magic item in the core rules, plus a 3x5 character sheet.</p>
+<div class="row"><a class="btn2" href="#">Monsters</a><a class="btn2" href="#">Spells</a><a class="btn2" href="#">Items</a><a class="btn2" href="#">Character card</a></div>
+</div>
+<div class="card">
+<h3 class="ttl">Old-School Essentials</h3>
+<p class="txt">Every monster and spell in the OSE SRD, as cards.</p>
+<div class="row"><a class="btn2" href="#">Monsters</a><a class="btn2" href="#">Spells</a></div>
+</div>
+<div class="card">
+<h3 class="ttl">Knave</h3>
+<p class="txt">All the spells in Knave 1e, and Pocket Knave, the whole game in one folded page.</p>
+<div class="row"><a class="btn2" href="#">Spells</a><a class="btn2" href="#">Pocket Knave</a></div>
+</div>
+<div class="card">
+<h3 class="ttl">Adventure stat cards</h3>
+<p class="txt">Every stat block for 10 OSR adventures, from Winter's Daughter to the Scarlet Minotaur.</p>
+<div class="row"><a class="btn2" href="#">Pick an adventure</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="make" style="padding-top: 64px;">
+<div class="tabrow"><span style="flex: 0 1 12%;"></span><h2 class="h2">Make a dungeon</h2></div>
+<div class="panel">
+<p class="lede" style="margin: 0;">Free generators that deal out dungeons as printable index cards.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); gap: 24px; margin-top: 24px;">
+<div class="card">
+<h3 class="ttl">Undercrawl Generator</h3>
+<p class="txt">Rapidly build an undercrawl for your next underworld journey.</p>
+<div class="row"><a class="btn" href="#">Generate an undercrawl</a><a href="#" style="font-weight: 700; font-size: 14px;">Play it with Undercrawl, $10</a></div>
+</div>
+<div class="card">
+<h3 class="ttl">Dungeon Generator</h3>
+<p class="txt">Roll a dungeon as a person: six stats, one per room, dealt out as index cards. Save, load and print.</p>
+<div class="row"><a class="btn" href="#">Generate a dungeon</a><a href="#" style="font-weight: 700; font-size: 14px;">Read how it works</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="play" style="padding-top: 64px;">
+<div class="tabrow"><span style="flex: 0 1 24%;"></span><h2 class="h2">Play my games</h2></div>
+<div class="panel">
+<p class="lede" style="margin: 0;">Games and adventures for sale at <a href="#">itch.io</a> and <a href="#">RPG Trader</a>.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); gap: 24px; margin-top: 24px;">
+<div class="card">
+<h3 class="ttl">Undercrawl</h3>
+<div class="kick">Travel rules · 3 books</div>
+<p class="txt">Journeys through the mythic underworld. <b>Solocrawl</b> ($5) for solo journaling, <b>Seeds of Hope</b> ($7), a drow undercrawl.</p>
+<div class="row"><a class="btn" href="#">Undercrawl, $10</a><a class="btn2" href="#">Player sheets</a></div>
+</div>
+<div class="card">
+<h3 class="ttl">The Spear of Horrendous Iron</h3>
+<div class="kick">Shadowdark adventure</div>
+<p class="txt">An adventure featuring devout religious anarchists. Also on Fantasy Grounds, with free stat cards here.</p>
+<div class="row"><a class="btn" href="#">Get it, $15</a><a class="btn2" href="#">Stat cards</a></div>
+</div>
+<div class="card">
+<h3 class="ttl">3x5 Heartbreaker</h3>
+<div class="kick">Game for GMs and their kids</div>
+<p class="txt">A bonkers dungeon game on index cards. Kid energy, OSR design. Starter adventure: The Orangery of Zizzana the Mad.</p>
+<div class="row"><a class="btn" href="#">Download</a><a class="btn2" href="#">Read the SRD</a></div>
+</div>
+<div class="card" style="border: 2px dashed #e0c9c4; background: rgba(255,254,253,.7); box-shadow: none;">
+<h3 class="ttl">New adventures</h3>
+<div class="kick">Coming in 2027</div>
+<p class="txt">Two adventures in the works and a third planned. One-page dungeons too. This slot swaps for each new release.</p>
+<a class="btn2" href="#read">Get notified</a>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px 32px; margin-top: 32px; align-items: start;">
+<div><h3 style="font-family: 'Caprasimo', serif; font-weight: 400; font-size: 22px; color: #3399cc; margin: 4px 0 8px;">Also on the shelf</h3><p class="lede" style="font-size: 16px;">Smaller games and freebies. Click a card to open it, like the indexes.</p></div>
+<div class="stack">
+<details class="card" open>
+<summary class="ttl">Solocrawl</summary>
+<div class="kick">$5 · solo journaling</div>
+<p class="txt">Undercrawl for one player: journal your way through the mythic underworld.</p>
+<div class="row"><a class="btn sm" href="#">Get Solocrawl, $5</a></div>
+</details>
+<details class="card">
+<summary class="ttl">Seeds of Hope</summary>
+<div class="kick">$7 · Undercrawl adventure</div>
+<p class="txt">A drow undercrawl.</p>
+<div class="row"><a class="btn sm" href="#">Get it, $7</a></div>
+</details>
+<details class="card">
+<summary class="ttl">Pocket Knave</summary>
+<div class="kick">Free · Knave 1e</div>
+<p class="txt">The whole game in one folded page.</p>
+<div class="row"><a class="btn sm" href="#">Download</a></div>
+</details>
+<details class="card">
+<summary class="ttl">3x5 Screen of Holding</summary>
+<div class="kick">$1 · GM screen</div>
+<p class="txt">A GM screen made of index cards.</p>
+<div class="row"><a class="btn sm" href="#">Get it, $1</a></div>
+</details>
+<details class="card">
+<summary class="ttl">The Orangery of Zizzana the Mad</summary>
+<div class="kick">Heartbreaker adventure</div>
+<p class="txt">The starter adventure for 3x5 Heartbreaker.</p>
+<div class="row"><a class="btn sm" href="#">Get it</a></div>
+</details>
+<details class="card">
+<summary class="ttl">3x5 Shadowdark Character Card</summary>
+<div class="kick">Free · print on a 3x5</div>
+<p class="txt">A whole character sheet on one index card.</p>
+<div class="row"><a class="btn sm" href="#">Print it</a></div>
+</details>
+</div>
+</div>
+</div>
+</section>
+
+
+<section id="read" style="padding-top: 64px;">
+<div class="tabrow"><span style="flex: 0 1 36%;"></span><h2 class="h2">Read the blog</h2></div>
+<div class="panel">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+<div style="flex: 1 1 420px;">
+<p class="lede" style="margin: 0 0 18px;">Essays on dungeon design, with a gameable index card in every post.</p>
+<div class="stack">
+<details class="card">
+<summary class="ttl">Character Arc Engine</summary>
+<div class="kick">Blog post · gameable card inside</div>
+<p class="txt" style="color: #6b7a85; font-style: italic;">[One-line teaser in your words]</p>
+<div class="row"><a class="btn sm" href="#">Read the post</a></div>
+</details>
+<details class="card">
+<summary class="ttl">Spear of Horrendous Iron now on Fantasy Grounds VTT</summary>
+<div class="kick">Blog post · gameable card inside</div>
+<p class="txt" style="color: #6b7a85; font-style: italic;">[One-line teaser in your words]</p>
+<div class="row"><a class="btn sm" href="#">Read the post</a></div>
+</details>
+<details class="card">
+<summary class="ttl">Against the Cult of the Hit Point God</summary>
+<div class="kick">Blog post · gameable card inside</div>
+<p class="txt" style="color: #6b7a85; font-style: italic;">[One-line teaser in your words]</p>
+<div class="row"><a class="btn sm" href="#">Read the post</a></div>
+</details>
+</div>
+<p style="margin: 16px 0 0; font-size: 15px;"><a href="#">All posts on the blog</a></p>
+</div>
+<form class="card" style="flex: 1 1 300px; max-width: 420px; min-width: 0;">
+<h3 class="ttl">Get a card in your inbox</h3>
+<p class="txt">New posts and releases. No spam, just dungeons.</p>
+<label for="em" style="position: absolute; left: -9999px;">Email</label>
+<div style="display: flex; gap: 8px;"><input id="em" type="email" placeholder="you@example.com" style="flex: 1; min-width: 0; font: 16px Roboto, sans-serif; padding: 10px 12px; border: 1px solid #b9d9e8; border-radius: 6px;"><button type="button" class="btn" style="border: 0; cursor: pointer; font-family: inherit;">Subscribe</button></div>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="background: #262626; color: #f7f7f7; padding: 48px 24px;">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; font-size: 15px; line-height: 1.65; font-family: 'Roboto', sans-serif;">
+<div style="flex: 1 1 360px;"><b>About.</b> The humble 3x5 card captures the soul of flexible, creative dungeon delving. Find me on the Shadowdark and NSR Discords. <i>Get ye into that darkness, ye mad fools!</i> Samuel</div>
+<div style="display: flex; flex-direction: column; gap: 4px;"><a href="#" style="color: #9ecee6;">Credits</a><a href="#" style="color: #9ecee6;">Licenses</a><a href="#" style="color: #9ecee6;">Publish for 3x5 games: Mark of the Broken Heart</a></div>
+<div style="font-size: 13px; color: #c9c9c9; max-width: 260px;">Designed for use with Shadowdark RPG and Old-School Essentials. [License logos]</div>
+</div>
+</footer>
+</div>
+</body></html>
