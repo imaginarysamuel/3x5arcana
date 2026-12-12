@@ -4,7 +4,7 @@ date: 2026-10-21 17:11:43 +0000
 description: "Dungeon game stuff in a love language of 3x5 index cards."
 published: true
 email: false
-card_image: /files/blog/spear-of-horrendous-iron-now-on-fantasy-grounds-vtt/Abovewater_Helm.jpg
+card_image: /files/blog/spear-of-horrendous-iron-now-on-fantasy-grounds-vtt/card.png
 card_pdf: /files/blog/spear-of-horrendous-iron-now-on-fantasy-grounds-vtt/Abovewater_Helm.pdf
 ---
 

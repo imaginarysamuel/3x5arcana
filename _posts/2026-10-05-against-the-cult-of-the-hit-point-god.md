@@ -4,7 +4,7 @@ date: 2026-10-05 16:59:06 +0000
 description: "The case for Strength Damage"
 published: true
 email: false
-card_image: /files/blog/against-the-cult-of-the-hit-point-god/Inigo_Montoya_Mode.jpg
+card_image: /files/blog/against-the-cult-of-the-hit-point-god/card.png
 card_pdf: /files/blog/against-the-cult-of-the-hit-point-god/Inigo_Montoya_Mode.pdf
 ---
 

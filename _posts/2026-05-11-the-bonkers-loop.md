@@ -4,7 +4,7 @@ date: 2026-05-11 12:57:02 +0000
 description: "Rebuilding the core loop of RPGs for kids."
 published: true
 email: false
-card_image: /files/blog/the-bonkers-loop/Bonkers_Loop.jpg
+card_image: /files/blog/the-bonkers-loop/card.png
 card_pdf: /files/blog/the-bonkers-loop/Bonkers_Loop.pdf
 ---
 

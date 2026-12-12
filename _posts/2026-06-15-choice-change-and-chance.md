@@ -4,7 +4,7 @@ date: 2026-06-15 19:38:18 +0000
 description: "Put a motor under Landmark, Hidden, and Secret."
 published: true
 email: false
-card_image: /files/blog/choice-change-and-chance/Choice_Change_Chance.jpg
+card_image: /files/blog/choice-change-and-chance/card.png
 card_pdf: /files/blog/choice-change-and-chance/Choice_Change_Chance.pdf
 ---
 

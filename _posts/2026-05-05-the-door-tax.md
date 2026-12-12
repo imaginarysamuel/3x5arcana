@@ -4,7 +4,7 @@ date: 2026-05-05 20:33:00 +0000
 description: "Doors in OSR play should give information. Door D&D!"
 published: true
 email: false
-card_image: /files/blog/the-door-tax/doors.jpg
+card_image: /files/blog/the-door-tax/card.png
 card_pdf: /files/blog/the-door-tax/doors.pdf
 ---
 

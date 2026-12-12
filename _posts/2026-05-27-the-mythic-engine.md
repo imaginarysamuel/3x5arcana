@@ -4,7 +4,7 @@ date: 2026-05-27 01:44:41 +0000
 description: "Ahaaaaaa, listen to the engine whine! -The Mountain Goats"
 published: true
 email: false
-card_image: /files/blog/the-mythic-engine/Mythic_Engine.jpg
+card_image: /files/blog/the-mythic-engine/card.png
 card_pdf: /files/blog/the-mythic-engine/Mythic_Engine.pdf
 ---
 

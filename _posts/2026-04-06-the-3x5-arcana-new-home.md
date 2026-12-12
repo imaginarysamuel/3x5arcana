@@ -4,7 +4,7 @@ date: 2026-04-06 16:36:49 +0000
 description: "Moved!"
 published: true
 email: false
-card_image: /files/blog/the-3x5-arcana-new-home/bartender_s_best_friend.jpg
+card_image: /files/blog/the-3x5-arcana-new-home/card.png
 card_pdf: /files/blog/the-3x5-arcana-new-home/bartender_s_best_friend.pdf
 ---
 

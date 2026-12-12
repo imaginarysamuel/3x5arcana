@@ -4,7 +4,7 @@ date: 2026-11-18 21:20:10 +0000
 description: "Dungeon game stuff in a love language of 3x5 index cards."
 published: true
 email: false
-card_image: /files/blog/character-arc-engine/Character_Arc_Engine.jpg
+card_image: /files/blog/character-arc-engine/card.png
 card_pdf: /files/blog/character-arc-engine/Character_Arc_Engine.pdf
 ---
 

@@ -4,7 +4,7 @@ date: 2026-05-18 00:44:03 +0000
 description: "\"When we can take green from grass, blue from heaven, and red from blood, we have already an enchanter's power.\" -J.R.R. Tolkien"
 published: true
 email: false
-card_image: /files/blog/a-tolkienian-magic-system/47_Tolkienian_Spells.jpg
+card_image: /files/blog/a-tolkienian-magic-system/card.png
 card_pdf: /files/blog/a-tolkienian-magic-system/Tolkienian_Magic.pdf
 ---
 

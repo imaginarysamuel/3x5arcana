@@ -4,7 +4,7 @@ date: 2026-04-23 16:00:05 +0000
 description: "Travel rules for dungeon games."
 published: true
 email: false
-card_image: /files/blog/undercrawl/Underground_Hazards.jpg
+card_image: /files/blog/undercrawl/card.png
 card_pdf: /files/blog/undercrawl/Underground_Hazards.pdf
 ---
 

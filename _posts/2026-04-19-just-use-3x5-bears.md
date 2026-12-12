@@ -4,7 +4,7 @@ date: 2026-04-19 14:41:34 +0000
 description: "Raaaawr!"
 published: true
 email: false
-card_image: /files/blog/just-use-3x5-bears/3x5_Bears_printer_friendly.jpg
+card_image: /files/blog/just-use-3x5-bears/card.png
 card_pdf: /files/3x5_Bears_printer_friendly.pdf
 ---
 

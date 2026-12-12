@@ -4,7 +4,7 @@ date: 2026-07-16 01:52:17 +0000
 description: "Near death experiences are educational."
 published: true
 email: false
-card_image: /files/blog/near-death-xp/Near_Death_XP.jpg
+card_image: /files/blog/near-death-xp/card.png
 card_pdf: /files/blog/near-death-xp/Near_Death_XP.pdf
 ---
 
