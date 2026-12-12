@@ -275,6 +275,11 @@ input:focus-visible,
 /* ----------------------------------------------------------
    Header controls (search, sort, filters)
 ---------------------------------------------------------- */
+/* Index pages: a button to the game's own creator, under the title */
+.page-head .creator-link {
+  margin-top: 16px;
+}
+
 .controls {
   display: flex;
   flex-wrap: wrap;
