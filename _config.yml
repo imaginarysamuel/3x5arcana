@@ -1,0 +1,41 @@
+# Jekyll settings. GitHub Pages builds the site with Jekyll.
+# Only files with front matter (the --- block at the top) are processed.
+# Every other page on the site is copied as it is, the same as before this file existed.
+
+title: 3x5 Arcana
+description: Index cards for old-school dungeon delving.
+url: "https://3x5arcana.com"
+timezone: America/Chicago
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+# Blog posts live in _posts/ as YYYY-MM-DD-slug.md and are served at /blog/slug/.
+# The slug is kept from beehiiv, so blog.3x5arcana.com/p/slug can redirect to it.
+permalink: /blog/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      email: true
+
+# Newsletter sign-up. Paste your Brevo sign-up form's share link here
+# (Brevo > Contacts > Forms > your form > Share > copy link).
+subscribe_url: "https://blog.3x5arcana.com/subscribe"
+
+# Google Analytics 4
+ga_id: G-PFMKRV8VBN
+
+# Not part of the website
+exclude:
+  - mailer
+  - BLOG-SETUP.md
+  - tools/blog-redirect
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor

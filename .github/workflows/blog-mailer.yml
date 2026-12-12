@@ -1,0 +1,51 @@
+# Emails new blog posts to subscribers through Brevo, a few hundred at a time.
+# The script and all its settings are explained at the top of mailer/send.py.
+#
+# Kill switch: set the repository variable MAILER_MODE to "off"
+# (Settings > Secrets and variables > Actions > Variables), or disable this workflow
+# (Actions > Blog mailer > ... > Disable workflow).
+name: Blog mailer
+
+on:
+  # A new or changed post on main: wait for the site to rebuild, then start sending.
+  push:
+    branches: [main]
+    paths: ["_posts/**"]
+  # Every 6 hours: keep sending until everyone has every post.
+  schedule:
+    - cron: "17 */6 * * *"
+  # By hand, from the Actions tab.
+  workflow_dispatch:
+
+# Never two runs at once, so the daily cap holds.
+concurrency:
+  group: blog-mailer
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: mailer
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send the next batch
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          MAILER_MODE: ${{ vars.MAILER_MODE }}
+          BREVO_LIST_ID: ${{ vars.BREVO_LIST_ID }}
+          BREVO_TEST_LIST_ID: ${{ vars.BREVO_TEST_LIST_ID }}
+          SENDER_EMAIL: ${{ vars.SENDER_EMAIL }}
+          SENDER_NAME: ${{ vars.SENDER_NAME }}
+          DAILY_LIMIT: ${{ vars.DAILY_LIMIT }}
+          RESERVE: ${{ vars.RESERVE }}
+          WINDOW_DAYS: ${{ vars.WINDOW_DAYS }}
+          WAIT_FOR_BUILD_SINCE: ${{ github.event_name == 'push' && github.event.head_commit.timestamp || '' }}
+        run: python3 -I mailer/send.py

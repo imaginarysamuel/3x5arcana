@@ -1,0 +1,33 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/blog/feed.xsl"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>3x5 Arcana</title>
+    <link>{{ '/blog/' | absolute_url }}</link>
+    <atom:link href="{{ '/blog/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
+    <description>Index cards for old-school dungeon delving. A gameable index card in every post.</description>
+    <language>en-us</language>
+    <image>
+      <url>{{ '/files/3x5_logo_card.png' | absolute_url }}</url>
+      <title>3x5 Arcana</title>
+      <link>{{ '/blog/' | absolute_url }}</link>
+    </image>
+    {%- if site.posts.size > 0 %}
+    <lastBuildDate>{{ site.posts.first.date | date_to_rfc822 }}</lastBuildDate>
+    {%- endif %}
+    {%- for post in site.posts limit: 20 %}
+    {%- capture body %}{% include card-stacks.html html=post.content %}{% endcapture %}{% capture body %}{{ body | replace: 'src="/', 'src="https://3x5arcana.com/' | replace: 'href="/', 'href="https://3x5arcana.com/' }}{% endcapture %}
+    <item>
+      <title>{{ post.title | xml_escape }}</title>
+      <link>{{ post.url | absolute_url }}</link>
+      <guid isPermaLink="true">{{ post.url | absolute_url }}</guid>
+      <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+      <description>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 300 | xml_escape }}</description>
+      <content:encoded><![CDATA[{% if post.image %}<p><img src="{{ post.image | absolute_url }}" alt=""></p>{% endif %}{{ body }}{% if post.card_image %}<p><img src="{{ post.card_image | absolute_url }}" alt="{{ post.card_title | default: post.title | escape }}"></p>{% endif %}{% if post.card_pdf %}<p><a href="{{ post.card_pdf | absolute_url }}">Download the card (PDF)</a></p>{% endif %}]]></content:encoded>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

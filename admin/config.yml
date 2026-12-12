@@ -1,0 +1,79 @@
+# Settings for the blog editor at https://3x5arcana.com/admin/
+# Sign in there with a GitHub personal access token (see BLOG-SETUP.md).
+
+backend:
+  name: github
+  repo: imaginarysamuel/3x5arcana
+  branch: main
+  commit_messages:
+    create: "Blog: new post {{slug}}"
+    update: "Blog: edit {{slug}}"
+    delete: "Blog: delete {{slug}}"
+    uploadMedia: "Blog: upload {{path}}"
+    deleteMedia: "Blog: delete {{path}}"
+
+site_url: https://3x5arcana.com/blog/
+display_url: https://3x5arcana.com/blog/
+logo_url: /files/3x5_logo_card.png
+
+# Pictures and files you upload go here, and are served from 3x5arcana.com/files/blog/
+media_folder: files/blog
+public_folder: /files/blog
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: _posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} ({{date | date('YYYY-MM-DD')}})"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: date
+        label: Publish date
+        widget: datetime
+        hint: "A future date waits: the post appears after the next site rebuild on or after that date."
+      - name: description
+        label: One-line summary
+        widget: string
+        required: false
+        hint: "Shown in the post list, link previews and the email inbox preview."
+      - name: published
+        label: Published
+        widget: boolean
+        default: false
+        hint: "Off = a draft. It is saved, but not on the site and not emailed."
+      - name: email
+        label: Email it to subscribers
+        widget: boolean
+        default: true
+        hint: "On = once published, the mailer sends it to everyone over the next few days."
+      - name: image
+        label: Header picture
+        widget: image
+        required: false
+        hint: "Shown in the post list and in link previews."
+      - name: card_title
+        label: Index card title
+        widget: string
+        required: false
+      - name: card_image
+        label: Index card picture
+        widget: image
+        required: false
+      - name: card_pdf
+        label: Index card PDF
+        widget: file
+        required: false
+      - name: body
+        label: Post
+        widget: markdown
+        hint: >-
+          For a stack of index cards, put a line with :::cards, then a ### heading for each card,
+          then a line with ::: to end the stack. Write :::cards open to start with the cards open.

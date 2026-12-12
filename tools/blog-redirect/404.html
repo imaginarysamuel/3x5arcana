@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- Old blog addresses (blog.3x5arcana.com/p/<slug>) forward to the same post on 3x5arcana.com/blog/<slug>/.
+     GitHub Pages serves this page for every address on blog.3x5arcana.com. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Moved to 3x5arcana.com/blog</title>
+  <meta name="robots" content="noindex">
+  <script>
+    (function () {
+      var path = location.pathname;
+      var m = path.match(/^\/p\/([^\/?#]+)/);
+      var to = "https://3x5arcana.com/blog/";
+      if (m) to += m[1] + "/";
+      else if (/^\/(subscribe|signup)/.test(path)) to = "https://3x5arcana.com/blog/#subscribe";
+      else if (/^\/(feed|rss)/.test(path)) to = "https://3x5arcana.com/blog/feed.xml";
+      location.replace(to);
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=https://3x5arcana.com/blog/">
+</head>
+<body>
+  <p>The blog has moved to <a href="https://3x5arcana.com/blog/">3x5arcana.com/blog</a>.</p>
+</body>
+</html>

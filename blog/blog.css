@@ -1,0 +1,188 @@
+/* ==========================================================
+   Blog pages (/blog/ and every post). Loaded after styles.css.
+   ========================================================== */
+
+.blog-page {
+  max-width: 880px;
+}
+
+.blog-page .h2.small {
+  white-space: nowrap;
+}
+
+/* The post itself: reading text, sized for long reads. */
+.post-body {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.7;
+  color: #2f2f2f;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.post-body > :first-child {
+  margin-top: 0;
+}
+
+.post-body > :last-child {
+  margin-bottom: 0;
+}
+
+.post-body p,
+.post-body ul,
+.post-body ol,
+.post-body blockquote,
+.post-body table,
+.post-body figure {
+  margin: 0 0 1.1em;
+}
+
+.post-body h2,
+.post-body h3,
+.post-body h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--blue);
+  line-height: 1.2;
+  margin: 1.6em 0 0.5em;
+}
+
+.post-body h2 { font-size: 30px; }
+.post-body h3 { font-size: 24px; }
+.post-body h4 { font-size: 20px; }
+
+.post-body a {
+  color: var(--link);
+}
+
+.post-body img,
+.post-body video,
+.post-body iframe {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 4px;
+}
+
+.post-body blockquote {
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--red);
+  color: #4a4a4a;
+  font-style: italic;
+}
+
+.post-body hr {
+  border: 0;
+  height: 6px;
+  background: var(--rule-double);
+  margin: 2em 0;
+}
+
+.post-body code {
+  font-size: 0.9em;
+  background: #fff;
+  border: 1px solid var(--blue-light);
+  border-radius: 3px;
+  padding: 0 4px;
+}
+
+.post-body pre {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--blue-light);
+  border-radius: 4px;
+  padding: 12px 14px;
+  font-size: 15px;
+}
+
+.post-body pre code {
+  border: 0;
+  padding: 0;
+}
+
+.post-body table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 16px;
+}
+
+.post-body th,
+.post-body td {
+  border-bottom: 1px solid var(--blue-light);
+  padding: 6px 8px;
+  text-align: left;
+}
+
+/* A stack of index cards inside a post. Built by scripts/blog_script.js. */
+.post-body .card-stack {
+  max-width: 5in;
+  margin: 1.4em auto 1.8em;
+  padding-top: 7px;
+}
+
+.post-body .card-stack .card-header {
+  margin-top: 0;
+  margin-bottom: 0;
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.post-body .card-stack .card-body {
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.post-body .card-stack .card-body h2,
+.post-body .card-stack .card-body h3,
+.post-body .card-stack .card-body h4 {
+  font-size: 17px;
+  margin: 0.6em 0 0.3em;
+}
+
+/* The post's own gameable card, with its picture and PDF. */
+.post-card {
+  max-width: 5.5in !important;
+  margin: 0 auto !important;
+}
+
+.post-card img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--blue-light);
+  border-radius: 3px;
+  margin-bottom: 16px;
+}
+
+/* The list of posts */
+.blog-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  border-radius: 3px;
+  margin: 0 0 12px;
+}
+
+.blog-foot-links {
+  margin: 20px 0 0;
+  font-size: 15px;
+}
+
+@media (max-width: 560px) {
+  .post-body {
+    font-size: 17px;
+  }
+}
+
+.feed-url {
+  display: block;
+  font-size: 15px;
+  word-break: break-all;
+  background: #fff;
+  border: 1px solid var(--blue-light);
+  border-radius: 4px;
+  padding: 8px 10px;
+}

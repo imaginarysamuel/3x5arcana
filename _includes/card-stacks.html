@@ -1,0 +1,16 @@
+{%- comment -%}
+  Marks card stacks in a post's HTML. In Markdown a stack starts with a line ":::cards"
+  (or ":::cards open") and ends with a line ":::". scripts/blog_script.js turns each
+  marked block into index cards. The second set of replaces catches a ":::" line that
+  has no blank line before it, which Markdown folds into the paragraph above.
+{%- endcomment -%}
+{{ include.html
+  | replace: '<p>:::cards open</p>', '<div class="card-stack-src" data-open="1">'
+  | replace: '<p>:::cards</p>', '<div class="card-stack-src">'
+  | replace: '<p>:::</p>', '</div>'
+  | replace: '
+:::cards open</p>', '</p><div class="card-stack-src" data-open="1">'
+  | replace: '
+:::cards</p>', '</p><div class="card-stack-src">'
+  | replace: '
+:::</p>', '</p></div>' }}

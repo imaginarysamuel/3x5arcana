@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include blog-head.html %}
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+</head>
+<body class="blog">
+
+  <!-- HEADER: the nav loads into #menu-container from /main-menu.html -->
+  <header class="header">
+    <div id="menu-container"></div>
+    <div class="page-head">
+      <div class="crumbs"><a href="/blog/">Blog</a></div>
+      <h1 class="main-title">{{ page.title }}</h1>
+      <p class="header-area"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.description %} &middot; {{ page.description }}{% endif %}</p>
+    </div>
+  </header>
+
+  <main class="page blog-page">
+    <section>
+      <div class="tabrow"><h2 class="h2 small">The post</h2></div>
+      <div class="panel">
+        <article class="post-body" data-post="{{ page.slug }}">
+{% include card-stacks.html html=content %}
+        </article>
+      </div>
+    </section>
+
+    {%- if page.card_image or page.card_pdf %}
+    <section>
+      <div class="tabrow"><span class="tab-step" style="flex-basis: 12%;"></span><h2 class="h2 small">The card</h2></div>
+      <div class="panel">
+        <div class="card is-fixed post-card">
+          <h3 class="card-header"><span class="card-title">{{ page.card_title | default: page.title }}</span></h3>
+          <div class="card-body">
+            {%- if page.card_image %}
+            <img src="{{ page.card_image }}" alt="{{ page.card_title | default: page.title | escape }}, a 3x5 index card">
+            {%- endif %}
+            {%- if page.card_pdf %}
+            <div class="row"><a class="btn" href="{{ page.card_pdf }}" download>Download the card (PDF)</a></div>
+            {%- endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    <section>
+      <div class="tabrow"><span class="tab-step" style="flex-basis: 24%;"></span><h2 class="h2 small">More</h2></div>
+      <div class="panel">
+        <div class="card-grid">
+          {%- if page.previous %}
+          <div class="card is-fixed">
+            <h3 class="card-header"><span class="card-title">{{ page.previous.title }}</span></h3>
+            <div class="card-body">
+              <div class="kick">Earlier post</div>
+              <div class="row"><a class="btn sm" href="{{ page.previous.url }}">Read the post</a></div>
+            </div>
+          </div>
+          {%- endif %}
+          {%- if page.next %}
+          <div class="card is-fixed">
+            <h3 class="card-header"><span class="card-title">{{ page.next.title }}</span></h3>
+            <div class="card-body">
+              <div class="kick">Newer post</div>
+              <div class="row"><a class="btn sm" href="{{ page.next.url }}">Read the post</a></div>
+            </div>
+          </div>
+          {%- endif %}
+          {% include blog-subscribe.html %}
+        </div>
+        <p class="blog-foot-links"><a href="/blog/">All posts</a> &middot; <a href="/blog/rss/">RSS</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: about, credits and licenses load from /license_card.html -->
+  <div id="license-container"></div>
+
+  <script src="/scripts/burgermenu_script.js"></script>
+  <script src="/scripts/blog_script.js"></script>
+  <script src="/scripts/list_script.js"></script>
+  <script src="/scripts/script.js"></script>
+</body>
+</html>

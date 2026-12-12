@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!--
+  The blog editor. Only someone with write access to the GitHub repo can sign in
+  and change anything: everyone else gets a sign-in screen that does nothing.
+  It is Sveltia CMS (https://github.com/sveltia/sveltia-cms), an open-source editor that
+  runs in the browser and saves posts, pictures and files as commits to the repo.
+  Settings are in config.yml next to this file.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Blog editor - 3x5 Arcana</title>
+  <link rel="icon" href="/files/3x5_logo_card.png">
+</head>
+<body>
+  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <script>
+    // The preview pane uses the site's own styles.
+    CMS.registerPreviewStyle("/styles.css");
+    CMS.registerPreviewStyle("/blog/blog.css");
+  </script>
+</body>
+</html>

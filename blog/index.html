@@ -1,0 +1,61 @@
+---
+title: Blog
+description: Posts from 3x5 Arcana. A gameable index card in every post.
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include blog-head.html %}
+</head>
+<body class="blog">
+
+  <!-- HEADER: the nav loads into #menu-container from /main-menu.html -->
+  <header class="header">
+    <div id="menu-container"></div>
+    <div class="page-head">
+      <h1 class="main-title">The Blog</h1>
+      <p class="header-area">A gameable index card in every post.</p>
+    </div>
+  </header>
+
+  <main class="page blog-page">
+    <section>
+      <div class="tabrow"><h2 class="h2">Posts</h2></div>
+      <div class="panel">
+        {%- if site.posts.size == 0 %}
+        <p class="lede">The first post is on its way. Until then, the older posts are at <a href="https://blog.3x5arcana.com">blog.3x5arcana.com</a>.</p>
+        {%- endif %}
+        <div class="card-grid wide blog-list">
+          {%- for post in site.posts %}
+          <div class="card is-fixed">
+            <h2 class="card-header"><span class="card-title">{{ post.title }}</span></h2>
+            <div class="card-body">
+              <div class="kick"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>{% if post.card_image or post.card_pdf %} &middot; gameable card inside{% endif %}</div>
+              {%- if post.image %}<a href="{{ post.url }}"><img class="blog-thumb" src="{{ post.image }}" alt="" loading="lazy"></a>{% endif %}
+              <p class="txt">{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 180 }}</p>
+              <div class="row"><a class="btn sm" href="{{ post.url }}">Read the post</a></div>
+            </div>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section id="subscribe">
+      <div class="tabrow"><span class="tab-step" style="flex-basis: 12%;"></span><h2 class="h2 small">Follow along</h2></div>
+      <div class="panel">
+        <div class="card-grid">
+          {% include blog-subscribe.html %}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: about, credits and licenses load from /license_card.html -->
+  <div id="license-container"></div>
+
+  <script src="/scripts/burgermenu_script.js"></script>
+  <script src="/scripts/list_script.js"></script>
+  <script src="/scripts/script.js"></script>
+</body>
+</html>
