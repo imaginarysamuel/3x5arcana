@@ -62,6 +62,7 @@ function getCardInnerHTML(item, cardId) {
         <div class="favorite-icon" id="${id}-favorite-icon">●</div>
         <div class="card-title">${blogEscape(item.Post)}</div>
       </div>
+      ${item.Month ? `<div class="blog-card-date">${blogEscape(item.Month)}</div>` : ""}
     </div>
     <div class="card-body" id="${id}-body">
       ${face}

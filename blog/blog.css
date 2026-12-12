@@ -50,10 +50,12 @@
 }
 
 .crumb-steps a {
+  text-transform: none;
   white-space: nowrap;
 }
 
 .blog-page .h2.small {
+  text-transform: none;
   white-space: nowrap;
 }
 
@@ -307,4 +309,17 @@
 
 .blog-index .card-body .txt {
   margin-bottom: 14px;
+}
+
+/* Short month + year on the right of each card header on the blog page. */
+.blog-index .card-favorite-title { min-width: 0; }
+.blog-card-date {
+  flex: none;
+  color: #8a8a85;
+  font-family: Roboto, system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  white-space: nowrap;
 }

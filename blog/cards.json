@@ -22,6 +22,7 @@ layout: null
     "Post": {{ post.title | jsonify }},
     "Url": {{ post.url | jsonify }},
     "Date": {{ post.date | date: "%B %-d, %Y" | jsonify }},
+    "Month": {{ post.date | date: "%b %Y" | jsonify }},
     "Image": {{ post.card_image | default: "" | jsonify }},
     "Pdf": {{ post.card_pdf | default: "" | jsonify }},
     "Teaser": {{ teaser | strip | jsonify }}
