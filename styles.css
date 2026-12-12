@@ -805,21 +805,43 @@ input:focus-visible,
 }
 
 /* The dot by a title adds the card to "Your stack". */
+/* Drawn in CSS so it is the same size on every index (the glyph in the
+   markup is hidden). The dot is 15px; its click and tap target is 40px. */
 .favorite-icon {
-  font-size: 11px;
-  line-height: 1;
-  color: #8a8a8a;
-  padding: 6px 4px;
-  margin: -6px -4px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -12px -8px -12px -11px;
+  position: relative;
+  top: 2px;
+  font-size: 0;
+  line-height: 0;
+  border-radius: 50%;
   cursor: pointer;
 }
 
-.favorite-icon:hover {
-  color: var(--blue-light);
+.favorite-icon::before {
+  content: "";
+  box-sizing: border-box;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #7d8a93;
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color 0.12s, border-color 0.12s, transform 0.12s;
 }
 
-.favorite-icon.favorited {
-  color: var(--blue);
+.favorite-icon:hover::before {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  transform: scale(1.15);
+}
+
+.favorite-icon.favorited::before {
+  border-color: var(--blue);
+  background: var(--blue);
 }
 
 /* Body */
