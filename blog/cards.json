@@ -10,7 +10,10 @@ layout: null
   {%- if post.teaser %}
     {%- assign teaser = post.teaser %}
   {%- else %}
-    {%- assign plain = post.content | strip_html | normalize_whitespace | replace: ':::cards open', '' | replace: ':::cards', '' | replace: ':::', '' | strip %}
+    {%- comment %} Paragraph text only, so headings and captions stay out. {% endcomment %}
+    {%- assign paras = post.content | split: '<p>' %}
+    {%- capture ptext %}{% for x in paras offset: 1 limit: 8 %}{% unless x contains '">Download ' %}{{ x | split: '</p>' | first }} {% endunless %}{% endfor %}{% endcapture %}
+    {%- assign plain = ptext | strip_html | normalize_whitespace | replace: ':::cards open', '' | replace: ':::cards', '' | replace: ':::', '' | strip %}
     {%- assign sentences = plain | split: '. ' %}
     {%- capture teaser %}{% for s in sentences limit: 3 %}{{ s }}{% unless s contains '.' and forloop.last %}{% if forloop.last %}{% if sentences.size > 3 %}.{% endif %}{% else %}. {% endif %}{% endunless %}{% endfor %}{% endcapture %}
   {%- endif %}
@@ -19,7 +22,7 @@ layout: null
     "Post": {{ post.title | jsonify }},
     "Url": {{ post.url | jsonify }},
     "Date": {{ post.date | date: "%B %-d, %Y" | jsonify }},
-    "Image": {{ post.card_image | default: "" | jsonify }},
+    "Image": {{ post.card_image | default: post.image | default: "" | jsonify }},
     "Pdf": {{ post.card_pdf | default: "" | jsonify }},
     "Teaser": {{ teaser | strip | jsonify }}
   }{% unless forloop.last %},{% endunless %}

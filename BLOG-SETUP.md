@@ -93,17 +93,17 @@ Optional: `DAILY_LIMIT` (default 280), `RESERVE` (default 20, emails left in Bre
 
 How it keeps track: each subscriber gets a `BLOG_LAST` number in Brevo, the date of the newest post they were sent. Batches go to small lists named `blog-batch …` in a `Blog mailer` folder; they are deleted after a week. Unsubscribes are handled by Brevo and are never sent to again. The Action logs never show email addresses.
 
-### E. Moving blog.3x5arcana.com (after the old posts are on the new blog)
+### E. Moving blog.3x5arcana.com
 
 Old links look like `blog.3x5arcana.com/p/<slug>`. A post keeps its slug when it moves (`_posts/YYYY-MM-DD-<slug>.md`), so the redirect sends readers to `3x5arcana.com/blog/<slug>/`.
 
-1. Move the old posts first, keeping each slug. Otherwise those links land on the post list.
+1. The 22 beehiiv posts are already in `_posts/`, with their slugs, pictures and card PDFs (imported by `tools/import_beehiiv.py`). They are marked `email: false`, so they are never mailed.
 2. GitHub > **New repository**, name `blog-redirect`, **Public**.
 3. Upload the three files in `tools/blog-redirect/` (`index.html`, `404.html`, `CNAME`).
 4. In that repo: **Settings > Pages > Deploy from a branch > main / (root)**.
 5. At your domain's DNS provider, change the `blog` record to a **CNAME** pointing to `imaginarysamuel.github.io`.
 6. Back in **Settings > Pages** of `blog-redirect`, the custom domain shows `blog.3x5arcana.com`. Once the check passes, tick **Enforce HTTPS**.
 7. In beehiiv, remove the custom domain, and cancel when you are ready.
-8. Change the **Blog** link in `main-menu.html` and the blog links on the front page to `/blog/`.
+8. The menu and front page already link to `/blog/`. The **Subscribe** buttons on the front page still go to beehiiv until `subscribe_url` and those two links point at your Brevo form.
 
 If your DNS is on Cloudflare, a Redirect Rule can do steps 2 to 6 instead.
