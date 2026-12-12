@@ -4,31 +4,42 @@
 // ============================================
 // 🎴 UNIVERSAL CARD EXPANSION
 // ============================================
+// A card is open when it has the class "expanded". styles.css animates the
+// open and close (the card's second grid row goes from 0fr to 1fr), so nothing
+// here measures or sets heights.
 
 function toggleCard(card) {
   const body = card.querySelector(".card-body");
   if (!body) return;
 
-  const isExpanded = card.classList.contains("expanded");
-  if (isExpanded) {
-    body.style.maxHeight = null;
-    card.classList.remove("expanded");
-  } else {
-    body.style.maxHeight = body.scrollHeight + "px";
-    card.classList.add("expanded");
+  const isExpanded = card.classList.toggle("expanded");
+  const header = card.querySelector(".card-header");
+  if (header && header.hasAttribute("aria-expanded")) {
+    header.setAttribute("aria-expanded", String(isExpanded));
   }
 }
 
-// Keep maxHeight in sync when contenteditable fields grow (e.g. line wrap).
-// Single delegated listener — covers all card types site-wide.
-document.addEventListener("input", function (e) {
-  const body = e.target.closest(".card.expanded .card-body");
-  if (body) body.style.maxHeight = body.scrollHeight + "px";
+// Make a card's header reachable and operable from the keyboard.
+function makeHeaderAccessible(card) {
+  const header = card.querySelector(".card-header");
+  if (!header) return;
+  header.setAttribute("role", "button");
+  header.setAttribute("tabindex", "0");
+  header.setAttribute("aria-expanded", String(card.classList.contains("expanded")));
+}
+
+// Enter or Space on a focused card header (or favorite dot) acts like a click.
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const el = e.target;
+  if (!el.matches || !el.matches('.card-header[role="button"], .favorite-icon[role="button"]')) return;
+  e.preventDefault();
+  el.click();
 });
 
 
 // ============================================
-// 🏠 STATIC CARDS (index.html, license cards, etc.)
+// 🏠 STATIC CARDS (index.html, undercrawl.html, etc.)
 // ============================================
 
 function initStaticCards() {
@@ -42,13 +53,11 @@ function initStaticCards() {
     // Avoid double-binding
     if (card.dataset.boundStatic) return;
     card.dataset.boundStatic = "true";
+    makeHeaderAccessible(card);
 
     card.addEventListener("click", function (event) {
-      // Don't expand if clicking buttons or links
-      if (event.target.classList.contains("card-button") ||
-          event.target.tagName === "A") {
-        return;
-      }
+      // Don't toggle when clicking buttons or links
+      if (event.target.closest("a, button")) return;
       toggleCard(card);
     });
   });
@@ -125,11 +134,59 @@ function displayFavorites(useAlt = false) {
   let favoriteData = sortedData.filter(item => favoritesIdList.includes(item["Name"]));
   addCardsToList(favoriteData, favoritesListContainer, "-fav", useAlt);
 
-  updatePrintAllButton();
+  updateStackPanel(favoriteData.length);
+  refreshPrintAllButton();
+}
+
+// "Your stack" panel: say how many cards it holds, or how to add one.
+function updateStackPanel(count) {
+  const panel = document.getElementById("your-stack");
+  if (panel) panel.classList.toggle("is-empty", count === 0);
+
+  const note = document.getElementById("stack-count");
+  if (!note) return;
+  if (count === 0) {
+    note.textContent = "Click the dot on a card to add it here.";
+  } else {
+    note.textContent = (count === 1 ? "1 card." : count + " cards.") + " They stay here between visits.";
+  }
+}
+
+// Pages without card_print.js have no print button to update.
+function refreshPrintAllButton() {
+  if (typeof window.updatePrintAllButton === "function") window.updatePrintAllButton();
+}
+
+// A salmon divider card, like the ★ rows in a stack's spreadsheet.
+function createBookmark(label) {
+  const bookmark = document.createElement("div");
+  bookmark.classList.add("card", "collapsed", "bookmark");
+  const header = document.createElement("div");
+  header.className = "card-header";
+  const title = document.createElement("div");
+  title.className = "card-title";
+  title.textContent = label;
+  header.appendChild(title);
+  bookmark.appendChild(header);
+  return bookmark;
 }
 
 function addCardsToList(list, container, suffix, useAlt = false) {
+  // An index page can define getGroupLabel(item) to divide its main list with
+  // bookmarks ("Level 0", "Level 1", ...). A new bookmark starts whenever the
+  // label changes; items with no label get none.
+  const grouped = container === cardListContainer && typeof getGroupLabel === "function";
+  let lastLabel = null;
+
   list.forEach((item, index) => {
+    if (grouped) {
+      const label = getGroupLabel(item);
+      if (label && label !== lastLabel) {
+        container.appendChild(createBookmark(label));
+        lastLabel = label;
+      }
+    }
+
     const card = document.createElement("div");
     card.classList.add("card", "collapsed");
 
@@ -144,10 +201,8 @@ function addCardsToList(list, container, suffix, useAlt = false) {
       card.addEventListener("click", (e) => {
         // Prevent expansion if clicking on favorite icon or links
         if (e.target.classList.contains("favorite-icon") ||
-            e.target.classList.contains("card-button") ||
-            e.target.classList.contains("card-action-btn") ||
             e.target.closest('.card-actions') ||
-            e.target.tagName === "A") {
+            e.target.closest("a, button")) {
           return;
         }
         toggleCard(card);
@@ -160,8 +215,22 @@ function addCardsToList(list, container, suffix, useAlt = false) {
 
     // 🎯 Only add favorite functionality to non-bookmark cards
     if (!isBookmark(item)) {
+      makeHeaderAccessible(card);
+
+      // The Copy / Print row sits at the foot of the open card.
+      const actions = card.querySelector(":scope > .card-actions");
+      const body = card.querySelector(".card-body");
+      if (actions && body) {
+        actions.classList.add("in-body");
+        body.appendChild(actions);
+      }
+
       const favoriteIcon = card.querySelector(".favorite-icon");
       if (favoriteIcon) {
+        favoriteIcon.setAttribute("role", "button");
+        favoriteIcon.setAttribute("tabindex", "0");
+        favoriteIcon.setAttribute("aria-label", "Add or remove from your stack");
+        favoriteIcon.title = "Add to your stack";
         if (favoritesIdList.includes(item["Name"])) {
           favoriteIcon.classList.add("favorited");
         }
@@ -198,7 +267,7 @@ function toggleFavorite(name) {
   saveFavorites();
   displayFavorites(true);
 
-  updatePrintAllButton();
+  refreshPrintAllButton();
 }
 
 // ============================================
@@ -250,17 +319,18 @@ if (searchBar) {
 
 /**
  * Returns the HTML for card action buttons (copy & print)
- * Print button only appears if html2pdf library is loaded
+ * Print button only appears if the jsPDF library is loaded.
+ * addCardsToList moves this row to the foot of the card body.
  */
 
 function getCardActionButtonsHTML() {
   const printBtn = typeof jspdf !== 'undefined'
-    ? `<button class="card-action-btn print-btn" title="Print as 3x5 PDF"><img src="/files/printer_icon.png" alt="Print"></button>`
+    ? `<button type="button" class="card-action-btn btn2 sm print-btn" title="Print as 3x5 PDF">Print card</button>`
     : '';
 
   return `
     <div class="card-actions">
-      <button class="card-action-btn copy-btn" title="Copy to clipboard"><img src="/files/copy_icon.png" alt="Copy"></button>
+      <button type="button" class="card-action-btn btn2 sm copy-btn" title="Copy to clipboard">Copy</button>
       ${printBtn}
     </div>
   `;
@@ -354,7 +424,7 @@ function showCopyFeedback(card) {
   if (btn.dataset.copyFeedback === '1') return;
   const originalHTML = btn.innerHTML;
   btn.dataset.copyFeedback = '1';
-  btn.textContent = '✓';
+  btn.textContent = 'Copied';
   btn.classList.add('copied');
 
   setTimeout(() => {

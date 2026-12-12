@@ -15,55 +15,61 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  
-  <!-- HEADER -->
+
+  <!-- HEADER: the nav loads into #menu-container from /main-menu.html -->
   <header class="header">
     <div id="menu-container"></div>
-    <h1 class="main-title">3x5 HEARTBREAKER</h1>
-    <p>A Bonkers Dungeon Game on Index Cards</p>
+    <div class="page-head">
+    <div class="crumbs"><a href="/#play">Games</a></div>
+    <h1 class="main-title">3x5 Heartbreaker</h1>
+    <p class="header-area">A Bonkers Dungeon Game on Index Cards</p>
+    </div>
   </header>
-    <div class="spacer"></div>
 
-  <!-- CHARACTER CARD IMAGE -->
-  <div class="card">
-    <img src="https://3x5arcana.com/files/Character_Card.png" 
-         alt="Character Card Template" 
-         style="width: 100%; border-radius: 5px;"> 
-  </div>
-  <div class="spacer"></div>
-  
-  <!-- CONTENT -->
-  <div class="spacer"></div>
-  <div id="favorites-list"></div>
-  <div class="spacer"></div>
-  <div id="cards-list"></div>
-  <div class="spacer"></div>
-  
-  <!-- Itch.io iframes -->
-  <div class="spacer"></div>
-  <div style="text-align: center;">
-  <iframe frameborder="0" src="https://itch.io/embed/4130889" width="552" height="167" style="max-width: 100%;">
-    <a href="https://3x5arcana.itch.io/heartbreaker">3x5 Heartbreaker by 3x5arcana</a>
-  </iframe>
+  <!-- CONTENT: the card list, with starred cards in "Your stack" -->
+  <main class="index-layout">
+    <aside class="your-stack is-empty" id="your-stack">
+      <div class="tabrow"><h2 class="h2 small">Your stack</h2></div>
+      <div class="panel">
+        <p class="lede" id="stack-count">Click the dot on a card to add it here.</p>
+        <div id="favorites-list"></div>
+        <div id="stack-actions" class="row"></div>
+      </div>
+    </aside>
+    <div class="index-list">
+      <!-- Character card -->
+      <div class="card is-fixed character-card">
+        <img src="/files/Character_Card.png" alt="Character Card Template">
+      </div>
+      <div id="cards-list"></div>
+    </div>
+  </main>
 
+  <!-- Itch.io embeds -->
+  <div class="itch-embeds">
+    <iframe frameborder="0" src="https://itch.io/embed/4130889" width="552" height="167" title="3x5 Heartbreaker on itch.io">
+      <a href="https://3x5arcana.itch.io/heartbreaker">3x5 Heartbreaker by 3x5arcana</a>
+    </iframe>
+    <iframe frameborder="0" src="https://itch.io/embed/4127073" width="552" height="167" title="The Orangery of Zizzana the Mad on itch.io">
+      <a href="https://3x5arcana.itch.io/the-orangery">The Orangery of Zizzana the Mad by 3x5arcana</a>
+    </iframe>
   </div>
-  <div style="text-align: center;">
-  <iframe frameborder="0" src="https://itch.io/embed/4127073" width="552" height="167" style="max-width: 100%;">
-    <a href="https://3x5arcana.itch.io/the-orangery">The Orangery of Zizzana the Mad by 3x5arcana</a>
-  </iframe>
-  </div>
-<div class="spacer"></div>
- <div class="spacer"></div>
+
+  <!-- FOOTER: about, credits and licenses load from /license_card.html -->
+  <div id="license-container"></div>
+
+  <!-- Where this page's cards come from -->
+  <script>
+    // Define data source for this stack
+     const STACK_DATA_URL = "/stacks/stacks_json/3x5heartbreaker.json";
+  </script>
 
   <!-- SCRIPTS -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="/scripts/card_print.js"></script>
   <script src="/scripts/burgermenu_script.js"></script>
   <script src="/scripts/list_script.js"></script>
-  <script>
-    // Define data source for this stack
-     const STACK_DATA_URL = "/stacks/stacks_json/3x5heartbreaker.json";
-  </script>
+  <script src="/scripts/script.js"></script>
   <script src="/scripts/stacks.js"></script>
 
 </body>

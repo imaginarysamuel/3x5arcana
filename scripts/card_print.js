@@ -221,6 +221,8 @@
     for (const child of body.children) {
       // Skip action buttons
       if (child.classList.contains('card-actions')) continue;
+      // Skip the kicker line (it repeats what the stat line says)
+      if (child.classList.contains('card-kicker')) continue;
 
       // Dividers
       if (child.classList.contains('divider')) {
@@ -781,14 +783,16 @@
     if (!printButton) {
       printButton = document.createElement('button');
       printButton.id = 'print-all-favorites-btn';
-      printButton.className = 'print-all-favorites';
-      printButton.title = 'Print All Favorites';
-      printButton.innerHTML = '<img src="/files/printer_icon.png" alt="Print">';
+      printButton.type = 'button';
+      printButton.className = 'btn print-all-favorites';
+      printButton.title = 'Print every card in your stack as 3x5 PDFs';
+      printButton.textContent = 'Print my stack';
       printButton.addEventListener('click', printAllFavorites);
-      favoritesContainer.appendChild(printButton);
+      // Index pages have a slot for it under the stack; elsewhere it follows the list.
+      const slot = document.getElementById('stack-actions');
+      if (slot) slot.appendChild(printButton);
+      else favoritesContainer.after(printButton);
     }
-
-    printButton.classList.add('visible');
   }
 
   // ============================================

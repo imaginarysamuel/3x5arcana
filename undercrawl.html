@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Undercrawl - 3x5 Arcana</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/styles.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMKRV8VBN"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -15,106 +15,72 @@
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- HEADER: the nav loads into #menu-container from /main-menu.html -->
   <header class="header">
-   <div id="menu-container"></div>
-    <img src="/files/3_1_Banner_White.png"
-     alt="Designed for use with OSE Logo"
-     style="width: 250px; max-width: 100%; height: auto; vertical-align: middle;">
-    <p class="header-area">OSR resources in a love language of index cards</p>
+    <div id="menu-container"></div>
+    <div class="page-head">
+      <div class="crumbs"><a href="/#play">Games</a></div>
+      <h1 class="main-title">Undercrawl</h1>
+      <p class="header-area">Travel rules for dungeon games in the mythic underworld.</p>
+    </div>
   </header>
 
-<!-- Featured Card -->
-  <div class="spacer"></div>
-<div class="card-container">
-  <div class="card expanded" data-static>
-    <div class="card-header">
-      <div class="card-title">UNDERCRAWL</div>
-    </div>
-    <div class="card-body">
+  <main class="page">
 
-      <img class="character-sheet-img" src="/files/ARC2_main_banner.png"
-           alt="Undercrawl: travel rules for dungeon games">
-
-      <div class="spacer"></div>
-      <p>The latest game from 3x5 Arcana! It's travel rules for dungeon games. </p>
-
-      <p>
-        <a href="https://www.kickstarter.com/projects/3x5arcana/undercrawl" target="_blank" class="card-button" onclick="event.stopPropagation();">Get the game</a>
-      </p>
-    </div>
-  </div>
-</div>
-
-<!-- Bookmark -->
-  <div class="card collapsed bookmark">
-    <div class="card-header">
-      <div class="card-favorite-title">
-        <div class="card-title">Undercrawl Resources</div>
+    <!-- GET THE GAME -->
+    <section>
+      <div class="tabrow"><span class="tab-step" style="flex-basis: 0%;"></span><h2 class="h2">Get the game</h2></div>
+      <div class="panel">
+        <div class="card is-fixed" style="max-width: 640px;">
+          <h2 class="card-header"><span class="card-title">Undercrawl</span></h2>
+          <div class="card-body">
+            <img class="character-sheet-img" src="/files/ARC2_main_banner.png" alt="Undercrawl: travel rules for dungeon games">
+            <p class="txt">The latest game from 3x5 Arcana! It's travel rules for dungeon games.</p>
+            <div class="row"><a class="btn" href="https://www.kickstarter.com/projects/3x5arcana/undercrawl" target="_blank">Get the game</a></div>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-
-
-<!-- Generator Card -->
-  <div class="card-container">
-    <div class="card" data-static>
-      <div class="card-header">
-        <div class="card-title">Undercrawl Generator</div>
+    <!-- UNDERCRAWL RESOURCES -->
+    <section>
+      <div class="tabrow"><span class="tab-step" style="flex-basis: 12%;"></span><h2 class="h2">Undercrawl resources</h2></div>
+      <div class="panel">
+        <div class="card-grid wide" style="margin-top: 0;">
+          <div class="card is-fixed">
+            <h2 class="card-header"><span class="card-title">Player One-Sheets</span></h2>
+            <div class="card-body">
+              <p class="txt">Give these to your players!</p>
+              <div class="row">
+                <a class="btn2" href="/files/ARC2_0.99_mapper.pdf">Mapper</a>
+                <a class="btn2" href="/files/ARC2_0.99_keeper.pdf">Keeper</a>
+                <a class="btn2" href="/files/ARC2_0.99_caller.pdf">Caller</a>
+                <a class="btn2" href="/files/ARC2_0.99_seeker.pdf">Seeker</a>
+                <a class="btn" href="/files/ARC2_0.99_player_sheets_printer_friendly.pdf">All (Printer Friendly)</a>
+              </div>
+            </div>
+          </div>
+          <div class="card is-fixed">
+            <h2 class="card-header"><span class="card-title">Undercrawl Generator</span></h2>
+            <div class="card-body">
+              <p class="txt">Rapidly create your own Undercrawls.</p>
+              <div class="row"><a class="btn" href="/undercrawl/generator.html">Generator</a></div>
+            </div>
+          </div>
+          <div class="card is-fixed">
+            <h2 class="card-header"><span class="card-title">Third Party License</span></h2>
+            <div class="card-body">
+              <p class="txt">Make and publish your own material for the game with 3x5 Arcana's third-party license, the Mark of the Broken heart.</p>
+              <div class="row"><a class="btn2" href="/brokenheart.html">Go there</a></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="card-body">
-        <p>Rapidly create your own Undercrawls.</p>
-        <p><a href="/undercrawl/generator.html" class="card-button" onclick="event.stopPropagation();">Generator</a></p>
-      <div class="spacer"></div>
-             </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <!-- One-Sheets Card -->
-  <div class="card-container">
-    <div class="card" data-static>
-      <div class="card-header">
-        <div class="card-title">Player One-Sheets</div>
-      </div>
-      <div class="card-body">
-        <p>Give these to your players!</p>
-        <p><a href="/files/ARC2_0.99_mapper.pdf" class="card-button" onclick="event.stopPropagation();">Mapper</a></p>
-        <p><a href="/files/ARC2_0.99_keeper.pdf" class="card-button" onclick="event.stopPropagation();">Keeper</a></p>
-        <p><a href="/files/ARC2_0.99_caller.pdf" class="card-button" onclick="event.stopPropagation();">Caller</a></p>
-        <p><a href="/files/ARC2_0.99_seeker.pdf" class="card-button" onclick="event.stopPropagation();">Seeker</a></p>
-        <p><a href="/files/ARC2_0.99_player_sheets_printer_friendly.pdf" class="card-button" onclick="event.stopPropagation();">All (Printer Friendly)</a></p>
-      <div class="spacer"></div>
-             </div>
-    </div>
-  </div>
-
-
-    <!-- Third Party License Card-->
-  <div class="card-container">
-    <div class="card" data-static>
-      <div class="card-header">
-        <div class="card-title">Third Party License</div>
-      </div>
-      <div class="card-body">
-        <p>Make and publish your own material for the game with 3x5 Arcana's third-party license, the Mark of the Broken heart.</p>
-        <p><a href="/brokenheart.html" class="card-button" onclick="event.stopPropagation();">go there</a></p>
-      <div class="spacer"></div>
-             </div>
-    </div>
-  </div>
-
-
-   <!-- License Card -->
+  <!-- FOOTER: about, credits and licenses load from /license_card.html -->
   <div id="license-container"></div>
-  <div class="spacer"></div>
-
-  <!-- Logo Image -->
-  <img src="/designed-for-use-with_SDRPG-black-transparent.png"
-     alt="Designed for use with Shadowdark Logo"
-     class="share-icon">
-     <div class="spacer"></div>
-
 
   <!-- Scripts -->
   <script src="/scripts/burgermenu_script.js"></script>

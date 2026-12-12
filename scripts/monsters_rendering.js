@@ -91,6 +91,13 @@ function renderShadowdarkMonster(monster, monsterId, useAlt = false) {
     statPair("LV", monster["Level"]),
   ].filter(Boolean).join(", ");
 
+  // Kicker under the title: "Level 2 · Chaotic"
+  const alignments = { L: "Lawful", N: "Neutral", C: "Chaotic" };
+  const kicker = [
+    `Level ${monster["Level"] || "?"}`,
+    alignments[String(monster["AL"] || "").trim().toUpperCase()],
+  ].filter(Boolean).join(" · ");
+
   return `
     ${getCardActionButtonsHTML()}
     <div class="card-header">
@@ -103,6 +110,7 @@ function renderShadowdarkMonster(monster, monsterId, useAlt = false) {
       </div>
     </div>
     <div class="card-body" id="${monsterId}-body">
+      <div class="card-kicker">${kicker}</div>
       <p class="flavor-text">
         ${monster["Flavor Text"] || "No description available."}
       </p>

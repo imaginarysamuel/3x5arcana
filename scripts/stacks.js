@@ -9,6 +9,15 @@ let data = [];
 // Show loading state
 if (typeof showLoading === "function") showLoading("Loading...");
 
+// Fetch one or more URLs and combine their rows into a single list.
+function fetchStackRows(source) {
+  const urls = Array.isArray(source) ? source : [source];
+  return Promise.all(urls.map(url => fetch(url).then(r => {
+    if (!r.ok) throw new Error(`${url} answered ${r.status}`);
+    return r.json();
+  }))).then(results => results.flat());
+}
+
 // Validate that STACK_DATA_URL is defined
 if (typeof STACK_DATA_URL === "undefined") {
   console.error("❌ STACK_DATA_URL not defined. Please define it before loading stacks.js");
@@ -16,15 +25,18 @@ if (typeof STACK_DATA_URL === "undefined") {
     showError("Configuration error. Please check the page setup.");
   }
 } else {
-  // Support both single URL and array of URLs
-  const urls = Array.isArray(STACK_DATA_URL) ? STACK_DATA_URL : [STACK_DATA_URL];
-
-  // Fetch all URLs and combine the data
-  Promise.all(urls.map(url => fetch(url).then(r => r.json())))
-    .then(results => {
-      // Flatten all results into single array
-      data = results.flat();
-      console.log(`✅ Fetched stack data from ${urls.length} source(s):`, data);
+  // STACK_DATA_URL is where the cards come from: a JSON file on this site, or
+  // a Google Sheet through opensheet (one URL or a list of them).
+  // A page may also define STACK_SHEET_URL, the sheet its JSON file was saved
+  // from. It is only used if the JSON file can't be loaded.
+  fetchStackRows(STACK_DATA_URL)
+    .catch(err => {
+      if (typeof STACK_SHEET_URL === "undefined") throw err;
+      console.warn("Saved stack data not found; reading the Google Sheet instead.", err);
+      return fetchStackRows(STACK_SHEET_URL);
+    })
+    .then(rows => {
+      data = rows;
       if (typeof loadFavorites === "function") loadFavorites();
       if (typeof displayList === "function") displayList();
       if (typeof displayFavorites === "function") displayFavorites(true);

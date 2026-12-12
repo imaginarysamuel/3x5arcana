@@ -93,6 +93,7 @@ function getCardInnerHTML(spell, spellId) {
     </div>
 
     <div class="card-body" id="${spellId}-body">
+      <div class="card-kicker">Level ${levelDisplay} · ${spell["class"] || "Unknown"}</div>
       <div class="spell-stats">
         <p><strong>Class:</strong> ${spell["class"] || "Unknown"}</p>
         <p><strong>Range:</strong> ${spell["range"] || "N/A"}</p>
@@ -157,3 +158,9 @@ filterClericCheckbox.addEventListener("change", function () {
   filterCleric = this.checked;
   displayList();
 });
+
+// Bookmarks that divide the list: one per spell level, or per letter in A–Z order.
+function getGroupLabel(spell) {
+  if (window.sortMode === 'alpha') return (spell["Name"] || "?").charAt(0).toUpperCase();
+  return `Level ${spell["level"] || "?"}`;
+}
