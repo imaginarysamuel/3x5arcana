@@ -723,6 +723,18 @@ input:focus-visible,
   z-index: 1;
 }
 
+/* An open card lifts by 2% of its own height. Right under a bookmark that
+   lift would slide a tall card up behind the banner, so it only shifts sideways. */
+.card.bookmark + .card.expanded {
+  transform: translateX(2%);
+  margin-top: 4px;
+}
+
+/* Keyboard focus ring sits inside the card instead of spilling past its edges. */
+.card-header:focus-visible {
+  outline-offset: -3px;
+}
+
 /* Cards in a column fill it. */
 .stack > .card,
 #cards-list > .card,
