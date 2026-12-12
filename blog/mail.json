@@ -3,17 +3,18 @@ layout: null
 ---
 {%- comment -%}
   Read by the blog mailer (.github/workflows/blog-mailer.yml), which emails new posts through Brevo.
-  Lists the newest posts that have "email: true". Nothing private is in here: it is the same text as the posts.
+  Lists the newest posts. Only those with "email": true are ever sent to subscribers; the others
+  are here so a hand-run rehearsal or test can use them. Nothing private is in here: it is the same text as the posts.
 {%- endcomment -%}
-{%- assign mailable = site.posts | where: "email", true -%}
 {
   "generated": {{ site.time | date_to_xmlschema | jsonify }},
   "posts": [
-  {%- for post in mailable limit: 10 %}
+  {%- for post in site.posts limit: 10 %}
     {
       "slug": {{ post.slug | jsonify }},
       "title": {{ post.title | jsonify }},
       "date": {{ post.date | date_to_xmlschema | jsonify }},
+      "email": {% if post.email == true %}true{% else %}false{% endif %},
       "url": {{ post.url | absolute_url | jsonify }},
       "description": {{ post.description | default: "" | jsonify }},
       "image": {{ post.image | default: "" | jsonify }},

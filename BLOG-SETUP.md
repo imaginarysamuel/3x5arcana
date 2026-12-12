@@ -85,8 +85,8 @@ Optional: `DAILY_LIMIT` (default 280), `RESERVE` (default 20, emails left in Bre
 
 ### D. The first send
 
-1. **Off (rehearsal).** With `MAILER_MODE` = `off`, publish a post. Open **Actions > Blog mailer** and read the log. It says how many people would get the post. Nothing is sent.
-2. **Test.** Set `MAILER_MODE` = `test`. **Actions > Blog mailer > Run workflow.** Only the `Blog test` list gets the email. Check how it looks.
+1. **Off (rehearsal).** With `MAILER_MODE` = `off`, open **Actions > Blog mailer > Run workflow**, type `latest` (or the end of a post's address, like `character-arc-engine`) in the box, and run it. Read the log: it says how many people would get the post. Nothing is sent.
+2. **Test.** Set `MAILER_MODE` = `test` and run it the same way. Only the `Blog test` list gets the email. Check how it looks.
 3. **Live.** Set `MAILER_MODE` = `live`. The next run, within 6 hours, sends to the first 280. Each run after that sends more, up to 280 in any 24 hours, until everyone has the post. Two posts close together queue up: the older one finishes first.
 
 **Kill switch:** set `MAILER_MODE` back to `off`. Sending stops at the next run, and picks up where it left off when you set it to `live` again.
