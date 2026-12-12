@@ -51,27 +51,3 @@
   });
 })();
 
-// The blog's post list is a card catalog (blog/index.html). Clicking a card,
-// or Enter/Space on it, pulls it out to show the whole card and its
-// first lines and "Read more" button; clicking the picture again puts it back.
-(function catalogCards() {
-  function toggle(card) {
-    const open = card.classList.toggle("open");
-    card.setAttribute("aria-expanded", String(open));
-    const btn = card.querySelector(".catalog-actions .btn");
-    if (btn) btn.tabIndex = open ? 0 : -1;
-  }
-  document.querySelectorAll(".catalog-card").forEach((card) => {
-    const btn = card.querySelector(".catalog-actions .btn");
-    if (btn && card.classList.contains("open")) btn.tabIndex = 0;
-    card.addEventListener("click", (e) => {
-      if (e.target.closest("a, button, .catalog-more")) return;
-      toggle(card);
-    });
-    card.addEventListener("keydown", (e) => {
-      if (e.target !== card || (e.key !== "Enter" && e.key !== " ")) return;
-      e.preventDefault();
-      toggle(card);
-    });
-  });
-})();

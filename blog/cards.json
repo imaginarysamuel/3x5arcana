@@ -1,0 +1,27 @@
+---
+layout: null
+---
+{%- comment -%}
+  The blog page's cards (blog/index.html + scripts/blog_index_script.js): one per post, newest first.
+  card_image, card_pdf, card_title and teaser come from each post's front matter.
+{%- endcomment -%}
+[
+{%- for post in site.posts %}
+  {%- if post.teaser %}
+    {%- assign teaser = post.teaser %}
+  {%- else %}
+    {%- assign plain = post.content | strip_html | normalize_whitespace | replace: ':::cards open', '' | replace: ':::cards', '' | replace: ':::', '' | strip %}
+    {%- assign sentences = plain | split: '. ' %}
+    {%- capture teaser %}{% for s in sentences limit: 3 %}{{ s }}{% unless s contains '.' and forloop.last %}{% if forloop.last %}{% if sentences.size > 3 %}.{% endif %}{% else %}. {% endif %}{% endunless %}{% endfor %}{% endcapture %}
+  {%- endif %}
+  {
+    "Name": {{ post.card_title | default: post.title | strip | jsonify }},
+    "Post": {{ post.title | jsonify }},
+    "Url": {{ post.url | jsonify }},
+    "Date": {{ post.date | date: "%B %-d, %Y" | jsonify }},
+    "Image": {{ post.card_image | default: "" | jsonify }},
+    "Pdf": {{ post.card_pdf | default: "" | jsonify }},
+    "Teaser": {{ teaser | strip | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]

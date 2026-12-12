@@ -187,47 +187,48 @@
   padding: 8px 10px;
 }
 
-/* The post list: a card catalog. Each card is just its picture.
-   Closed cards show their top strip; an open card shows the whole card.
-   Card pictures are 5x3, so an open face is 60% of the stack's width (60cqw). */
-.catalog {
+/* The blog page: an index of each post's gameable card (scripts/blog_index_script.js).
+   The card's header is its picture. Closed, only the top strip shows; open, the
+   whole picture (card pictures are 5x3, so 60% of the column's width, 60cqw). */
+.blog-index #cards-list,
+.blog-index #favorites-list {
   container-type: inline-size;
-  max-width: 5.5in;
-  margin: 0 auto;
 }
 
-.catalog-card {
-  position: relative;
-  margin-top: -7px;
-  background: var(--card-open);
-  border: 1px solid var(--blue-light);
-  border-radius: 4px;
+.blog-index .index-list > .lede {
+  margin-bottom: 20px;
+}
+
+.blog-index .card {
+  padding: 0;
   overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.1s, box-shadow 0.25s ease-out, margin-bottom 0.3s ease-out;
 }
 
-.catalog-card:first-child {
-  margin-top: 0;
+.blog-index .card.expanded {
+  overflow: visible;
 }
 
-.catalog-card:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--card-shadow);
-}
-
-.catalog-card:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
-}
-
-.catalog-face {
+.blog-index .card > .card-header {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
   height: 56px;
   overflow: hidden;
+  border-radius: 3px 3px 0 0;
   transition: height 0.3s ease-out;
 }
 
-.catalog-face img {
+.blog-index .card.expanded > .card-header {
+  height: 60cqw;
+}
+
+.blog-index .card.expanded > .card-header::after {
+  display: none;
+}
+
+.blog-face {
   display: block;
   width: 100%;
   height: 60cqw;
@@ -235,63 +236,48 @@
   object-position: top;
 }
 
-.catalog-actions {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.3s ease-out;
+.blog-face-blank {
+  padding: 14px 52px 0 16px;
 }
 
-.catalog-more {
-  min-height: 0;
-  overflow: hidden;
-  visibility: hidden;
+/* The dot sits on the picture's top right corner, on a paper-colored disc so it reads on any card. */
+.blog-index .card-header .favorite-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  margin: 0;
+  background: rgba(255, 254, 253, 0.92);
+  box-shadow: 0 0 0 1px var(--blue-light);
+}
+
+.blog-index .card > .card-body {
   padding: 0 18px;
-  cursor: default;
+  border-top: 0 solid var(--blue-light);
 }
 
-.catalog-more .txt {
-  margin: 14px 0 14px;
+.blog-index .card.expanded > .card-body {
+  border-top-width: 1px;
+  padding-bottom: 2px;
 }
 
-.catalog-more .btn {
-  margin-bottom: 18px;
-}
-
-.catalog-card.open {
-  z-index: 1;
-  transform: translateY(-1px);
-  box-shadow: var(--card-shadow);
-  margin-bottom: 21px;
-  cursor: default;
-}
-
-.catalog-card.open .catalog-face {
-  height: 60cqw;
-}
-
-.catalog-card.open .catalog-actions {
-  grid-template-rows: 1fr;
-}
-
-.catalog-card.open .catalog-more {
-  visibility: visible;
-  border-top: 1px solid var(--blue-light);
-}
-
-/* A post with no card picture yet: its title on a plain card. */
-.catalog-blank {
-  height: 60cqw;
-  padding: 16px 20px;
-}
-
-.catalog-blank .card-title {
-  display: block;
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  padding-bottom: 12px;
+.blog-index .card-body .txt {
   margin-bottom: 14px;
-  background: var(--rule-double);
+}
+
+/* The post's title, under the open card (the card's own name can differ). */
+.blog-post-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.2;
+  margin: 2px 0 6px;
+}
+
+.blog-post-title a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.blog-post-title a:hover {
+  text-decoration: underline;
 }
