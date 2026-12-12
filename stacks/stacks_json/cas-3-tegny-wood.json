@@ -1,0 +1,52 @@
+[
+ {
+  "Name": "★ Monsters"
+ },
+ {
+  "Name": "Pixie",
+  "Stats": [
+   "3 HP, 3 STR, 15 DEX, 13 WIL"
+  ],
+  "Notes": [
+   "Tiny humanoids with insectoid wings. Naturally invisible.",
+   "Can cast _Sleep_ and _Masquerade_ at will."
+  ]
+ },
+ {
+  "Name": "Chitin Knight",
+  "Stats": [
+   "12 HP, 2 Armor, 14 STR, 8 DEX, 6 WIL, arm spike (d10, _blast_)"
+  ],
+  "Notes": [
+   "A horrific insectoid hybrid of insect and tree, spreading contagion in its wake. One of its legs has merged with blood-red wood, the rest of its body is black as midnight.",
+   "**Critical Damage:** Target is impaled, and infected with contagion."
+  ]
+ },
+ {
+  "Name": "★ Market Specials"
+ },
+ {
+  "Name": "Recollection Vial",
+  "Tags": [],
+  "Description": [
+   "A sniff, and for 1d4 minutes all that is seen or heard will be engraved in memory perfectly (including writing, symbols, sequences, and so on). Sniff again to recall the experience at any time. 1 use. 100gp."
+  ],
+  "Recharge": ""
+ },
+ {
+  "Name": "Bonemold",
+  "Tags": [],
+  "Description": [
+   "A box of heavy, wet mycelium. Any flesh (living or dead) placed inside will be preserved exactly until removed again. If exposed to water, the fungus hardens and dies. Bulky. 50gp."
+  ],
+  "Recharge": ""
+ },
+ {
+  "Name": "Bubblemask",
+  "Tags": [],
+  "Description": [
+   "A small bottle of viscous, stretchy fluid that is pulled across the nose and mouth, filtering the air around it. Cannot be used underwater. 3 uses. 100gp."
+  ],
+  "Recharge": ""
+ }
+]

@@ -275,6 +275,11 @@ input:focus-visible,
 /* ----------------------------------------------------------
    Header controls (search, sort, filters)
 ---------------------------------------------------------- */
+/* Index pages: a button to the game's own creator, under the title */
+.page-head .creator-link {
+  margin-top: 16px;
+}
+
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -700,7 +705,8 @@ input:focus-visible,
   cursor: pointer;
   transition:
     transform 0.1s,
-    box-shadow 0.1s,
+    box-shadow 0.25s ease-out,
+    border-color 0.25s ease-out,
     background-color 0.1s,
     grid-template-rows 0.3s ease-out,
     padding-bottom 0.3s ease-out,
@@ -713,21 +719,38 @@ input:focus-visible,
   box-shadow: var(--card-shadow);
 }
 
+/* An open card: the words stay exactly where they were. Only the outline
+   moves: it grows 6px outward on every side (drawn with box-shadow rings, so
+   nothing in the layout shifts) and the body unrolls downward.
+   translateY(-1px) matches the hover lift, so a click moves nothing. */
 .card.expanded {
   grid-template-rows: auto 1fr;
   background-color: var(--card-open);
-  box-shadow: var(--card-shadow);
-  transform: translateX(2%) translateY(-2%);
+  border-color: var(--card-open);
+  box-shadow:
+    0 0 0 6px var(--card-open),
+    0 0 0 7px var(--blue-light),
+    0 9px 16px 4px rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px);
   padding-bottom: 20px;
-  margin-bottom: 15px;
+  margin-bottom: 21px;
   z-index: 1;
 }
 
-/* An open card lifts by 2% of its own height. Right under a bookmark that
-   lift would slide a tall card up behind the banner, so it only shifts sideways. */
-.card.bookmark + .card.expanded {
-  transform: translateX(2%);
-  margin-top: 4px;
+/* The double red rule reaches the grown outline. */
+.card.expanded > .card-header {
+  position: relative;
+}
+
+.card.expanded > .card-header::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  right: -7px;
+  bottom: 0;
+  height: 6px;
+  background: var(--rule-double);
+  pointer-events: none;
 }
 
 /* Keyboard focus ring sits inside the card instead of spilling past its edges. */
@@ -767,7 +790,6 @@ input:focus-visible,
   color: var(--ink);
 }
 
-.card.expanded > .card-header,
 .card.is-fixed > .card-header {
   background: var(--rule-double);
 }

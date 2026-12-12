@@ -1,0 +1,602 @@
+[
+ {
+  "Name": "Adhere",
+  "Roll": 1,
+  "Effect": "An object is covered in extremely sticky slime.",
+  "Book": "Adjacent objects stick to the book with great force."
+ },
+ {
+  "Name": "Anchor",
+  "Roll": 2,
+  "Effect": "A strong wire sprouts from your arms, affixing itself to two points within 50ft on each side.",
+  "Book": "If a rope is pulled through the iron loop on its spine, it becomes as heavy as an elephant."
+ },
+ {
+  "Name": "Animate Object",
+  "Roll": 3,
+  "Effect": "An object obeys your commands as best it can.",
+  "Book": "Moldable like clay. Childish laughter sprouts from its pages."
+ },
+ {
+  "Name": "Anthropomorphize",
+  "Roll": 4,
+  "Effect": "An animal either gains human intelligence or human appearance for one day.",
+  "Book": "Whimpers, purrs and growls depending on its treatment."
+ },
+ {
+  "Name": "Arcane Eye",
+  "Roll": 5,
+  "Effect": "You can see through a magical floating eyeball that flies around at your command.",
+  "Book": "Needs a spritz of water to open."
+ },
+ {
+  "Name": "Astral Prison",
+  "Roll": 6,
+  "Effect": "An object is frozen in time and space within an invulnerable crystal shell.",
+  "Book": "Silent, abstract, faces scream in anguish within."
+ },
+ {
+  "Name": "Attract",
+  "Roll": 7,
+  "Effect": "Two objects are strongly magnetically attracted to each other if they come within 10 feet.",
+  "Book": "Nearby compasses spin uselessly."
+ },
+ {
+  "Name": "Auditory Illusion",
+  "Roll": 8,
+  "Effect": "You create illusory sounds that seem to come from a direction of your choice.",
+  "Book": "Produces random and occasionally inopportune sounds throughout the day."
+ },
+ {
+  "Name": "Babble",
+  "Roll": 9,
+  "Effect": "A creature must loudly and clearly repeat everything you think. It is otherwise mute.",
+  "Book": "When the text is read aloud, the words of others become unintelligible."
+ },
+ {
+  "Name": "Bait Flower",
+  "Roll": 10,
+  "Effect": "A plant sprouts from the ground that emanates the smell of decaying flesh.",
+  "Book": "Attracts flies."
+ },
+ {
+  "Name": "Beast Form",
+  "Roll": 11,
+  "Effect": "You and your possessions transform into a mundane animal.",
+  "Book": "Covered in thick fur, its edges lined with small teeth."
+ },
+ {
+  "Name": "Befuddle",
+  "Roll": 12,
+  "Effect": "A creature of your choice is unable to form new short-term memories for the duration of the spell.",
+  "Book": "Its contents shift and change each time it is opened."
+ },
+ {
+  "Name": "Body Swap",
+  "Roll": 13,
+  "Effect": "You switch bodies with a creature you touch. If one body dies, the other dies as well.",
+  "Book": "The front cover shows an image of the last creature to read it."
+ },
+ {
+  "Name": "Charm",
+  "Roll": 14,
+  "Effect": "A creature you can see treats you as a friend.",
+  "Book": "Warm to the touch, and smells of roses."
+ },
+ {
+  "Name": "Command",
+  "Roll": 15,
+  "Effect": "A target obeys a single three-word command that does not cause it harm.",
+  "Book": "Grows thinner over time, until finally disappearing forever."
+ },
+ {
+  "Name": "Comprehend",
+  "Roll": 16,
+  "Effect": "You become fluent in all languages for a short while.",
+  "Book": "Drips letters, staining whatever it touches."
+ },
+ {
+  "Name": "Cone of Foam",
+  "Roll": 17,
+  "Effect": "Dense foam sprays from your hand, coating the target.",
+  "Book": "Spongy and moist with a soapy residue."
+ },
+ {
+  "Name": "Control Plants",
+  "Roll": 18,
+  "Effect": "Nearby plants and trees obey you and gain the ability to move at a slow pace.",
+  "Book": "Leaves grow along the spine, and it smells faintly of decay."
+ },
+ {
+  "Name": "Control Weather",
+  "Roll": 19,
+  "Effect": "You may alter the type of weather at will, but you do not otherwise control it.",
+  "Book": "Highly resistant to fire and water damage."
+ },
+ {
+  "Name": "Cure Wounds",
+  "Roll": 20,
+  "Effect": "Restore 1d4 STR per day to a creature you can touch.",
+  "Book": "Smells of vinegar and thyme. Turns red after use."
+ },
+ {
+  "Name": "Deafen",
+  "Roll": 21,
+  "Effect": "All nearby creatures are deafened.",
+  "Book": "Nearby instruments occasionally sound off, as if in protest."
+ },
+ {
+  "Name": "Detect Magic",
+  "Roll": 22,
+  "Effect": "You can see or hear nearby magical auras.",
+  "Book": "Becomes warm to the touch if magic is used nearby."
+ },
+ {
+  "Name": "Disassemble",
+  "Roll": 23,
+  "Effect": "Any of your body parts may be detached and reattached at will, without causing pain or damage. You can still control them.",
+  "Book": "Regenerates any torn or defaced pages."
+ },
+ {
+  "Name": "Disguise",
+  "Roll": 24,
+  "Effect": "You may alter the appearance of one character at will as long as they remain humanoid. Attempts to duplicate other characters will seem uncanny.",
+  "Book": "The surface makes a perfect mirror."
+ },
+ {
+  "Name": "Displace",
+  "Roll": 25,
+  "Effect": "An object appears to be up to 15ft from its actual position.",
+  "Book": "Bits of string, clothing, and leaves are sometimes stuffed inside."
+ },
+ {
+  "Name": "Earthquake",
+  "Roll": 26,
+  "Effect": "The ground begins shaking violently. Structures may be damaged or collapse.",
+  "Book": "Sand dribbles from the corners, seemingly without stop."
+ },
+ {
+  "Name": "Elasticity",
+  "Roll": 27,
+  "Effect": "Your body can stretch up to 10ft.",
+  "Book": "Smells of taffy, and is very flexible."
+ },
+ {
+  "Name": "Elemental Wall",
+  "Roll": 28,
+  "Effect": "A straight wall of ice or fire 50ft long and 10ft high rises from the ground.",
+  "Book": "Skin and warmer substances stick to it after use."
+ },
+ {
+  "Name": "Filch",
+  "Roll": 29,
+  "Effect": "A visible item teleports to your hands.",
+  "Book": "An ally's prized possession may occasionally be found tucked between its covers."
+ },
+ {
+  "Name": "Fish Lung",
+  "Roll": 30,
+  "Effect": "A target can breathe underwater until they surface again.",
+  "Book": "Smells strongly of the sea. Attracts wild animals."
+ },
+ {
+  "Name": "Flare",
+  "Roll": 31,
+  "Effect": "A bright ball of energy fires a trail of light into the sky, revealing your location to friend or foe.",
+  "Book": "Faintly glows in complete darkness."
+ },
+ {
+  "Name": "Fog Cloud",
+  "Roll": 32,
+  "Effect": "A dense fog spreads out from you.",
+  "Book": "When submersed in water, the book eventually turns all the liquid to vapor."
+ },
+ {
+  "Name": "Frenzy",
+  "Roll": 33,
+  "Effect": "A nearby creature erupts in a frenzy of violence.",
+  "Book": "Rough, sandpaper cover that destroys any book it touches."
+ },
+ {
+  "Name": "Gate",
+  "Roll": 34,
+  "Effect": "A portal to a random plane opens.",
+  "Book": "A large hole is carved into the center, ending in a void. Items dropped within are never seen again."
+ },
+ {
+  "Name": "Gravity Shift",
+  "Roll": 35,
+  "Effect": "You can change the direction of gravity, but only for yourself.",
+  "Book": "Attaches itself to the largest object nearby."
+ },
+ {
+  "Name": "Greed",
+  "Roll": 36,
+  "Effect": "A creature develops the overwhelming urge to possess a visible item of your choice.",
+  "Book": "The cover changes depending on the owner, subtly hinting at their deepest desires."
+ },
+ {
+  "Name": "Haste",
+  "Roll": 37,
+  "Effect": "Your movement speed is tripled.",
+  "Book": "Pages flip wildly while open. Can cause paper cuts."
+ },
+ {
+  "Name": "Hatred",
+  "Roll": 38,
+  "Effect": "A creature develops a deep hatred of another creature or group and wishes to destroy them.",
+  "Book": "Long term exposure to the book can cause suspicion, paranoia and distrust of others."
+ },
+ {
+  "Name": "Hear Whispers",
+  "Roll": 39,
+  "Effect": "You can hear faint sounds clearly.",
+  "Book": "The reader's voice is amplified for a short period of time afterwards."
+ },
+ {
+  "Name": "Hover",
+  "Roll": 40,
+  "Effect": "An object hovers, frictionless, 2ft above the ground. It can hold up to one humanoid.",
+  "Book": "Floats if dropped."
+ },
+ {
+  "Name": "Hypnotize",
+  "Roll": 41,
+  "Effect": "A creature enters a trance and will truthfully answer one yes or no question you ask it.",
+  "Book": "Eye-catching, swirling spirals don its covers."
+ },
+ {
+  "Name": "Icy Touch",
+  "Roll": 42,
+  "Effect": "A thick ice layer spreads across a touched surface, up to 10ft in radius.",
+  "Book": "Gloves required. Nonflammable."
+ },
+ {
+  "Name": "Identify Owner",
+  "Roll": 43,
+  "Effect": "Letters appear over the object you touch, spelling out the name of the object’s owners, if there are any.",
+  "Book": "The book's interior lists the name of its previous owner."
+ },
+ {
+  "Name": "Illuminate",
+  "Roll": 44,
+  "Effect": "A floating light moves as you command.",
+  "Book": "When held in light, the pages become a prism of vibrant rainbows."
+ },
+ {
+  "Name": "Invisible Tether",
+  "Roll": 45,
+  "Effect": "Two objects within 10ft of each other cannot be moved more than 10ft apart.",
+  "Book": "Its pages are not attached by glue or thread, yet stay together nonetheless."
+ },
+ {
+  "Name": "Knock",
+  "Roll": 46,
+  "Effect": "A nearby mundane or magical lock unlocks loudly.",
+  "Book": "Locked. A new owner \"produces\" the key after their next meal."
+ },
+ {
+  "Name": "Leap",
+  "Roll": 47,
+  "Effect": "You jump up to 10ft high, once.",
+  "Book": "When thrown, it just keeps going."
+ },
+ {
+  "Name": "Liquid Air",
+  "Roll": 48,
+  "Effect": "The air around you becomes swimmable.",
+  "Book": "Floats of its own volition, bouncing off of whatever it touches."
+ },
+ {
+  "Name": "Magic Dampener",
+  "Roll": 49,
+  "Effect": "All nearby magical effects have their effectiveness halved.",
+  "Book": "Relics within 100ft of the spellbook cannot be recharged."
+ },
+ {
+  "Name": "Manse",
+  "Roll": 50,
+  "Effect": "A sturdy, furnished cottage appears for hours. You can permit and forbid entry to it at will.",
+  "Book": "If left inside, both the book and the cottage vanish forever."
+ },
+ {
+  "Name": "Marble Craze",
+  "Roll": 51,
+  "Effect": "Your pockets are full of marbles and will refill every 30 seconds.",
+  "Book": "When jostled, makes a playful rattling sound."
+ },
+ {
+  "Name": "Masquerade",
+  "Roll": 52,
+  "Effect": "A character's appearance and voice becomes identical to those of a character you touch.",
+  "Book": "Extended use causes the owner to develop unconscious yet noticeable tics."
+ },
+ {
+  "Name": "Miniaturize",
+  "Roll": 53,
+  "Effect": "A creature you touch is shrunk down to the size of a mouse.",
+  "Book": "The text is ludicrously, comically large."
+ },
+ {
+  "Name": "Mirror Image",
+  "Roll": 54,
+  "Effect": "An illusory duplicate of yourself appears and is under your control.",
+  "Book": "Over time, the owner begins to question who is the original, and who is the duplicate."
+ },
+ {
+  "Name": "Mirrorwalk",
+  "Roll": 55,
+  "Effect": "A mirror becomes a gateway to another mirror that you looked into today.",
+  "Book": "Will not open unless the owner politely knocks on the cover."
+ },
+ {
+  "Name": "Multiarm",
+  "Roll": 56,
+  "Effect": "You temporarily gain an extra arm.",
+  "Book": "After use, the caster is wracked with phantom limb syndrome for a day."
+ },
+ {
+  "Name": "Night Sphere",
+  "Roll": 57,
+  "Effect": "A 50ft-wide sphere of darkness displaying the night sky appears before you.",
+  "Book": "Displays a prominent constellation on its cover."
+ },
+ {
+  "Name": "Objectify",
+  "Roll": 58,
+  "Effect": "You become any inanimate object between the size of a grand piano and an apple.",
+  "Book": "The owner experiences intense pareidolia for days after use."
+ },
+ {
+  "Name": "Ooze Form",
+  "Roll": 59,
+  "Effect": "You become a living jelly.",
+  "Book": "Slowly drips an acid that eventually eats away anything it touches."
+ },
+ {
+  "Name": "Pacify",
+  "Roll": 60,
+  "Effect": "A creature near you has an aversion to violence.",
+  "Book": "Smells of jasmine and incense. Attracts children."
+ },
+ {
+  "Name": "Passage",
+  "Roll": 61,
+  "Effect": "Creates a temporary path through wood, stone or brick.",
+  "Book": "An object dropped on top of the book inevitably falls through the other side."
+ },
+ {
+  "Name": "Phobia",
+  "Roll": 62,
+  "Effect": "A nearby creature becomes terrified of an object of your choice.",
+  "Book": "Over time, haunting, abstract art begins to fill its pages."
+ },
+ {
+  "Name": "Pit",
+  "Roll": 63,
+  "Effect": "A pit 10ft wide and 10ft deep opens in the ground.",
+  "Book": "A standard piton can be safely stored in its spine."
+ },
+ {
+  "Name": "Primal Surge",
+  "Roll": 64,
+  "Effect": "A creature rapidly evolves into a future version of its species.",
+  "Book": "The owner is haunted by strange visions of their own ancestors."
+ },
+ {
+  "Name": "Push/Pull",
+  "Roll": 65,
+  "Effect": "An object of any size is pulled directly towards you or pushed directly away from you with the strength of one man.",
+  "Book": "Any force against the book is comically amplified."
+ },
+ {
+  "Name": "Raise Dead",
+  "Roll": 66,
+  "Effect": "A skeleton rises from the ground to serve you. They are incredibly stupid and can only obey simple orders.",
+  "Book": "The owner becomes more and more fascinated with bones after each use."
+ },
+ {
+  "Name": "Raise Spirit",
+  "Roll": 67,
+  "Effect": "The spirit of a nearby corpse manifests and will answer 1 question.",
+  "Book": "The answers (but not their questions) are forever inscribed in its pages."
+ },
+ {
+  "Name": "Read Mind",
+  "Roll": 68,
+  "Effect": "You can hear the surface thoughts of nearby creatures.",
+  "Book": "Long-term possession can cause the reader to mistake the thoughts of others as their own."
+ },
+ {
+  "Name": "Repel",
+  "Roll": 69,
+  "Effect": "Two objects are strongly magnetically repelled from each other within 10 feet.",
+  "Book": "Closed by two powerful straps that spring open at inopportune times."
+ },
+ {
+  "Name": "Scry",
+  "Roll": 70,
+  "Effect": "You can see through the eyes of a creature you touched earlier today.",
+  "Book": "The owner's eyes turn milky-white for an hour after use."
+ },
+ {
+  "Name": "Sculpt Elements",
+  "Roll": 71,
+  "Effect": "Inanimate material behaves like clay in your hands.",
+  "Book": "Slowly decays on contact with wood or cloth. Bury in dirt or submerge in water to refresh."
+ },
+ {
+  "Name": "Sense",
+  "Roll": 72,
+  "Effect": "Choose one kind of object (key, gold, arrow, jug, etc). You can sense the nearest example.",
+  "Book": "The book's previous owner is always aware of the book's current location."
+ },
+ {
+  "Name": "Shield",
+  "Roll": 73,
+  "Effect": "A creature you touch is protected from mundane attacks for one minute.",
+  "Book": "Bound in rusty ring-mail and is quite heavy. If held, provides +1 Armor."
+ },
+ {
+  "Name": "Shroud",
+  "Roll": 74,
+  "Effect": "A creature you touch is invisible until they move.",
+  "Book": "Invisible to any but the book's current owner."
+ },
+ {
+  "Name": "Shuffle",
+  "Roll": 75,
+  "Effect": "Two creatures you can see instantly switch places.",
+  "Book": "If stolen but not yet read, it reappears wherever its owner last left it."
+ },
+ {
+  "Name": "Skillful Repair",
+  "Roll": 76,
+  "Effect": "You make minor repairs to a nonliving object.",
+  "Book": "Sewn from the vellum of one hundred books, no two pages are alike."
+ },
+ {
+  "Name": "Sleep",
+  "Roll": 77,
+  "Effect": "A creature you can see falls into a light sleep.",
+  "Book": "Soft as a pillow, but yields only fitful sleep."
+ },
+ {
+  "Name": "Slick",
+  "Roll": 78,
+  "Effect": "Every surface in a 30ft radius becomes extremely slippery.",
+  "Book": "Gloves are required for handling, lest the book is dropped in a most comical fashion."
+ },
+ {
+  "Name": "Smoke Form",
+  "Roll": 79,
+  "Effect": "Your body becomes a living smoke that you can control.",
+  "Book": "Smells of campfire. The pages cannot be burnt, but are very sensitive to moisture."
+ },
+ {
+  "Name": "Sniff",
+  "Roll": 80,
+  "Effect": "You can smell even the faintest traces of scents.",
+  "Book": "Expresses a strong odor detectable only by its owner."
+ },
+ {
+  "Name": "Snuff",
+  "Roll": 81,
+  "Effect": "The source of any mundane light you can see is instantly snuffed out.",
+  "Book": "If left in one place for long periods, nearby light sources eventually dim, then finally go out."
+ },
+ {
+  "Name": "Sort",
+  "Roll": 82,
+  "Effect": "Inanimate items sort themselves according to categories you set.",
+  "Book": "Rights itself when dropped or thrown."
+ },
+ {
+  "Name": "Spellsaw",
+  "Roll": 83,
+  "Effect": "A whirling blade flies from your chest, clearing any plant material in its way. It is otherwise harmless.",
+  "Book": "Wrapped in stained leather, it should be oiled at least once a month."
+ },
+ {
+  "Name": "Spider Climb",
+  "Roll": 84,
+  "Effect": "You can climb surfaces like a spider.",
+  "Book": "New cobwebs must be pushed aside prior to each use. They are hard to remove."
+ },
+ {
+  "Name": "Swarm",
+  "Roll": 85,
+  "Effect": "You become a swarm of crows, rats, or piranhas. You can only be harmed by",
+  "Book": "blast attacks. Easily broken into a dozen distinct parts that slowly move towards one another over time."
+ },
+ {
+  "Name": "Target Lure",
+  "Roll": 86,
+  "Effect": "An object you touch becomes the target of any nearby spell.",
+  "Book": "Attracts all manner of magical creatures, spell leaks, and scrying."
+ },
+ {
+  "Name": "Telekinesis",
+  "Roll": 87,
+  "Effect": "You may mentally 1 move item under 60lbs.",
+  "Book": "The owner can summon the book through mental command alone (WIL save or become deprived afterwards)."
+ },
+ {
+  "Name": "Telepathy",
+  "Roll": 88,
+  "Effect": "Two creatures can hear each other’s thoughts, no matter how far apart.",
+  "Book": "The holder can hear (but not respond) to the thoughts of whoever last possessed it, and vice versa."
+ },
+ {
+  "Name": "Teleport",
+  "Roll": 89,
+  "Effect": "An object or person you can see is transported from one place to another in a 50ft radius.",
+  "Book": "Can be destroyed to create a portal to another dimension."
+ },
+ {
+  "Name": "Thicket",
+  "Roll": 90,
+  "Effect": "A thicket of trees and dense brush up to 50ft wide suddenly sprouts up.",
+  "Book": "Wrapped in vines that must be destroyed again with each use."
+ },
+ {
+  "Name": "Time Control",
+  "Roll": 91,
+  "Effect": "Time in a 50ft bubble slows down or increases by 10% for 30 seconds.",
+  "Book": "Alternates its appearance as either impossibly old or freshly written."
+ },
+ {
+  "Name": "True Sight",
+  "Roll": 92,
+  "Effect": "You see through all nearby illusions.",
+  "Book": "Cannot be concealed by magic, and sticks out like a sore thumb."
+ },
+ {
+  "Name": "Upwell",
+  "Roll": 93,
+  "Effect": "A spring of seawater appears.",
+  "Book": "Hardened leather bindings caked in salt and living barnacles."
+ },
+ {
+  "Name": "Vision",
+  "Roll": 94,
+  "Effect": "You completely control what a creature sees.",
+  "Book": "An unnerving, lidless eye graces the front cover."
+ },
+ {
+  "Name": "Visual Illusion",
+  "Roll": 95,
+  "Effect": "A silent, immobile, room-sized illusion of your choice appears.",
+  "Book": "Filled with rich, colorful pages very much like a children's bedtime story."
+ },
+ {
+  "Name": "Ward",
+  "Roll": 96,
+  "Effect": "A silver circle 50ft across appears on the ground. Choose one species that cannot cross it.",
+  "Book": "The covers are decorated with bizarre, otherworldly creatures with thousands of eyes."
+ },
+ {
+  "Name": "Web",
+  "Roll": 97,
+  "Effect": "Your wrists shoot thick webbing.",
+  "Book": "The text is alien, yet somehow intelligible, for it is the language of dreams."
+ },
+ {
+  "Name": "Widget",
+  "Roll": 98,
+  "Effect": "A primitive version of a drawn tool or item appears before you and disappears after a short time.",
+  "Book": "Smells of iron and rust, sweat and effort. Faint sounds of harsh labor emanate from deep within its pages."
+ },
+ {
+  "Name": "Wizard Mark",
+  "Roll": 99,
+  "Effect": "Your finger can shoot a stream of ulfire-colored paint. This paint is only visible to you and can be seen at any distance, even through solid objects.",
+  "Book": "Inside the front cover is a small pocket containing a thin pad of paper, listing the name and date of death of all previous owners."
+ },
+ {
+  "Name": "X-Ray Vision",
+  "Roll": 100,
+  "Effect": "You can see through walls, dirt, clothing, etc.",
+  "Book": "Long-term exposure can cause hair loss, blurry vision, and fatigue."
+ }
+]
