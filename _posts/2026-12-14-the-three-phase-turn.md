@@ -15,11 +15,11 @@ Let's talk about how we run Turns.
 
 I hold that a good Turn is actually three phases.
 
-(Different games mean slightly different things by Turns, Rounds Watches, etc. I'm talking here about the Turn as a unit of at-table play, like a board-game: any cycle in which everyone gets a turn to do a thing.)
+(Different games mean slightly different things by Turns, Rounds, Watches, etc. I'm talking here about the Turn as a unit of at-table play, like a board-game: any cycle in which everyone gets a turn to do a thing.)
 
-We're going to lay Chris McDowall’s *I*[_nformation, Choice, and Impact_ ](https://www.bastionland.com/2018/09/the-ici-doctrine-information-choice.html)over the basic rhythm of the table, and we're going to do it in a way that plugs into Anne of DIY & Dragons' _[Landmark, Hidden, Secret.](https://diyanddragons.blogspot.com/2019/10/landmark-hidden-secret.html)_ 
+We're going to lay Chris McDowall’s [_Information, Choice, and Impact_ ](https://www.bastionland.com/2018/09/the-ici-doctrine-information-choice.html)over the basic rhythm of the table, and we're going to do it in a way that plugs into Anne of DIY & Dragons' _[Landmark, Hidden, Secret.](https://diyanddragons.blogspot.com/2019/10/landmark-hidden-secret.html)_ 
 
-As ever, my promise to you, dear reader, is a gameable index card with every post. This one is the **Three-Phase Turn.** 
+As ever, my promise to you, dear reader, is a gameable index card with every post. This one is the **Three-Phase Turn**, a very detailed look at how I manage time, information and action at the table. 
 
 ## Questions are Gameplay
 
@@ -29,7 +29,7 @@ Many of these questions have answers that would be immediately obvious to their 
 
 Some of the answers would not be obvious to the characters, and will require action to uncover. This is **hidden** information.
 
-Players will ask these questions in any order that strikes them. This often leads to an muddy slide into action, and awkward gating of information.
+Players will ask these questions in any order that strikes them. This often leads to an muddy slide into action, and awkward, unintentional gating of information.
 
 I am self-conscious that this is a _really_ granular thing to get picky about. But my experience suggests that managing the loop of questions, actions and resolutions is fundamental to one's skill as GM. It is the difference between a table having a rhythm and a drive, and a table drifting. 
 
@@ -41,7 +41,7 @@ Let's look at the common ways of doing this, from least to most structured. Obvi
 
 If you don’t have a turn procedure that depletes resources or incurs risk, (such as torch timers, hazard dice, random encounters, etc) these questions and the actions that flow from them are not a problem. The players just have the wheel until something happens. The question and action loop is natural and loose. If some people take an action or two more than others, who cares. You only really have turns when you're in combat. 
 
-It effectively hand-waves a lot of questions like "who is holding the torch and where are they standing?" 
+Because the difference between player questions and character investigations is muddy, it can skip past tactile details, like who is holding the torch and where are they standing. 
 
 I think of this way of handling turns as _podcast gaming_ (a subject for another post). I think it's well suited to lots of games. 
 
@@ -53,25 +53,25 @@ But often, the order of who goes when inside the Turn is not critical unless and
 
 In this system, tracking the cycle of questions, actions, and turns can become a mental tax for the GM: …_Wait. Has everyone acted? Who hasn’t? Katy is asking another question about the door. Is investigating that an action? Did I roll for random encounters yet?_
 
-In my experience, the area the torch does and doesn't light is hand-waved. It just sort of lights the room you're in. It's often unimportant who is holding it. 
+In my experience, this kind of game cares a more about who is holding the torch, but not during the question and back and forth. It often cares more when it's tiem for dice. So in the information-gathering loop, the area the torch does and doesn't light is hand-waved. It just sort of lights the room you're in. 
 
 #### Always-On Initiative
 
-Shadowdark, which I play a lot, solves this mental tax on the GM by having everyone go in turn order by default. Generally, the GM provides the Landmark information to the entire table, and then turns tot he first player, saying _what do you do?._ Then, each player gets their own three-beat loop _Question, Action, Resolve:_ ask a few clarifying questions, declare an action, resolve the result. 
+Shadowdark, which I play a lot, solves the mental tax on the GM problem of the Round-Robin by having everyone go in turn order by default. Generally, the GM provides the Landmark information to the entire table, and then turns to the first player, saying _what do you do?_ Then, each player gets their own individual three-beat loop of _Question, Action, Resolve:_ ask a few clarifying questions, declare an action, resolve the result. 
 
 I don’t love this! It silos the players into their own actions, forestalling cooperation, (one of the great joys of RPGs!). It gates landmark information behind the turn order, since in no world does the GM ever give so much information that the players have no questions. So the last person to act always has the benefit of everyone else's questions being answered, and the first has none. I find this weird.
 
-And because darkness is such a threat in Shadowdark, and because the range of light and movement are both mechanically limited, it's awkward if the person holding the torch goes late in the turn, because the Turn's early actions are trapped in last Turn's circle of light. 
+And because darkness is such a threat in Shadowdark, and because the range of light and movement are both mechanically limited, it's awkward if the person holding the torch goes late in the turn, because the Turn's early actions are trapped in last Turn's circle of light. This is especially true of online games, where the circle of light is mechanically defined by a VTT at 30ft. 
 
 ## The Three Phase Turn
 
 I have found a way that (for me) sort of solves all these problems.  
 
 I learned it from
-\---**a)** playing at Garycon with the great [Amanda P](https://www.weirdwonder.net/), and 
-\---**b)** thinking about the **ICI doctrine** by the great Chris McDowall. 
+\---**a)** playing in a game with the great [Amanda P](https://www.weirdwonder.net/) asGM, at Garycon, and 
+\---**b)** meditating ceaselessly under an icy waterfall upon the mysteries of the **ICI doctrine** by the great Chris McDowall. 
 
-Wiring these two together has put the details of how I run my table in sync with what Chris McDowall calls the three-beat tempo of a role-playing game: _Information_, _Choices_, and _Impact_. I like it.
+Wiring these two together has put the details of how I run my table in sync with what Chris McDowall calls the three-beat tempo of a role-playing game: _Information_, _Choices_, and _Impact_. I like it. It's really improved my weekly games. 
 
 ### 1: Information. (Questions)
 
@@ -81,13 +81,13 @@ Players, in any free-for-all order at all, ask whatever questions they want.
 
 The GM’s job in this phase is simple: sort the questions into buckets: _this_ would be immediately obvious to the characters present; _that_ would take time or action to uncover. 
 
-Answer freely the questions that fall in the obvious bucket.
+Answer freely all questions that fall in the obvious bucket.
 
 ### 2: Choices. (Actions)
 
 When a players’ questions turn to something non-obvious, tell them it will require action to get more information. Ask them if that’s what they want to use their turn on. (This is their _intent_, not yet their action.)
 
-Once all players have arrived at that place, the characters begin _moving_ toward their objects of intent. (The use of some or all of their movement may become relevant in phase 3.)
+Once all players have arrived gotten to their intent, the characters begin _moving_ toward their objects of intent. (The use of some or all of their movement may become relevant in phase 3.)
 
 Then the impacts begin.
 
@@ -97,18 +97,19 @@ This is where dice happen!
 
 Ask the first player in turn order what precisely they do, and how. Resolve the immediate impact of this action immediately.
 
-Move on to the next person. Repeat. If no surprises emerge, often you will naturally skip phase 1 (the questions) entirely. If new information comes up, run phase 1. 
+Move on to the next person and repeat. If no surprises emerge, often you will naturally skip phase 1 (the questions) entirely. If new information comes up, run Phase 1: Information at the end of the initiative order (or whenever it is the dungeon's turn). 
 
-Often, however, the impact of one player’s actions will interrupt the intent of another - they change their choice of action in response. This is good, this is Impact!
+Often, however, the impact of one player’s actions will interrupt the intent of another player. That player will very frequently change their choice of action in response. This is good, this is Impact!
 
-The benefit of splitting intent and action in this way is that when things go left, the table already has a shared mental picture of the room. You know who is heading where in the room, so you know who is in range of the poison-arrow trap, and you know where the torch is when the goblins jump out, who is facing which direction, who has movement left, and likely what they are holding or touching. 
+The benefit of splitting intent and action in this way is that when things go left, the table already has a detailed and shared mental picture of the room. You know who is heading where in the room when the poison dart trap goes off, so you know who is in range. You know where the torch is when the goblins jump out, so you know if they can reach it. You who is facing which direction, who has movement left, and likely what they are holding or touching. 
 
 ### Why I Like the 3-Phase Turn
 
 - It keeps me disciplined about Turns.
 - It keeps me thinking about information, choices, and impact. 
 - It keeps me thoughtful about the difference between landmark and hidden information.
-- It promotes collaboration. 
+- It involves the players in the revealing of landmark information, which is more fun to me than lengthy room descriptions. 
 - It makes sure that players don't waste their actions on information that was in fact landmark.
-- It accommodates the structure of the Turn as well as the chaos of how players engage with information. 
-- Players respond well to it; they like having more information up front.
+- It promotes collaboration. 
+- It accommodates equally the structure of the Turn as well as the chaos of how players engage with information. 
+- Players respond well to it; they like having more information up front!
