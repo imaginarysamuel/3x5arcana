@@ -99,6 +99,31 @@ input:focus-visible,
   color: var(--grey-darkest);
 }
 
+/* Heading levels for plain headings with no class (page titles and card
+   titles keep their own styles).
+   h1 and h2 blue Caprasimo, h3 red Caprasimo, h4 National Park on a red rule.
+   :where() keeps these at zero specificity, so other rules still win. */
+:where(h1, h2, h3):where(:not([class], body.tool-page *)) {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+:where(h1, h2):where(:not([class], body.tool-page *)) {
+  color: var(--blue);
+}
+
+:where(h3):where(:not([class], body.tool-page *)) {
+  color: var(--red);
+}
+
+:where(h4):where(:not([class], body.tool-page *)) {
+  font-family: var(--font-title);
+  font-weight: 400;
+  color: var(--ink);
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--red);
+}
+
 .spacer {
   margin: 30px;
 }
@@ -563,8 +588,18 @@ input:focus-visible,
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 22px;
-  color: var(--blue);
+  color: var(--red);
   margin: 4px 0 8px;
+}
+
+.h4 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 19px;
+  color: var(--ink);
+  margin: 4px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--red);
 }
 
 .lede {

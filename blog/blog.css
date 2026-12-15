@@ -124,6 +124,9 @@
   margin: 0 0 1.1em;
 }
 
+/* Heading levels: h1 and h2 blue Caprasimo, h3 red Caprasimo,
+   h4 National Park on a red rule. Same as the site-wide rules in styles.css. */
+.post-body h1,
 .post-body h2,
 .post-body h3,
 .post-body h4 {
@@ -134,9 +137,17 @@
   margin: 1.6em 0 0.5em;
 }
 
+.post-body h1 { font-size: 36px; }
 .post-body h2 { font-size: 30px; }
-.post-body h3 { font-size: 24px; }
-.post-body h4 { font-size: 20px; }
+.post-body h3 { font-size: 24px; color: var(--red); }
+
+.post-body h4 {
+  font-family: var(--font-title);
+  font-size: 20px;
+  color: var(--ink);
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--red);
+}
 
 .post-body a {
   color: var(--link);
