@@ -53,7 +53,11 @@
       <div class="card is-fixed">
         <h3 class="card-header"><span class="card-title">{{ page.previous.title }}</span></h3>
         <div class="card-body">
-          <div class="kick">Older post</div>
+          <div class="kick">Older post &middot; {{ page.previous.date | date: "%b %Y" }}</div>
+          {%- if page.previous.card_image %}
+          <a href="{{ page.previous.url }}"><img class="post-more-face" src="{{ page.previous.card_image }}" alt="{{ page.previous.card_title | default: page.previous.title | escape }}, a 3x5 index card" loading="lazy"></a>
+          {%- endif %}
+          <p class="txt">{{ page.previous.teaser | default: page.previous.description | default: page.previous.excerpt | strip_html | normalize_whitespace | truncatewords: 28 }}</p>
           <div class="row"><a class="btn sm" href="{{ page.previous.url }}">Read the post</a></div>
         </div>
       </div>
@@ -62,7 +66,11 @@
       <div class="card is-fixed">
         <h3 class="card-header"><span class="card-title">{{ page.next.title }}</span></h3>
         <div class="card-body">
-          <div class="kick">Newer post</div>
+          <div class="kick">Newer post &middot; {{ page.next.date | date: "%b %Y" }}</div>
+          {%- if page.next.card_image %}
+          <a href="{{ page.next.url }}"><img class="post-more-face" src="{{ page.next.card_image }}" alt="{{ page.next.card_title | default: page.next.title | escape }}, a 3x5 index card" loading="lazy"></a>
+          {%- endif %}
+          <p class="txt">{{ page.next.teaser | default: page.next.description | default: page.next.excerpt | strip_html | normalize_whitespace | truncatewords: 28 }}</p>
           <div class="row"><a class="btn sm" href="{{ page.next.url }}">Read the post</a></div>
         </div>
       </div>
