@@ -95,15 +95,19 @@ How it keeps track: each subscriber gets a `BLOG_LAST` number in Brevo, the date
 
 ### E. Moving blog.3x5arcana.com
 
-Old links look like `blog.3x5arcana.com/p/<slug>`. A post keeps its slug when it moves (`_posts/YYYY-MM-DD-<slug>.md`), so the redirect sends readers to `3x5arcana.com/blog/<slug>/`.
+Old links look like `blog.3x5arcana.com/p/<slug>`. Every imported post kept its slug, so each one forwards to `3x5arcana.com/blog/<slug>/`. The full list is in `tools/blog-redirect/MAP.md`. The sign-up page goes to `/subscribe/`, the feed to `/blog/feed.xml`, and anything else to `/blog/`. After importing more old posts, run `python3 tools/build_blog_redirect.py` to rebuild the list.
 
-1. The 22 beehiiv posts are already in `_posts/`, with their slugs, pictures and card PDFs (imported by `tools/import_beehiiv.py`). They are marked `email: false`, so they are never mailed.
-2. GitHub > **New repository**, name `blog-redirect`, **Public**.
-3. Upload the three files in `tools/blog-redirect/` (`index.html`, `404.html`, `CNAME`).
-4. In that repo: **Settings > Pages > Deploy from a branch > main / (root)**.
-5. At your domain's DNS provider, change the `blog` record to a **CNAME** pointing to `imaginarysamuel.github.io`.
-6. Back in **Settings > Pages** of `blog-redirect`, the custom domain shows `blog.3x5arcana.com`. Once the check passes, tick **Enforce HTTPS**.
-7. In beehiiv, remove the custom domain, and cancel when you are ready.
-8. The menu and front page already link to `/blog/`. The **Subscribe** buttons on the front page still go to beehiiv until `subscribe_url` and those two links point at your Brevo form.
+**If your DNS is on Cloudflare** (simplest): Cloudflare > your domain > **Rules > Redirect Rules > Create rule**.
+- Rule 1, "old posts": when *URI Path* starts with `/p/` and *Hostname* equals `blog.3x5arcana.com`, then **Dynamic** redirect to
+  `concat("https://3x5arcana.com/blog/", substring(http.request.uri.path, 3), "/")`, status 301.
+- Rule 2, "everything else": when *Hostname* equals `blog.3x5arcana.com`, then **Static** redirect to `https://3x5arcana.com/blog/`, status 301.
+- Make the `blog` DNS record proxied (orange cloud). It can point anywhere, for example `192.0.2.1`.
 
-If your DNS is on Cloudflare, a Redirect Rule can do steps 2 to 6 instead.
+**Anywhere else** (a small GitHub Pages site):
+1. GitHub > **New repository**, name `blog-redirect`, **Public** (Pages needs public on the free plan).
+2. Upload `index.html`, `404.html` and `CNAME` from `tools/blog-redirect/`.
+3. In that repo: **Settings > Pages > Deploy from a branch > main / (root)**.
+4. At your DNS provider, change the `blog` record to a **CNAME** pointing to `imaginarysamuel.github.io`.
+5. Back in **Settings > Pages**, once the domain check passes, tick **Enforce HTTPS**.
+
+Either way, last: in beehiiv, remove the custom domain, and cancel when you are ready. Old links stop working at beehiiv the moment the DNS changes, so do the DNS step and the beehiiv step close together.
