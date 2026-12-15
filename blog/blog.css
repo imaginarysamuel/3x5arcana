@@ -411,3 +411,14 @@
 .subscribe-alt { margin: 10px 0 0; }
 .subscribe-page .card { max-width: 560px; }
 .subscribe-page .blog-page { padding-top: 48px; }
+
+/* Older / newer post cards at the foot of a post: card picture + a short teaser. */
+.post-more .card-body .post-more-face {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 6px 0 10px;
+  border: 1px solid var(--blue-light, #9ecee6);
+}
+.post-more .card-body .txt { font-size: 15px; line-height: 1.5; }
