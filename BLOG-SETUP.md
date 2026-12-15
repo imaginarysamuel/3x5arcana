@@ -97,11 +97,12 @@ How it keeps track: each subscriber gets a `BLOG_LAST` number in Brevo, the date
 
 Old links look like `blog.3x5arcana.com/p/<slug>`. Every imported post kept its slug, so each one forwards to `3x5arcana.com/blog/<slug>/`. The full list is in `tools/blog-redirect/MAP.md`. The sign-up page goes to `/subscribe/`, the feed to `/blog/feed.xml`, and anything else to `/blog/`. After importing more old posts, run `python3 tools/build_blog_redirect.py` to rebuild the list.
 
-**If your DNS is on Cloudflare** (simplest): Cloudflare > your domain > **Rules > Redirect Rules > Create rule**.
-- Rule 1, "old posts": when *URI Path* starts with `/p/` and *Hostname* equals `blog.3x5arcana.com`, then **Dynamic** redirect to
-  `concat("https://3x5arcana.com/blog/", substring(http.request.uri.path, 3), "/")`, status 301.
-- Rule 2, "everything else": when *Hostname* equals `blog.3x5arcana.com`, then **Static** redirect to `https://3x5arcana.com/blog/`, status 301.
-- Make the `blog` DNS record proxied (orange cloud). It can point anywhere, for example `192.0.2.1`.
+**If your DNS is on Cloudflare** (this is what 3x5arcana.com uses): Cloudflare > your domain > **Rules > Redirect Rules > Create rule**, type **Wildcard pattern**, status 301. Order matters: the catch-all goes last.
+1. "old blog posts": request URL `https://blog.3x5arcana.com/p/*` to `https://3x5arcana.com/blog/${1}/`.
+2. "old subscribe": request URL `https://blog.3x5arcana.com/subscribe*` to `https://3x5arcana.com/subscribe/`.
+3. "old blog home": request URL `https://blog.3x5arcana.com/*` to `https://3x5arcana.com/blog/`.
+
+Then in **DNS > Records**, turn the `blog` record's cloud orange (Proxied). Rules only act on proxied traffic. Check by opening `blog.3x5arcana.com/p/the-door-tax` and the same with `?utm_source=test` on the end.
 
 **Anywhere else** (a small GitHub Pages site):
 1. GitHub > **New repository**, name `blog-redirect`, **Public** (Pages needs public on the free plan).
