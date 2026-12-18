@@ -138,14 +138,10 @@ function displayFavorites(useAlt = false) {
   refreshPrintAllButton();
 }
 
-// "Your stack" panel: say how to add a card while it is empty.
-// Once it holds cards, the cards speak for themselves.
+// "Your stack" panel: mark it empty so phones can hide it.
 function updateStackPanel(count) {
   const panel = document.getElementById("your-stack");
   if (panel) panel.classList.toggle("is-empty", count === 0);
-
-  const note = document.getElementById("stack-count");
-  if (note) note.hidden = count > 0;
 }
 
 // Pages without card_print.js have no print button to update.
