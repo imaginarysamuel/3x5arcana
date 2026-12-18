@@ -29,7 +29,7 @@ fetch(monsterDataUrl)
       "Name": "Just Use Bears",
       "Type": "custom-html",
       "HTML Path": "/monsters_just_use_bears.html",
-      "Alt HTML Path": "/monsters_just_use_bears_card.html",
+      "Alt HTML Path": "/just_use_bears_card.html",
       "Level": 0
     };
     data.unshift(justUseBears);
