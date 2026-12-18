@@ -138,18 +138,10 @@ function displayFavorites(useAlt = false) {
   refreshPrintAllButton();
 }
 
-// "Your stack" panel: say how many cards it holds, or how to add one.
+// "Your stack" panel: mark it empty so phones can hide it.
 function updateStackPanel(count) {
   const panel = document.getElementById("your-stack");
   if (panel) panel.classList.toggle("is-empty", count === 0);
-
-  const note = document.getElementById("stack-count");
-  if (!note) return;
-  if (count === 0) {
-    note.textContent = "Click the dot on a card to add it here.";
-  } else {
-    note.textContent = (count === 1 ? "1 card." : count + " cards.") + " They stay here between visits.";
-  }
 }
 
 // Pages without card_print.js have no print button to update.
