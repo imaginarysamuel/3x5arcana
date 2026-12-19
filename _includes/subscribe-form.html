@@ -6,14 +6,17 @@
 {%- if site.brevo_form_url and site.brevo_form_url != "" %}
 <form class="subscribe-form" method="POST" action="{{ site.brevo_form_url }}" target="_blank" data-subscribe>
   <label class="subscribe-label" for="sub-email-{{ include.id | default: 'x' }}">Your email</label>
+  <input class="subscribe-input" id="sub-email-{{ include.id | default: 'x' }}" type="email" name="EMAIL" autocomplete="email" placeholder="you@example.com" required>
   <div class="subscribe-row">
-    <input class="subscribe-input" id="sub-email-{{ include.id | default: 'x' }}" type="email" name="EMAIL" autocomplete="email" placeholder="you@example.com" required>
-    <button class="btn" type="submit">Subscribe</button>
+    <button class="btn dark subscribe-btn" type="submit">Subscribe</button>
+    <a class="btn2" href="/blog/">Read</a>
+    <a class="btn2" href="/blog/rss/">RSS</a>
   </div>
   <!-- Brevo's spam trap: people never see it, bots fill it in. -->
   <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="subscribe-trap">
   <input type="hidden" name="locale" value="en">
   <p class="subscribe-status" role="status" aria-live="polite"></p>
+  <div class="subscribe-done"><a class="btn dark" href="/blog/">Read</a></div>
 </form>
 {%- else %}
 <div class="row"><a class="btn" href="{{ site.old_subscribe_url }}" data-track="subscribe">Subscribe</a></div>
