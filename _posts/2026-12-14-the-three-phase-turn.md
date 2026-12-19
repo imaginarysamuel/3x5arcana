@@ -13,7 +13,7 @@ image: ''
 
 Let's talk about how we run Turns. 
 
-I hold that a good Turn is actually three phases.
+I hold that a good Turn in an elfgame is three phases.
 
 (Different games mean slightly different things by Turns, Rounds, Watches, etc. I'm talking here about the Turn as a unit of at-table play, like a board-game: any cycle in which everyone gets a turn to do a thing.)
 
@@ -23,7 +23,7 @@ As ever, my promise to you, dear reader, is a gameable index card with every pos
 
 ## Questions are Gameplay
 
-New information from the GM is almost always followed by questions from the players. 
+New information from the GM is followed by questions from the players, as is the night by day. 
 
 Many of these questions have answers that would be immediately obvious to their characters, even if they are not yet obvious to the players. This is **landmark** information.
 
@@ -31,9 +31,11 @@ Some of the answers would not be obvious to the characters, and will require act
 
 Players will ask these questions in any order that strikes them. This often leads to an muddy slide into action, and awkward, unintentional gating of information.
 
-I am self-conscious that this is a _really_ granular thing to get picky about. But my experience suggests that managing the loop of questions, actions and resolutions is fundamental to one's skill as GM. It is the difference between a table having a rhythm and a drive, and a table drifting. 
+I am self-conscious that this is a _really_ granular thing to get picky about. But listen. [Dwiz](https://knightattheopera.blogspot.com/) (who has left us) wrote over 20,000 words in a review of all the initiative systems he could dig up. This is under 2,000. My experience suggests that managing the loop of questions, actions and resolutions is fundamental to one's skill as GM. It is the difference between a table having a rhythm and a drive, and a table drifting. 
 
 ### The Options
+
+There are, as Dwiz (in a now-lost blog post) detailed, many kinds of initiative. I'm talking specifically here about the three most common types that I have encountered. 
 
 Let's look at the common ways of doing this, from least to most structured. Obviously these are fluid, and gameplay over beer and pretzels will tend to slide down the ladder. But it's useful to delineate them. 
 
